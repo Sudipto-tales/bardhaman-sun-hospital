@@ -12,7 +12,13 @@
  *                              page only has its own sections to offer.
  */
 
-$active = $active ?? '';
+
+echo '<style>
+#themeBtn i.fa-moon { display: block; }
+#themeBtn i.fa-sun { display: none; }
+#themeBtn[aria-pressed="true"] i.fa-moon { display: none; }
+#themeBtn[aria-pressed="true"] i.fa-sun { display: block; }
+</style>';$active = $active ?? '';
 $searchPlaceholder = $searchPlaceholder ?? 'Search everything — doctors, departments, tests, FAQs…';
 $route = RouteManager::resolveRoute();
 $pagesActive = in_array($route, ['gallery', 'facilities', 'blog'], true)
@@ -57,7 +63,7 @@ $link = static function (string $key, string $path, string $label) use ($active)
                  the same over-hero / is-compact colour states -->
             <button type="button" class="nav-search-toggle nav-theme-toggle" id="themeBtn" aria-pressed="false"
                 aria-label="Switch to dark theme"><i class="fa-solid fa-moon"></i><i
-                    class="fa-solid fa-sun"></i></button>
+                    class="fa-solid fa-sun" id="themeSunIcon"></i></button>
 
             <!-- sits here rather than in .nav-topbar because that bar is
                  display:none below 640px; the nav pill survives every width -->

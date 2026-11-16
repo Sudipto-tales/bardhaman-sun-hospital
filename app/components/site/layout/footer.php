@@ -83,7 +83,7 @@ if (!$columns) {
 }
 
 $developer = $developer ?? ['name' => 'Promix', 'url' => 'https://promix.tech/', 'logo' => base_url('assets/promix-logo.png')];
-$tagline = $tagline ?? 'মানুষের সাথে ..... মানুষের পাশে';
+$tagline = $tagline ?? 'BEST FOR YOU AND YOUR FAMILY.';
 
 /* helper: a post's thumbnail / title / date / link */
 $postBits = static function (array $p): array {
@@ -150,7 +150,7 @@ $postBits = static function (array $p): array {
 
     <div class="ft__bottom">
         <p class="ft__bottom-copy"><?= e($copyright ?? '© ' . date('Y') . ' ' . $siteName . '. All rights reserved.') ?></p>
-        <p class="ft__bottom-tag" lang="bn" translate="no"><?= e($tagline ?? 'মানুষের সাথে ..... মানুষের পাশে') ?></p>
+        <p class="ft__bottom-tag" lang="bn" translate="no"><?= e($tagline ?? 'BEST FOR YOU AND YOUR FAMILY.') ?></p>
 <?php if ($legal): ?>
         <nav class="ftx-legal" aria-label="Legal">
 <?php foreach ($legal as $item): ?>

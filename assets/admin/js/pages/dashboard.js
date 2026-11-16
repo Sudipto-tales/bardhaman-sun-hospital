@@ -241,7 +241,7 @@
             <div class="welcome-card__copy">
                 <h2 class="welcome-card__hii">Hii <span class="welcome-card__wave">👋</span></h2>
                 <p class="welcome-card__sub">Welcome to the <b>${U.esc(siteName)}</b></p>
-                <p class="welcome-card__slogan" lang="bn">মানুষের সাথে ..... মানুষের পাশে</p>
+                <p class="welcome-card__slogan" lang="bn">BEST FOR YOU AND YOUR FAMILY.</p>
                 <p class="welcome-card__note">${U.esc(greetingLine)} Here is what has come in, and what is waiting on you.</p>
                 ${welcomeBadgesHtml(stats)}
             </div>

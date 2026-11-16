@@ -234,7 +234,7 @@ abstract class SiteController extends BaseController
             'departments' => $this->menuDepartments(),
             'posts' => array_slice(posts_published(), 0, 3),
             'social' => $this->social(),
-            'tagline' => (string) setting('general', 'taglineBn', 'মানুষের সাথে ..... মানুষের পাশে'),
+            'tagline' => (string) setting('general', 'taglineBn', 'BEST FOR YOU AND YOUR FAMILY.'),
             'copyright' => '© ' . date('Y') . ' '
                 . setting('general', 'name', 'The Sun Hospital') . '. All rights reserved.',
         ];
