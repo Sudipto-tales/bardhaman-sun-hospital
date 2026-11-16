@@ -71,7 +71,16 @@ $jsonLd = Schema::graph((array) ($schema ?? []));
                matters for one reason: Inter and Sora carry no Bengali glyphs,
                so the font has to be requested before first paint or the
                translated page renders in whatever the OS falls back to. */
-            if (/(^|;\s*)googtrans=[^;]*\/bn/.test(document.cookie)) {
+            if (/(^|;\s*)googtrans=[^;]*\/as/.test(document.cookie)) {
+                var el = document.documentElement;
+                el.lang = 'as';
+                el.dataset.lang = 'as';
+
+                var link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Assamese:wght@400;500;600;700&display=swap';
+                document.head.appendChild(link);
+            } else if (/(^|;\s*)googtrans=[^;]*\/bn/.test(document.cookie)) {
                 var el = document.documentElement;
                 el.lang = 'bn';
                 el.dataset.lang = 'bn';
@@ -111,7 +120,7 @@ $jsonLd = Schema::graph((array) ($schema ?? []));
     <meta property="og:title" content="<?= e($shareTitle) ?>">
     <meta property="og:description" content="<?= e($description) ?>">
     <meta property="og:site_name" content="<?= e($siteName) ?>">
-    <meta property="og:locale" content="en_IN">
+    <meta property="og:locale" content="as_IN">
 <?php if ($canonical !== ''): ?>
     <meta property="og:url" content="<?= e($canonical) ?>">
 <?php endif; ?>

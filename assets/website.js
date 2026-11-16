@@ -1563,14 +1563,14 @@
        ===================================================== */
     const LANG_COOKIE = 'googtrans';
 
-    const currentLang = () => (/(^|;\s*)googtrans=[^;]*\/bn/.test(document.cookie) ? 'bn' : 'en');
+    const currentLang = () => (/(^|;\s*)googtrans=[^;]*\/as/.test(document.cookie) ? 'as' : 'en');
 
     /* written twice: a host-only cookie, and a dot-domain one. Which of
        the two the widget reads depends on how the site is served, and
        setting both is cheaper than guessing. */
     const writeLangCookie = (lang) => {
-        const value = lang === 'bn' ? '/en/bn' : '';
-        const expiry = lang === 'bn' ? '' : ';expires=Thu, 01 Jan 1970 00:00:01 GMT';
+        const value = lang === 'as' ? '/en/as' : lang === 'bn' ? '/en/bn' : '';
+        const expiry = lang === 'bn' || lang === 'as' ? '' : ';expires=Thu, 01 Jan 1970 00:00:01 GMT';
 
         document.cookie = `${LANG_COOKIE}=${value};path=/${expiry}`;
         document.cookie = `${LANG_COOKIE}=${value};path=/;domain=${location.hostname}${expiry}`;
@@ -1595,18 +1595,18 @@
             });
         });
 
-        /* English needs no widget at all — no third-party request is made
-           unless the visitor actually asked for Bengali */
-        if (lang !== 'bn') return;
+/* English needs no widget at all — no third-party request is made
+   unless the visitor actually asked for Bengali or Assamese */
+if (lang !== 'bn' && lang !== 'as') return;
 
-        /* Left alone, the widget rewrites +91 90460 05557 into Bengali
-           numerals, which is a number nobody can dial. Tag the links
-           themselves rather than chasing each one through the generator, and
-           only where the text is actually an address or a number — a plain
-           "Email HR" label should still translate. */
-        $$('a[href^="tel:"], a[href^="mailto:"]')
-            .filter((a) => /[0-9@]/.test(a.textContent))
-            .forEach((a) => a.setAttribute('translate', 'no'));
+/* Left alone, the widget rewrites +91 90460 05557 into Bengali/Assamese
+   numerals, which is a number nobody can dial. Tag the links
+   themselves rather than chasing each one through the generator, and
+   only where the text is actually an address or a number — a plain
+   "Email HR" label should still translate. */
+$$('a[href^="tel:"], a[href^="mailto:"]')
+    .filter((a) => /[0-9@]/.test(a.textContent))
+    .forEach((a) => a.setAttribute('translate', 'no'));
 
         const mount = document.createElement('div');
         mount.id = 'google_translate_element';
@@ -1616,12 +1616,12 @@
             /* eslint-disable-next-line no-undef */
             new google.translate.TranslateElement({
                 pageLanguage: 'en',
-                includedLanguages: 'bn',
+                includedLanguages: 'bn,as',
                 autoDisplay: false,
             }, 'google_translate_element');
         };
 
-        /* Bengali runs to a different length than English, so every scroll
+        /* Assamese/Bengali runs to a different length than English, so every scroll
            trigger measured at DOMContentLoaded is wrong once the swap lands.
            Google marks completion with a .translated-* class on <html>. */
         const done = new MutationObserver(() => {

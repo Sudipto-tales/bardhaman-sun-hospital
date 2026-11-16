@@ -70,6 +70,7 @@ $link = static function (string $key, string $path, string $label) use ($active)
             <div class="nav-lang" id="navLang" role="group" aria-label="Language" translate="no">
                 <button type="button" data-lang="en" aria-pressed="true">EN</button>
                 <button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাং</button>
+                <button type="button" data-lang="as" aria-pressed="false" lang="as">অসম</button>
             </div>
 
             <a href="<?= e($emergencyHref ?? base_url('contact') . '#emergency') ?>" class="nav-emergency"><i class="fa-solid fa-truck-medical"></i> Emergency</a>

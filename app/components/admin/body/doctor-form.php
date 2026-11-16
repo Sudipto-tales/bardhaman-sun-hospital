@@ -96,7 +96,7 @@
                                     </div>
                                     <div class="field">
                                         <label for="f-lang">Languages</label>
-                                        <input type="text" id="f-lang" name="languages" placeholder="Bangla, English, Hindi">
+                                        <input type="text" id="f-lang" name="languages" placeholder="Bangla, English, Hindi, Assamese">
                                     </div>
                                     <div class="field">
                                         <label for="f-fee">Consultation fee (&#8377;)</label>
