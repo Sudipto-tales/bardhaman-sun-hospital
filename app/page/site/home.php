@@ -15,30 +15,11 @@ $reception = $site['reception'];
 $emergency = $site['emergency'];
 $street = $site['address'][1] ?? ($site['address'][0] ?? '');
 $deptCount = count($departments);
-$doctorCount = $stat('doctors', '36+');
+$doctorCount = $doctorTotal ? $doctorTotal . '+' : $stat('doctors', '36+');
 $mapQuery = $site['lat'] && $site['lng'] ? $site['lat'] . ',' . $site['lng'] : implode(', ', $site['address']);
-$nav = [
-    '#today' => 'Today', '#specialities' => 'Specialities', '#facilities' => 'Facilities',
-    '#doctors' => 'Doctors', '#packages' => 'Health checks', '#insurance' => 'Insurance', '#contact' => 'Contact',
-];
 $tones = ['tile--c2', '', 'tile--c3', 'tile--c4', ''];
 
-$branchPicker = static function () use ($branches): void {
-    if (!$branches) {
-        return;
-    } ?>
-            <fieldset class="branch full">
-              <legend>Branch</legend>
-<?php foreach ($branches as $i => $b): ?>
-              <label>
-                <input type="radio" name="branch" value="<?= e($b['name']) ?>" required<?= count($branches) === 1 ? ' checked' : '' ?>>
-                <span class="branch__ico"><i class="fa-solid fa-<?= $i === 0 ? 'hospital' : 'house-medical' ?>"></i></span>
-                <span class="branch__txt"><b><?= e($b['name']) ?></b><?= e($b['address']) ?></span>
-                <i class="fa-solid fa-circle-check branch__tick" aria-hidden="true"></i>
-              </label>
-<?php endforeach; ?>
-            </fieldset>
-<?php };
+$branchPicker = static fn () => App::render('site/bento/branch-picker', ['branches' => $branches]);
 
 $formHidden = static function () use ($csrf): void { ?>
             <input type="hidden" name="_token" value="<?= e($csrf) ?>">
@@ -46,48 +27,6 @@ $formHidden = static function () use ($csrf): void { ?>
             <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <?php };
 ?>
-<div class="strip" translate="no">
-  <div class="wrap">
-    <a class="strip__sos" href="<?= e($tel($emergency)) ?>"><i class="fa-solid fa-truck-medical"></i> Emergency 24×7: <?= e($emergency['number']) ?></a>
-    <div class="strip__info">
-      <span><i class="fa-solid fa-location-dot"></i> <?= e(trim($street . ', Bardhaman', ', ')) ?></span>
-<?php if ($site['email'] !== ''): ?>
-      <a href="mailto:<?= e($site['email']) ?>"><i class="fa-solid fa-envelope"></i> <?= e($site['email']) ?></a>
-<?php endif; ?>
-    </div>
-  </div>
-</div>
-
-<header class="header">
-  <div class="wrap">
-    <a class="brand" href="<?= $url() ?>" translate="no">
-      <img src="<?= e($site['logo']) ?>" alt="">
-      <span><b><?= e($site['name']) ?></b><small>Multispeciality · Bardhaman</small></span>
-    </a>
-    <nav class="nav" aria-label="Main">
-<?php foreach ($nav as $href => $label): ?>
-      <a href="<?= $href ?>"><?= $label ?></a>
-<?php endforeach; ?>
-    </nav>
-    <div class="lang" role="group" aria-label="Language" translate="no">
-      <button type="button" data-lang="en">EN</button><button type="button" data-lang="bn">বাং</button>
-    </div>
-    <button class="btn btn--grad" data-open="dlg-book"><i class="fa-solid fa-calendar-check"></i><span>Book appointment</span></button>
-    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i class="fa-solid fa-bars"></i></button>
-  </div>
-</header>
-
-<nav class="menu" id="menu" aria-label="Mobile">
-  <button class="menu__x" type="button" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
-<?php foreach ($nav as $href => $label): ?>
-  <a href="<?= $href ?>"><?= $label ?></a>
-<?php endforeach; ?>
-  <div class="lang" role="group" aria-label="Language" translate="no">
-    <button type="button" data-lang="en">English</button><button type="button" data-lang="bn">বাংলা</button>
-  </div>
-</nav>
-
-<main id="top">
 
 <section class="hero" id="hero" aria-label="Welcome">
   <video class="hero__video" muted playsinline loop preload="auto" poster="<?= $asset('video/hero-poster.jpg') ?>"
@@ -166,7 +105,7 @@ $formHidden = static function () use ($csrf): void { ?>
         <span class="tile__big" id="today-date">—</span>
       </article>
       <article class="tile s4">
-        <span class="live-dot" id="opd-status">General OPD</span>
+        <span class="live-dot" id="opd-status" data-opd>General OPD</span>
         <h3>General OPD</h3>
         <p id="opd-text" style="color:var(--ink-2)">Monday to Saturday, 9am – 5pm. No appointment needed.</p>
       </article>
@@ -329,7 +268,7 @@ $formHidden = static function () use ($csrf): void { ?>
   </div>
 </section>
 
-<section class="sec" id="doctors" data-has-doctors="<?= $data['doctors'] ? '1' : '0' ?>"<?= $data['doctors'] ? '' : ' hidden' ?>>
+<section class="sec" id="doctors" data-has-doctors="<?= $doctorTotal ? '1' : '0' ?>"<?= $doctorTotal ? '' : ' hidden' ?>>
   <div class="wrap">
     <div class="sec-head">
       <h2>Meet our doctors</h2>
@@ -422,7 +361,7 @@ $formHidden = static function () use ($csrf): void { ?>
   </div>
 </section>
 
-<?php if ($data['reviews']): ?>
+<?php if ($testimonials): ?>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="g-logo" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></symbol>
 </svg>
@@ -590,100 +529,3 @@ $formHidden = static function () use ($csrf): void { ?>
     <div class="pcar__dots" id="pcar-dots" role="group" aria-label="Choose partner"></div>
   </div>
 </section>
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot__grid">
-      <div>
-        <div class="foot__brand" translate="no"><img src="<?= e($site['logo']) ?>" alt=""><b><?= e($site['name']) ?></b></div>
-        <p>We offer the best health care for you and your family. <?= e(implode(', ', $site['address'])) ?>.</p>
-<?php if ($site['social']): ?>
-        <div class="foot__social">
-<?php foreach ($site['social'] as $s): ?>
-          <a href="<?= e($s['url']) ?>" aria-label="<?= e($s['label']) ?>" target="_blank" rel="noopener"><i class="<?= e($s['icon']) ?>"></i></a>
-<?php endforeach; ?>
-        </div>
-<?php endif; ?>
-      </div>
-      <div><h4>Hospital</h4><ul><li><a href="<?= $url('about') ?>">About us</a></li><li><a href="<?= $url('departments') ?>">Departments</a></li><li><a href="<?= $url('doctors') ?>">Doctors</a></li><li><a href="<?= $url('facilities') ?>">Facilities</a></li><li><a href="<?= $url('gallery') ?>">Gallery</a></li><li><a href="<?= $url('careers') ?>">Careers</a></li></ul></div>
-      <div><h4>Patients</h4><ul><li><a href="#contact">Book appointment</a></li><li><a href="#packages">Health checks</a></li><li><a href="#insurance">Insurance</a></li><li><a href="<?= $url('blog') ?>">Health tips</a></li><li><a href="#faq">FAQ</a></li><li><a href="<?= $url('contact') ?>">Contact us</a></li></ul></div>
-      <div><h4>Contact</h4><ul translate="no"><li><a href="<?= e($tel($reception)) ?>"><?= e($reception['number']) ?></a></li><li><a href="<?= e($tel($emergency)) ?>">Emergency <?= e($emergency['number']) ?></a></li><?php if ($site['email'] !== ''): ?><li><a href="mailto:<?= e($site['email']) ?>"><?= e($site['email']) ?></a></li><?php endif; ?><li>Open 24 hours, every day</li></ul></div>
-    </div>
-    <div class="foot__base"><span>© <span id="year"><?= date('Y') ?></span> <?= e($site['name']) ?>, Bardhaman</span><span><a href="<?= $url('terms') ?>">Terms</a> · <a href="<?= $url('privacy') ?>">Privacy</a><?= $site['regNo'] !== '' ? ' · Reg. No. ' . e($site['regNo']) : '' ?></span></div>
-  </div>
-</footer>
-
-<div class="fab">
-  <a class="call" href="<?= e($tel($emergency)) ?>" aria-label="Call emergency"><i class="fa-solid fa-phone"></i></a>
-  <a class="wa" href="https://wa.me/<?= e(ltrim($site['whatsapp'], '+')) ?>" target="_blank" rel="noopener" aria-label="WhatsApp us"><i class="fa-brands fa-whatsapp"></i></a>
-</div>
-
-<?php if ($offer): ?>
-<dialog id="dlg-offer" aria-labelledby="offer-t" data-frequency="<?= e($offer['frequency']) ?>">
-<?php if ($offer['dismissible']): ?>
-  <button class="dlg__x" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-<?php endif; ?>
-  <div class="offer__img"><img src="<?= e($offer['image'] ?: base_url('assets/video/still-3.jpg')) ?>" alt=""><div class="offer__date">Free<small>HEALTH CAMP</small></div></div>
-  <div class="dlg__body">
-    <h3 id="offer-t"><?= e($offer['title']) ?></h3>
-    <p><?= e($offer['body']) ?></p>
-    <div class="dlg__row">
-      <button class="btn btn--grad" data-close data-open="dlg-book" data-pick="cardiology"><i class="fa-solid fa-calendar-check"></i> <?= e($offer['linkLabel'] ?: 'Book a slot') ?></button>
-      <button class="btn btn--line" data-close>Maybe later</button>
-    </div>
-  </div>
-</dialog>
-<?php endif; ?>
-
-<dialog id="dlg-book" aria-labelledby="book-t">
-  <button class="dlg__x" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-  <div class="dlg__body">
-    <h3 id="book-t">Book an appointment</h3>
-    <p id="book-for">Reception will call you back to confirm the time.</p>
-    <form class="form" data-form method="post" action="<?= e($action) ?>" novalidate>
-<?php $formHidden(); ?>
-      <input type="hidden" name="doctor" value="">
-      <input type="hidden" name="message" value="">
-      <label>Your name<input required name="name" autocomplete="name"></label>
-      <label>Phone<input required name="phone" type="tel" autocomplete="tel" inputmode="numeric" pattern="[0-9+ ]{10,14}"></label>
-<?php $branchPicker(); ?>
-      <label class="full">Speciality<select name="department" data-dept-select></select></label>
-      <button class="btn btn--grad full" type="submit">Request a call-back</button>
-    </form>
-  </div>
-</dialog>
-
-<dialog id="dlg-doc" aria-labelledby="doc-t">
-  <button class="dlg__x" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-  <div class="dlg-doc__head"><span class="av-lg" id="doc-av"></span><div><h3 id="doc-t"></h3><span id="doc-spec"></span></div></div>
-  <div class="dlg__body">
-    <p id="doc-q" style="color:var(--ink-2)"></p>
-    <b id="doc-slots-t">Pick an OPD slot</b>
-    <div class="slots" id="doc-slots"></div>
-    <div class="dlg__row">
-      <button class="btn btn--grad" id="doc-book"><i class="fa-solid fa-calendar-check"></i> Request appointment</button>
-      <a class="btn btn--line" id="doc-profile" href="<?= $url('doctors') ?>">All doctors</a>
-    </div>
-  </div>
-</dialog>
-
-<dialog id="dlg-ins" aria-labelledby="ins-t">
-  <button class="dlg__x" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-  <div class="dlg__body">
-    <h3 id="ins-t">Check your cover</h3>
-    <p>Choose how you’re paying and we’ll tell you what to bring.</p>
-    <form class="form" id="ins-form">
-      <label class="full">I’m covered by<select id="ins-type"></select></label>
-      <button class="btn btn--grad full" type="submit">Check</button>
-    </form>
-    <div class="ins-result" id="ins-result" role="status"><i class="fa-solid fa-circle-check"></i><span></span></div>
-  </div>
-</dialog>
-
-<div class="toast" role="status" id="toast"><i class="fa-solid fa-circle-check"></i><span></span></div>
-
-<script>window.TSH_DATA = <?= json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;</script>
-<script src="<?= $asset('bento.js') ?>"></script>
-</body>
-</html>

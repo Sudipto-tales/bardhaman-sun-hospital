@@ -1,93 +1,195 @@
 <?php
 
-/**
- * Everything every public page needs, so that a page controller is only the
- * part that differs.
- *
- * The chrome — the document head, the header, the footer, the two popups —
- * is the same twelve queries on every one of the twenty pages, and it is all
- * settings, navigation and departments. Assembling it once here is what keeps
- * a page controller down to "fetch the rows this page is about".
- *
- * `page()` renders the chrome around the body template rather than each
- * template repeating the eight component calls. A page template is therefore
- * only the inside of <main>, which is also exactly what a block in
- * tools/build-pages.mjs was.
- */
 abstract class SiteController extends BaseController
 {
     /** Which nav link is lit: home | about | departments | facilities | careers | contact. */
     protected string $active = '';
 
-    /** Cached for the request — the footer and the mega menu ask for the same rows. */
     private ?array $menuDepartments = null;
 
-    /* ---------------------------------------------------------
-       Rendering
-       --------------------------------------------------------- */
+    private ?array $site = null;
+    private ?array $departmentsCache = null;
 
-    /**
-     * Render a page: chrome, then the body template, then the rest of the
-     * chrome.
-     *
-     * @param string $body  A file under app/page/site/, without the extension
-     * @param array  $data  Everything the body template reads, plus any of
-     *                      `head`, `header`, `footer`, `scripts` to override
-     */
     protected function page(string $body, array $data = []): void
     {
-        /* Through head() rather than merged over it: the page's own schema
-           nodes have to be appended to the site-wide graph, and a merge here
-           would replace it — leaving a Physician with no hospital to work for. */
         $head = $this->head($data['head'] ?? []);
-        /* The HTML reference applies the same over-hero / compact navbar
-           treatment on home and inner pages. Inner pages start on their own
-           banner, so they share the same body hook. */
-        $head['bodyClass'] ??= 'is-home';
-        $header = array_merge($this->header(), $data['header'] ?? []);
-        $footer = array_merge($this->footer(), $data['footer'] ?? []);
-        $scripts = array_merge(['pages' => true], $data['scripts'] ?? []);
+        $head['styles'] = ['assets/bento.css', 'assets/bento-pages.css'];
+        $head['bodyClass'] = 'is-bento page-' . $body;
+        $head['themeColor'] = '#22226B';
 
-        /* The hospital's own contact details, on every page whether or not its
-           controller thought to pass them. Eight of the twelve templates print
-           the reception number somewhere — usually in the closing band — and a
-           controller that forgets does not render an empty button, it renders
-           the number written into the component as a default. Which is the
-           repo-wide find-and-replace this conversion exists to end. */
+        $site = $this->site();
+        $departments = $this->departments();
+        $csrf = Csrf::token();
+        $action = base_url('api/public/enquiry');
+
         $data += [
-            'phone' => site_primary_phone(),
-            'email' => site_primary_email(),
+            'site' => $site,
+            'phone' => $site['reception'],
+            'email' => $site['email'],
+            'callAction' => $this->callAction($site['reception']),
+            'csrf' => $csrf,
+            'action' => $action,
+            'branches' => $site['branches'],
         ];
 
-        /* The closing band's second button, ready-made: `tel:` when there is a
-           number and an empty array when there is not, which is what the
-           component reads as "print one button, not two". */
-        $data += ['callAction' => $this->callAction($data['phone'])];
-
         App::render('site/layout/head', $head);
-        App::render('site/layout/header', $header);
-
-        echo "\n    <main id=\"top\">\n";
+        App::render('site/bento/header', ['site' => $site, 'nav' => $this->nav(), 'home' => $body === 'home']);
+        echo "\n<main id=\"top\">\n";
         render_view('/app/page/site/' . $body . '.php', $data);
-        echo "\n    </main>\n\n";
+        echo "\n</main>\n";
+        App::render('site/bento/footer', [
+            'site' => $site,
+            'columns' => $this->footerColumns(),
+            'departments' => array_slice($departments, 0, 8),
+            'hours' => $this->openingHours(),
+        ]);
+        App::render('site/bento/dialogs', [
+            'site' => $site,
+            'offer' => $this->offer(),
+            'cookie' => $this->popups()['cookie'],
+            'csrf' => $csrf,
+            'action' => $action,
+        ]);
+        echo '<script>window.TSH_DATA = ' . bento_json($this->bentoData($departments)) . ";</script>\n";
+        echo '<script src="' . e(base_url('assets/bento.js')) . "\"></script>\n</body>\n</html>\n";
+    }
 
-        if (($data['prefooter'] ?? true) !== false) {
-            App::render('site/layout/prefooter', is_array($data['prefooter'] ?? null) ? $data['prefooter'] : []);
+    protected function departments(): array
+    {
+        return $this->departmentsCache ??= departments_published();
+    }
+
+    protected function site(): array
+    {
+        if ($this->site !== null) {
+            return $this->site;
         }
 
-        App::render('site/layout/footer', $footer);
+        $reception = site_primary_phone();
+        $emergency = trim((string) setting('contact', 'emergencyNumber', '')) ?: $reception['number'];
 
-        /* Above the scripts, always: popups.js reads window.TMH_POPUPS once,
-           at parse time, and a config echoed after it is a config it never
-           sees. Both widgets print a <script> and no markup. */
-        $popups = $this->popups();
+        return $this->site = [
+            'name' => (string) setting('general', 'name', 'The Sun Hospital'),
+            'logo' => site_url((string) setting('general', 'logo', ''), base_url('assets/logo-tsh.png')),
+            'since' => (string) setting('general', 'establishedYear', ''),
+            'regNo' => (string) setting('general', 'registrationNo', ''),
+            'reception' => $reception,
+            'emergency' => ['number' => $emergency, 'digits' => site_digits($emergency)],
+            'whatsapp' => site_digits((string) setting('contact', 'whatsapp', '')) ?: $reception['digits'],
+            'whatsappMessage' => (string) setting('contact', 'whatsappMessage', ''),
+            'email' => site_primary_email(),
+            'address' => site_address_lines(),
+            'directions' => (string) setting('contact', 'directions', ''),
+            'lat' => (float) setting('contact', 'mapLat', 0),
+            'lng' => (float) setting('contact', 'mapLng', 0),
+            'social' => $this->social(),
+            'branches' => site_branches(),
+            'phones' => array_values(array_filter((array) setting('contact', 'phones', []), static fn ($p) => is_array($p) && trim((string) ($p['number'] ?? '')) !== '')),
+            'emails' => array_values(array_filter((array) setting('contact', 'emails', []), static fn ($m) => is_array($m) && trim((string) ($m['address'] ?? '')) !== '')),
+        ];
+    }
 
-        App::render('site/widget/cookie-bar', $popups['cookie']);
-        App::render('site/widget/ads-popup', $popups['ads']);
+    protected function mapQuery(): string
+    {
+        $site = $this->site();
+        if ($site['lat'] && $site['lng']) {
+            return $site['lat'] . ',' . $site['lng'];
+        }
+        $lines = array_filter(array_map('trim', $site['address']));
 
-        App::render('site/layout/scripts', array_merge($scripts, [
-            'popups' => $popups['cookie']['enabled'] || $popups['ads']['enabled'],
-        ]));
+        return $lines ? implode(', ', $lines) : 'Bardhaman, West Bengal 713101';
+    }
+
+    protected function nav(): array
+    {
+        $route = '/' . trim((string) ($_GET['route'] ?? ''), '/');
+        $items = nav_for_location('header') ?: [
+            ['label' => 'Home', 'href' => '/'], ['label' => 'About', 'href' => '/about'],
+            ['label' => 'Departments', 'href' => '/departments'], ['label' => 'Doctors', 'href' => '/doctors'],
+            ['label' => 'Facilities', 'href' => '/facilities'], ['label' => 'Blog', 'href' => '/blog'],
+            ['label' => 'Contact', 'href' => '/contact'],
+        ];
+
+        return array_map(function (array $item) use ($route): array {
+            $href = (string) ($item['href'] ?? '');
+            $path = '/' . trim((string) parse_url($href, PHP_URL_PATH), '/');
+            $active = $path === '/' ? $route === '/' : ($route === $path || str_starts_with($route, $path . '/'));
+            if ($path === '/departments' && $this->active === 'departments') {
+                $active = true;
+            }
+
+            return ['label' => (string) ($item['label'] ?? ''), 'href' => site_url($href), 'active' => $active, 'external' => ($item['target'] ?? '') === '_blank'];
+        }, $items);
+    }
+
+    protected function footerColumns(): array
+    {
+        $columns = [];
+        foreach (['footer-2' => 'Hospital', 'footer-1' => 'Patients', 'footer-3' => 'Help'] as $location => $title) {
+            $links = array_map(static fn ($item) => [
+                'label' => (string) ($item['label'] ?? ''),
+                'href' => site_url((string) ($item['href'] ?? '')),
+            ], nav_for_location($location));
+            if ($links) {
+                $columns[] = ['title' => $title, 'links' => $links];
+            }
+        }
+
+        return $columns ?: [
+            ['title' => 'Hospital', 'links' => [
+                ['label' => 'About us', 'href' => base_url('about')], ['label' => 'Departments', 'href' => base_url('departments')],
+                ['label' => 'Doctors', 'href' => base_url('doctors')], ['label' => 'Facilities', 'href' => base_url('facilities')],
+                ['label' => 'Careers', 'href' => base_url('careers')],
+            ]],
+            ['title' => 'Patients', 'links' => [
+                ['label' => 'Book appointment', 'href' => base_url('contact') . '#book'], ['label' => 'Health checks', 'href' => base_url('/') . '#packages'],
+                ['label' => 'Health tips', 'href' => base_url('blog')], ['label' => 'Gallery', 'href' => base_url('gallery')],
+            ]],
+        ];
+    }
+
+    protected function offer(): ?array
+    {
+        $ads = $this->popups()['ads'];
+        $today = date('Y-m-d');
+
+        if (!$ads['enabled'] || $ads['title'] === ''
+            || ($ads['start'] !== '' && $today < $ads['start'])
+            || ($ads['end'] !== '' && $today > $ads['end'])) {
+            return null;
+        }
+
+        return $ads;
+    }
+
+    protected function bentoData(array $departments): array
+    {
+        $tests = array_map(static fn (array $t): array => [
+            $t['name'], $t['icon'] ?: 'fa-vial', (int) $t['price'], ((int) $t['discountPrice']) ?: null,
+        ], lab_tests_published('test'));
+
+        $reviews = array_map(static fn (array $t): array => [
+            'name' => (string) $t['name'],
+            'when' => (string) ($t['role'] ?? ''),
+            'stars' => (int) ($t['rating'] ?: 5),
+            'text' => (string) $t['text'],
+        ], testimonials_published());
+
+        return [
+            'base' => rtrim(base_url('/'), '/') . '/',
+            'departments' => array_map(static fn (array $d): array => [
+                'slug' => (string) $d['id'],
+                'name' => (string) $d['name'],
+                'icon' => (string) ($d['icon'] ?: 'fa-hospital'),
+                'lead' => trim(strip_tags((string) ($d['lead'] ?? ''))),
+                'conditions' => array_slice(bento_list((array) ($d['conditions'] ?? [])), 0, 6),
+            ], $departments),
+            'doctors' => bento_doctors(doctors_published(), $departments),
+            'tests' => $tests,
+            'reviews' => $reviews,
+            'partners' => bento_partners(),
+            'reception' => $this->site()['reception']['number'],
+        ];
     }
 
     /* ---------------------------------------------------------
