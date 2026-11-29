@@ -1,133 +1,106 @@
 <?php
+$heading = static fn (array $section, string $fallback): string => trim((string) ($section['data']['title'] ?? '')) ?: $fallback;
+$url = static fn (string $path = ''): string => e(base_url($path));
+$date = static fn ($d): string => $d ? date('j M', strtotime((string) $d)) : '';
+$depts = array_values(array_unique(array_filter(array_column($jobs, 'dept'))));
+$slug = static fn (string $s): string => trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($s)), '-');
 
-/**
- * The careers page.
- *
- * Four bands, each a `page_sections` row, so the switch walks the sections it
- * was given rather than listing them itself.
- *
- * The openings list is rendered here and marked `data-server`, which is what
- * tells initCareers() in assets/pages.js to filter the rows in place rather
- * than rebuild them from window.TMH_JOBS. #jobFilter, #jobCount and #jobEmpty
- * are the other ids that script looks for.
- *
- * $sections     [key => row] in render order
- * $whyUs        the tick list beside the photo
- * $offer        the benefit cards
- * $openings     the vacancies band's heading and its empty message
- * $contactHr    the closing band
- * $jobs         open vacancies
- * $careersEmail the mailbox HR reads
- */
+App::render('site/bento/banner', [
+    'crumb' => [['label' => 'Careers']],
+    'eyebrow' => count($jobs) . ' open role' . (count($jobs) === 1 ? '' : 's'),
+    'title' => 'Build your career <strong>close to home</strong>',
+    'lead' => 'Consultant, nursing, technician and support roles — with funded training, rosters published a month ahead and promotion from inside first.',
+    'image' => $bannerImage,
+    'imageAlt' => 'The team at The Sun Hospital',
+    'actions' => array_filter([
+        ['href' => '#openings', 'label' => 'See open roles', 'icon' => 'fa-briefcase'],
+        $careersEmail !== '' ? ['href' => 'mailto:' . $careersEmail, 'label' => 'Email HR', 'icon' => 'fa-envelope'] : null,
+    ]),
+]);
 
-$heading = static function (array $section, string $fallback): string {
-    $title = trim((string) ($section['data']['title'] ?? ''));
-
-    return $title === '' ? $fallback : $title;
-};
-?>
-<?php App::render('site/block/banner', [
-    'crumb' => [['label' => 'Home', 'href' => base_url('/')], ['label' => 'Careers']],
-    'title' => 'Work Where The',
-    'strong' => 'Work Still Counts',
-    'lead' => 'Two hundred and forty people run this hospital. Nobody here is a resource number, and nobody is asked to do unpaid overtime to cover a gap in the roster.',
-    'img' => $bannerImage ?? '',
-    'chips' => ['240 staff', 'Internal-first promotion', 'Course fees funded'],
-    'primary' => ['href' => '#openings', 'label' => 'See Open Roles'],
-    'ghost' => ($careersEmail ?? '') !== ''
-        ? ['href' => 'mailto:' . $careersEmail, 'icon' => 'fa-paper-plane', 'label' => 'Email HR']
-        : [],
-]); ?>
-
-<?php foreach ($sections as $key => $section): ?>
-<?php switch ($key):
-    /* ============ WHY US ============ */
-    case 'why-us': ?>
-<?php App::render('site/block/intro', [
-    'section' => 'Why Us',
-    'eyebrow' => 'Working Here',
-    'title' => $heading($section, 'A small hospital that <strong>keeps its promises</strong>'),
-    'body' => [
-        'The Sun is trust-run, so surpluses go back into equipment and pay rather than out to shareholders. That is the whole reason the rota is honest and the training budget survives a bad year.',
-        'You will not be anonymous. Two hundred and forty staff means the medical director knows your name, and it also means a mistake gets discussed with you rather than filed about you.',
-        'Most of our senior nursing posts were filled from inside. Every vacancy is advertised internally before it reaches this page.',
-    ],
-    'checks' => $whyUs['checks'] ?? [],
-    'img' => $introImage ?? '',
-    'imgAlt' => 'Inside The Sun Hospital',
-    'badge' => [
-        'icon' => 'fa-user-nurse',
-        'title' => 'Two thirds promoted from within',
-        'text' => 'Senior nursing posts go to our own staff first.',
-    ],
-]); ?>
-<?php break; ?>
-
-<?php /* ============ WHAT WE OFFER ============ */
-    case 'what-we-offer': ?>
-<?php App::render('site/block/cards', [
-    'section' => 'What We Offer',
-    'eyebrow' => 'The Package',
-    'title' => $heading($section, 'What You Actually <strong>Get In Return</strong>'),
-    'items' => $offer['benefits'] ?? [],
-    'alt' => true,
-]); ?>
-<?php break; ?>
-
-<?php /* ============ OPEN ROLES ============ */
-    case 'openings': ?>
-    <section class="pg-section" id="openings" data-section="Open Roles">
-        <div class="pg-wrap">
-            <div class="section-head">
-                <span class="eyebrow">Current Vacancies</span>
-                <!-- raw: section headings carry <strong> on the emphasised half -->
-                <h2><?= trim((string) ($openings['title'] ?? '')) !== ''
-                    ? e($openings['title'])
-                    : 'Open <strong>Positions</strong>' ?></h2>
-            </div>
-
-            <div class="cr-toolbar">
-                <span class="cr-toolbar__count" id="jobCount" role="status"><?= count($jobs) ?> open role<?= count($jobs) === 1 ? '' : 's' ?></span>
-                <div class="cr-filter">
-                    <label for="jobFilter">Department</label>
-                    <!-- initCareers() adds one option per department it finds
-                         on the rows below -->
-                    <select id="jobFilter">
-                        <option value="">All departments</option>
-                    </select>
-                </div>
-            </div>
-
-            <ul class="cr-jobs" id="jobList" data-server<?= $jobs ? '' : ' hidden' ?>>
-<?php foreach ($jobs as $job): ?>
-<?php App::render('site/card/job', ['job' => $job + ['slug' => $job['id'] ?? '', 'posted' => $job['postedAt'] ?? '', 'closes' => $job['closesAt'] ?? '']]); ?>
-<?php endforeach; ?>
-            </ul>
-
-            <div class="cr-empty" id="jobEmpty"<?= $jobs ? ' hidden' : '' ?>>
-                <i class="fa-solid fa-inbox"></i>
-                <h3>Nothing open right now</h3>
-                <p><?= e($openings['emptyMessage'] ?? 'We post roles here as soon as they are approved. Send your CV anyway — speculative applications are kept on file for six months and matched against new vacancies.') ?></p>
-<?php if (($careersEmail ?? '') !== ''): ?>
-                <a href="mailto:<?= e($careersEmail) ?>?subject=<?= e(rawurlencode('Speculative application')) ?>" class="btn-primary"><i
-                        class="fa-solid fa-paper-plane"></i> Email your CV</a>
+foreach ($sections as $key => $section):
+switch ($key):
+case 'why-us':
+    $checks = bento_list((array) ($whyUs['checks'] ?? [])); ?>
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="intro">
+      <article class="tile intro__txt">
+        <span class="eyebrow">Working here</span>
+        <h2><?= e($heading($section, 'Why people stay')) ?></h2>
+        <p>A district hospital where the medical director knows your name and takes your call.</p>
+<?php if ($checks): ?>
+        <ul class="checks"><?php foreach ($checks as $c): ?><li><?= e($c) ?></li><?php endforeach; ?></ul>
 <?php endif; ?>
-            </div>
-        </div>
-    </section>
-<?php break; ?>
+      </article>
+      <div class="intro__side">
+        <figure class="tile t-photo" style="margin:0;min-height:260px"><img src="<?= e($introImage) ?>" alt="A consultation at The Sun Hospital" loading="lazy"></figure>
+        <article class="tile tile--c3"><span class="tile__big" data-count="<?= count($jobs) ?>"><?= count($jobs) ?></span><span class="tile__label">roles open right now</span></article>
+      </div>
+    </div>
+  </div>
+</section>
+<?php break;
 
-<?php /* ============ CONTACT HR ============ */
-    case 'contact-hr': ?>
-<?php App::render('site/block/cta', [
-    'section' => 'Contact HR',
-    'title' => $heading($section, 'Not seeing your role?'),
-    'text' => 'Send a CV with a line about what you want to do. HR reads every one and replies within a week, even when the answer is no.',
-    'primary' => ($careersEmail ?? '') !== ''
-        ? ['href' => 'mailto:' . $careersEmail, 'label' => $careersEmail, 'icon' => 'fa-paper-plane']
-        : [],
-    'secondary' => ['href' => base_url('contact'), 'label' => 'Contact HR', 'icon' => 'fa-arrow-right'],
-]); ?>
-<?php break; ?>
-<?php endswitch; ?>
+case 'what-we-offer':
+    $benefits = (array) ($offer['benefits'] ?? []);
+    if (!$benefits) {
+        break;
+    } ?>
+<section class="sec" id="offer">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Benefits</span><h2><?= e($heading($section, 'What we offer')) ?></h2></div></div>
+    <div class="bento bento--feat">
+<?php foreach ($benefits as $i => $b): $tone = [0 => 'tile--grad', 3 => 'tile--deep'][$i % 6] ?? ''; ?>
+      <article class="tile feat feat--num <?= $tone ?> s<?= count($benefits) % 3 === 0 ? 4 : 6 ?>"><span class="tile__ico"><i class="fa-solid <?= e($b['icon'] ?? 'fa-star') ?>"></i></span><h3><?= e($b['title'] ?? '') ?></h3><p><?= e($b['text'] ?? '') ?></p></article>
 <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+<?php break;
+
+case 'openings': ?>
+<section class="sec" id="openings">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Openings</span><h2><?= e($heading($section, 'Open roles')) ?></h2></div><p>Choose a role to read the full description and apply online.</p></div>
+<?php if (!$jobs): ?>
+    <div class="tile dir__empty"><i class="fa-solid fa-briefcase"></i><h3><?= e(($openings['emptyMessage'] ?? '') ?: 'Nothing open right now.') ?></h3><?php if ($careersEmail !== ''): ?><a class="btn btn--deep" href="mailto:<?= e($careersEmail) ?>" style="align-self:center">Send your CV</a><?php endif; ?></div>
+<?php else: ?>
+<?php if (count($depts) > 1): ?>
+    <div class="filters" data-chips="#jobs" role="group" aria-label="Filter by department">
+      <button type="button" data-v="all" aria-pressed="true">All roles</button>
+<?php foreach ($depts as $d): ?>
+      <button type="button" data-v="<?= e($slug($d)) ?>" aria-pressed="false"><?= e($d) ?></button>
+<?php endforeach; ?>
+    </div>
+<?php endif; ?>
+    <div class="jobs" id="jobs">
+<?php foreach ($jobs as $i => $j): ?>
+      <a class="job" href="<?= $url('careers/' . $j['id']) ?>" data-cat="<?= e($slug((string) $j['dept'])) ?>" style="--tone:var(--<?= bento_tone($i) ?>)">
+        <span class="job__ico"><i class="fa-solid fa-briefcase-medical"></i></span>
+        <div><h3><?= e($j['title']) ?></h3><div class="job__meta"><?php foreach ([['fa-hospital', $j['dept']], ['fa-clock', $j['type']], ['fa-location-dot', $j['location']], ['fa-award', $j['experience']], ['fa-calendar-xmark', $j['closesAt'] ? 'Closes ' . $date($j['closesAt']) : '']] as [$ic, $v]): if ($v): ?><span><i class="fa-solid <?= $ic ?>"></i><?= e($v) ?></span><?php endif; endforeach; ?></div></div>
+        <span class="job__go"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+<?php endforeach; ?>
+    </div>
+<?php endif; ?>
+  </div>
+</section>
+<?php break;
+
+case 'contact-hr':
+    App::render('site/bento/cta', [
+        'id' => 'hr',
+        'eyebrow' => 'Human resources',
+        'title' => e($heading($section, 'Talk to HR')),
+        'text' => 'Don’t see your role? Send a CV anyway — we keep them on file for six months and call when something opens.',
+        'tone' => 'deep',
+        'icon' => 'fa-people-group',
+        'actions' => array_filter([
+            $careersEmail !== '' ? ['href' => 'mailto:' . $careersEmail, 'label' => $careersEmail, 'icon' => 'fa-envelope'] : null,
+            ['href' => 'tel:' . $site['reception']['digits'], 'label' => $site['reception']['number'], 'icon' => 'fa-phone'],
+        ]),
+    ]);
+    break;
+endswitch;
+endforeach;

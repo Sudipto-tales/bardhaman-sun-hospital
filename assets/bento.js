@@ -118,6 +118,13 @@
   });
   requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('is-ready')));
 
+  const BOX = '.gal__item, .phero__img, .t-photo, .pcard__img, .scard__img, .person__img, .mini a';
+  const broken = (img) => img.closest(BOX)?.classList.add('img-broken');
+  $$('img').forEach((img) => {
+    if (img.complete && img.getAttribute('src') && !img.naturalWidth) broken(img);
+    else img.addEventListener('error', () => broken(img), { once: true });
+  });
+
   const lazyVid = $('[data-lazy-src]');
   if (lazyVid && !reduced) {
     new IntersectionObserver((es, o) => es.forEach((e) => {
@@ -532,14 +539,17 @@
 
   const lb = $('#lightbox');
   if (lb) {
-    const img = $('img', lb), cap = $('figcaption', lb), frame = $('iframe', lb);
+    const img = $('img', lb), cap = $('figcaption', lb), frame = $('iframe', lb), vid = $('video', lb);
     let list = [], at = 0;
     const show = (i) => {
       at = (i + list.length) % list.length;
       const a = list[at];
-      const video = a.dataset.video;
-      frame.hidden = !video; img.hidden = !!video;
-      if (video) frame.src = video; else { frame.src = 'about:blank'; img.src = a.href; img.alt = a.dataset.caption || ''; }
+      const yt = a.dataset.video, mp4 = a.dataset.mp4;
+      frame.hidden = !yt; vid.hidden = !mp4; img.hidden = !!(yt || mp4);
+      frame.src = yt || 'about:blank';
+      vid.pause();
+      if (mp4) { vid.src = mp4; vid.play().catch(() => {}); } else vid.removeAttribute('src');
+      if (!yt && !mp4) { img.src = a.href; img.alt = a.dataset.caption || ''; }
       cap.textContent = a.dataset.caption || '';
     };
     document.addEventListener('click', (e) => {
@@ -549,7 +559,7 @@
       show(list.indexOf(a)); lb.showModal();
     });
     $$('[data-lb]', lb).forEach((b) => b.addEventListener('click', () => show(at + +b.dataset.lb)));
-    lb.addEventListener('close', () => { frame.src = 'about:blank'; });
+    lb.addEventListener('close', () => { frame.src = 'about:blank'; vid.pause(); });
     addEventListener('keydown', (e) => { if (!lb.open) return; if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
   }
 

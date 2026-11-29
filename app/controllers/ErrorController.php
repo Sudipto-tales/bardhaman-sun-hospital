@@ -74,7 +74,7 @@ class ErrorController extends SiteController
                 'noindex' => true,
             ],
             'notFoundMessage' => $message,
-            'departments' => $this->menuDepartments(),
+            'departments' => $this->departments(),
             'bannerImage' => (string) setting('seo', 'defaultOgImage', ''),
             /* The pre-footer sells the site to somebody who is already lost.
                One clear way back is more use than four claims. */

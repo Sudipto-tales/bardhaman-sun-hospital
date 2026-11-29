@@ -9,22 +9,23 @@
  * before treating it as a published commitment.
  */
 ?>
-<?php App::render('site/block/banner', [
-    'crumb' => [['label' => 'Home', 'href' => base_url('/')], ['label' => 'Privacy Policy']],
-    'title' => 'Privacy',
-    'strong' => 'Policy',
+<?php
+$who = '<strong>' . e($site['name']) . '</strong>, ' . e(implode(', ', array_slice($site['address'], 1) ?: $site['address']));
+App::render('site/bento/banner', [
+    'crumb' => [['label' => 'Privacy policy']],
+    'eyebrow' => 'Your data',
+    'title' => 'Privacy <strong>policy</strong>',
     'lead' => 'What this website collects, why we need it, who ever sees it, and how to have it corrected or removed.',
-    'img' => $bannerImage ?? '',
+    'icon' => 'fa-user-shield',
     'chips' => ['DPDP Act, 2023', 'No data sold', 'Updated August 2026'],
-    'primary' => ['href' => base_url('terms'), 'label' => 'Terms & Conditions'],
-    'ghost' => ['href' => base_url('contact'), 'icon' => 'fa-envelope', 'label' => 'Ask a Question'],
+    'actions' => [['href' => base_url('terms'), 'label' => 'Terms & conditions', 'icon' => 'fa-file-contract'], ['href' => base_url('contact'), 'label' => 'Ask a question', 'icon' => 'fa-envelope']],
 ]); ?>
 
-<?php App::render('site/block/legal', [
+<?php App::render('site/bento/legal', [
     'updated' => '12 August 2026',
     'call' => $callAction ?? [],
     'intro' => [
-        '<strong>The Sun Hospital</strong>, G.T. Road, Bardhaman, West Bengal 713101, is responsible for the personal data collected through this website.',
+        $who . ', is responsible for the personal data collected through this website.',
         'This policy covers the website only — enquiry forms, appointment requests, job applications and the ordinary technical records a web server keeps. Your <strong>medical records</strong> are held separately under the hospital\'s clinical records policy and the confidentiality rules that bind its doctors.',
     ],
     'sections' => [
@@ -35,7 +36,7 @@
                 'Only what a form asks for, plus what any web server records automatically:',
             ],
             'list' => [
-                '<strong>Enquiries and appointment requests</strong> — your name, phone number, email address, the department or doctor you asked for, a preferred date, and whatever you write in the message box.',
+                '<strong>Enquiries and appointment requests</strong> — your name, phone number, email address (optional), the branch, department or doctor you asked for, a preferred date and time or OPD slot, and whatever you write in the message box.',
                 '<strong>Job applications</strong> — your name, contact details, the post applied for, and the CV or documents you attach.',
                 '<strong>Technical records</strong> — IP address, browser and device type, the pages you opened and when. These are kept in server logs.',
                 '<strong>Cookies</strong> — a small number, described below.',

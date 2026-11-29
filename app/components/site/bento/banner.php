@@ -8,7 +8,7 @@ $tone = $tone ?? 'deep';
 $icon = $icon ?? '';
 $statTones = ['c1', 'c4', 'c3', 'c2'];
 ?>
-<section class="phero phero--<?= e($tone) ?><?= $image === '' ? ' phero--noimg' : '' ?>">
+<section class="phero phero--<?= e($tone) ?><?= $image === '' ? ' phero--noimg' : '' ?><?= mb_strlen(strip_tags(html_entity_decode((string) $title))) > 40 ? ' phero--long' : '' ?>">
   <div class="wrap">
 <?php if ($crumb): ?>
     <nav class="crumbs" aria-label="Breadcrumb"><ol>

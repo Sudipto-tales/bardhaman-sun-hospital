@@ -9,23 +9,23 @@
  * carry <strong> and links.
  */
 ?>
-<?php App::render('site/block/banner', [
-    'crumb' => [['label' => 'Home', 'href' => base_url('/')], ['label' => 'Terms & Conditions']],
-    /* Escaped by the component, so the ampersand is written plainly here. */
-    'title' => 'Terms &',
-    'strong' => 'Conditions',
+<?php
+$who = '<strong>' . e($site['name']) . '</strong>, ' . e(implode(', ', array_slice($site['address'], 1) ?: $site['address']));
+App::render('site/bento/banner', [
+    'crumb' => [['label' => 'Terms & conditions']],
+    'eyebrow' => 'The small print',
+    'title' => 'Terms &amp; <strong>conditions</strong>',
     'lead' => 'The rules this website is offered under — what it promises, what it does not, and where to take a question it does not answer.',
-    'img' => $bannerImage ?? '',
+    'icon' => 'fa-file-contract',
     'chips' => ['Plain language', 'Indian law', 'Updated August 2026'],
-    'primary' => ['href' => base_url('privacy'), 'label' => 'Privacy Policy'],
-    'ghost' => ['href' => base_url('contact'), 'icon' => 'fa-envelope', 'label' => 'Ask a Question'],
+    'actions' => [['href' => base_url('privacy'), 'label' => 'Privacy policy', 'icon' => 'fa-user-shield'], ['href' => base_url('contact'), 'label' => 'Ask a question', 'icon' => 'fa-envelope']],
 ]); ?>
 
-<?php App::render('site/block/legal', [
+<?php App::render('site/bento/legal', [
     'updated' => '12 August 2026',
     'call' => $callAction ?? [],
     'intro' => [
-        'This website is published by <strong>The Sun Hospital</strong>, G.T. Road, Bardhaman, West Bengal 713101. Using it — reading a page, sending an enquiry, requesting an appointment — means you accept the terms below.',
+        'This website is published by ' . $who . '. Using it — reading a page, sending an enquiry, requesting an appointment — means you accept the terms below.',
         'If you do not accept them, please use the phone number at the top of the page instead. Nothing here limits any right you have under Indian law that cannot be given up by agreement.',
     ],
     'sections' => [
