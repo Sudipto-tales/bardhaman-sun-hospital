@@ -40,7 +40,7 @@ abstract class SiteController extends BaseController
         App::render('site/bento/footer', [
             'site' => $site,
             'columns' => $this->footerColumns(),
-            'departments' => array_slice($departments, 0, 8),
+            'departments' => array_slice($this->menuDepartments(), 0, 10),
             'hours' => $this->openingHours(),
         ]);
         App::render('site/bento/dialogs', [

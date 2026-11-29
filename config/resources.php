@@ -130,6 +130,8 @@ return [
         'search' => ['name', 'lead', 'menuNote'],
         'sort' => ['name', 'order', 'status', 'updatedAt'],
         'fields' => [
+            'featured' => 'bool',
+            'tone' => 'string',
             'name' => 'string',
             'icon' => 'string',
             'menuNote' => 'string',
@@ -332,6 +334,25 @@ return [
         ],
         'filters' => ['source' => ['type' => 'string'], 'featured' => ['type' => 'bool']],
         'required' => ['text', 'name'],
+    ],
+
+    'partners' => [
+        'table' => 'partners',
+        'key' => 'slug',
+        'label' => 'name',
+        'search' => ['name', 'note'],
+        'sort' => ['name', 'type', 'order', 'status', 'updatedAt'],
+        'fields' => [
+            'name' => 'string',
+            'type' => ['type' => 'string', 'enum' => ['scheme', 'insurer', 'tpa'], 'default' => 'insurer'],
+            'nowCalled' => 'string',
+            'logo' => 'string',
+            'tone' => 'string',
+            'note' => 'text',
+            'bring' => 'text',
+        ],
+        'filters' => ['type' => ['type' => 'string']],
+        'required' => ['name', 'type'],
     ],
 
     'faqs' => [

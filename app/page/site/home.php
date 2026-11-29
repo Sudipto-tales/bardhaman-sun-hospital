@@ -18,6 +18,14 @@ $deptCount = count($departments);
 $doctorCount = $doctorTotal ? $doctorTotal . '+' : $stat('doctors', '36+');
 $mapQuery = $site['lat'] && $site['lng'] ? $site['lat'] . ',' . $site['lng'] : implode(', ', $site['address']);
 $tones = ['tile--c2', '', 'tile--c3', 'tile--c4', ''];
+$defaults = bento_home_sections();
+$blocks = [];
+$S = static function (string $key, string $field) use ($sections, $defaults) {
+    $v = $sections[$key]['data'][$field] ?? null;
+    return ($v === null || $v === '' || $v === []) ? ($defaults[$key][1][$field] ?? '') : $v;
+};
+$T = static fn (string $key, string $field): string => e((string) $S($key, $field));
+$sections = array_filter($sections, static fn ($k) => $k !== 'hero', ARRAY_FILTER_USE_KEY);
 
 $branchPicker = static fn () => App::render('site/bento/branch-picker', ['branches' => $branches]);
 
@@ -38,14 +46,14 @@ $formHidden = static function () use ($csrf): void { ?>
     <div class="doors__logo"><img src="<?= e($site['logo']) ?>" alt=""></div>
   </div>
   <div class="wrap hero__inner">
-    <p class="hero__welcome">Welcome to</p>
+    <p class="hero__welcome"><?= $T('hero', 'welcome') ?></p>
     <h1 class="hero__name" aria-label="<?= e($site['name']) ?>" translate="no">
       <span class="w" data-split>The</span> <span class="w sun" data-split>Sun</span><br><span class="w" data-split>Hospital</span>
     </h1>
-    <p class="hero__place">Bardhaman’s multispeciality hospital — <?= e($stat('beds', '204')) ?> beds, <?= e($doctorCount) ?> consultants and an emergency that never closes.</p>
+    <p class="hero__place"><?= e(strtr((string) $S('hero', 'lead'), ['{beds}' => $stat('beds', '204'), '{doctors}' => $doctorCount])) ?></p>
     <div class="hero__actions">
-      <button class="btn btn--grad" data-open="dlg-book"><i class="fa-solid fa-calendar-check"></i> Book an appointment</button>
-      <a class="btn btn--ghost" href="#doctors"><i class="fa-solid fa-user-doctor"></i> Find a doctor</a>
+      <button class="btn btn--grad" data-open="dlg-book"><i class="fa-solid fa-calendar-check"></i> <?= $T('hero', 'primaryLabel') ?></button>
+      <a class="btn btn--ghost" href="<?= $url('doctors') ?>"><i class="fa-solid fa-user-doctor"></i> <?= $T('hero', 'ghostLabel') ?></a>
     </div>
   </div>
   <div class="hero__ctrl">
@@ -79,18 +87,19 @@ $formHidden = static function () use ($csrf): void { ?>
   </div>
   <div class="wrap">
     <div class="pstrip">
-      <a class="pstrip__label" href="#insurance"><i class="fa-solid fa-shield-heart"></i><span>Cashless with <b>12 partners</b></span></a>
+      <a class="pstrip__label" href="#insurance"><i class="fa-solid fa-shield-heart"></i><span>Cashless with <b><?= count($partners) ?> partners</b></span></a>
       <div class="pstrip__view" aria-label="Cashless partners"><div class="marquee__track" data-partner-track></div></div>
       <a class="pstrip__all" href="#insurance">See all <i class="fa-solid fa-arrow-down"></i></a>
     </div>
   </div>
 </div>
 
+<?php ob_start(); ?>
 <section class="sec" id="today">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Today at The Sun</h2>
-      <p>What’s open right now, and what to expect if you come in today.</p>
+      <h2><?= $T('today', 'title') ?></h2>
+      <p><?= $T('today', 'lead') ?></p>
     </div>
     <div class="bento">
       <article class="tile tile--c2 s5 r3 t-emg">
@@ -137,7 +146,9 @@ $formHidden = static function () use ($csrf): void { ?>
     </div>
   </div>
 </section>
+<?php $blocks['today'] = ob_get_clean(); ?>
 
+<?php ob_start(); ?>
 <section class="sec" id="about">
   <div class="wrap bento">
     <figure class="tile t-photo s7 r3" style="margin:0">
@@ -145,22 +156,22 @@ $formHidden = static function () use ($csrf): void { ?>
       <figcaption><i class="fa-solid fa-location-dot"></i> <?= e($site['directions'] ?: $street) ?></figcaption>
     </figure>
     <article class="tile t-story s5 r2">
-      <h2>A big hospital that still feels local</h2>
-      <p>The Sun Hospital brings specialist care to Bardhaman, so families don’t have to travel to Kolkata for heart surgery, a spine operation or a high-risk delivery.</p>
+      <h2><?= $T('about', 'title') ?></h2>
+      <p><?= $T('about', 'body') ?></p>
       <p><?= $site['since'] !== '' ? 'Since ' . e($site['since']) . ' we’ve' : 'We’ve' ?> grown to <?= e($stat('beds', '204')) ?> beds, four operating theatres and a cath lab that runs every hour of the year — while keeping the habits patients tell us they value: doctors who explain in Bangla, and a daily call to the family.</p>
       <a class="btn btn--line tile__foot" href="<?= $url('about') ?>" style="align-self:flex-start">Read our story</a>
     </article>
     <article class="tile tile--grad t-mission s5">
       <h3>Our mission</h3>
       <ul class="ticks">
-        <li>To provide hope, care &amp; cure.</li>
-        <li>To provide high quality, cost-effective healthcare to all.</li>
-        <li>To serve with a “patient first” motto and work towards patient-centred care.</li>
+<?php foreach (bento_list((array) $S('about', 'mission')) as $m): ?>
+        <li><?= e($m) ?></li>
+<?php endforeach; ?>
       </ul>
     </article>
     <figure class="tile tile--deep t-vision s6 r2" style="margin:0">
       <figcaption>Our vision</figcaption>
-      <blockquote>To bring healthcare of standard to this region, to value as a premier hospital in the city, and to touch the lives of the people we serve through excellence in clinical care, quality &amp; commitment.</blockquote>
+      <blockquote><?= $T('about', 'vision') ?></blockquote>
       <img src="<?= e($site['logo']) ?>" alt="" class="t-vision__logo">
     </figure>
 <?php foreach ([['beds', 204, 'Beds', 'c1'], ['doctors', 36, 'Doctors &amp; consultants', 'c4'], ['icu-beds', 34, 'ICU beds', 'c3'], ['staff', 240, 'Staff', 'c2']] as [$key, $fallback, $label, $tone]): ?>
@@ -168,12 +179,14 @@ $formHidden = static function () use ($csrf): void { ?>
 <?php endforeach; ?>
   </div>
 </section>
+<?php $blocks['about'] = ob_get_clean(); ?>
 
+<?php ob_start(); ?>
 <section class="sec" id="specialities">
   <div class="wrap">
     <div class="sec-head">
-      <h2><?= $deptCount ?> specialities,<br>one building</h2>
-      <p>Pick a speciality to see what it treats and who you’ll see.</p>
+      <h2><?= e(str_replace('{count}', (string) $deptCount, (string) $S('specialities', 'title'))) ?></h2>
+      <p><?= $T('specialities', 'lead') ?></p>
     </div>
     <div class="spec">
       <aside class="spec__panel" id="spec-panel" aria-live="polite"></aside>
@@ -181,12 +194,14 @@ $formHidden = static function () use ($csrf): void { ?>
     </div>
   </div>
 </section>
+<?php $blocks['specialities'] = ob_get_clean(); ?>
 
+<?php ob_start(); ?>
 <section class="sec" id="facilities">
   <div class="wrap">
     <div class="sec-head">
-      <h2>What’s inside</h2>
-      <p>Keep scrolling — each facility stops and stacks so you can read one at a time.</p>
+      <h2><?= $T('facilities', 'title') ?></h2>
+      <p><?= $T('facilities', 'lead') ?></p>
     </div>
     <div class="stack">
       <article class="scard" style="--n:0">
@@ -252,26 +267,20 @@ $formHidden = static function () use ($csrf): void { ?>
     </div>
 
     <div class="bento" style="grid-auto-rows:auto">
-<?php foreach ([
-    ['fa-droplet', 'Blood bank link', 'Licensed storage with a direct line to the district blood bank.'],
-    ['fa-pills', '24-hour pharmacy', 'Every drug on the hospital formulary, day and night.'],
-    ['fa-person-walking', 'Physiotherapy', 'Ward rounds every morning, outpatient gym every afternoon.'],
-    ['fa-utensils', 'Hospital kitchen', 'Renal, cardiac, diabetic and post-surgical diets cooked on site.'],
-    ['fa-wheelchair', 'Accessible', 'Ramps, lifts and accessible toilets on every floor.'],
-    ['fa-wifi', 'For visitors', 'Free Wi-Fi, cafeteria, prayer room and attendant lounge.'],
-    ['fa-baby', 'Maternity block', 'Antenatal care, delivery and NICU on one floor.'],
-] as [$icon, $title, $text]): ?>
-      <article class="tile fac s3 m-half"><span class="tile__ico"><i class="fa-solid <?= $icon ?>"></i></span><h3><?= $title ?></h3><p><?= $text ?></p></article>
+<?php foreach (array_slice($facilities, 0, 7) as $f): ?>
+      <article class="tile fac s3 m-half"><span class="tile__ico"><i class="fa-solid <?= e($f['icon'] ?: 'fa-hospital') ?>"></i></span><h3><?= e($f['title']) ?></h3><p><?= e($f['text']) ?></p></article>
 <?php endforeach; ?>
       <a class="tile tile--c1 fac s3 m-half" href="<?= $url('facilities') ?>" style="text-decoration:none"><span class="tile__ico"><i class="fa-solid fa-arrow-right"></i></span><h3>All facilities</h3><p style="color:#fff;opacity:.9">Wards, theatres, ICU and more.</p></a>
     </div>
   </div>
 </section>
+<?php $blocks['facilities'] = ob_get_clean(); ?>
 
+<?php ob_start(); ?>
 <section class="sec" id="doctors" data-has-doctors="<?= $doctorTotal ? '1' : '0' ?>"<?= $doctorTotal ? '' : ' hidden' ?>>
   <div class="wrap">
     <div class="sec-head">
-      <h2>Meet our doctors</h2>
+      <h2><?= $T('doctors', 'title') ?></h2>
       <div class="arrows">
         <a class="btn btn--line" href="<?= $url('doctors') ?>">All doctors</a>
         <button type="button" data-scroll="-1" aria-label="Previous doctors"><i class="fa-solid fa-arrow-left"></i></button>
@@ -282,28 +291,30 @@ $formHidden = static function () use ($csrf): void { ?>
     <div class="docs" id="docs"></div>
   </div>
 </section>
+<?php $blocks['doctors'] = ob_get_clean(); ?>
 
+<?php ob_start(); ?>
 <section class="sec" id="visit">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Your visit, step by step</h2>
-      <p>From the first call to your report — so you know what happens next.</p>
+      <h2><?= $T('visit', 'title') ?></h2>
+      <p><?= $T('visit', 'lead') ?></p>
     </div>
     <ol class="steps">
-      <li class="step"><i class="fa-solid fa-phone"></i><h3>Book or walk in</h3><p>Book online or call reception. General OPD needs no appointment.</p></li>
-      <li class="step"><i class="fa-solid fa-id-card"></i><h3>Register at reception</h3><p>Bring a photo ID, old prescriptions and your Swasthya Sathi, WBHS or insurance card.</p></li>
-      <li class="step"><i class="fa-solid fa-user-doctor"></i><h3>See your doctor</h3><p>Your consultant explains the plan in Bangla, Hindi or English.</p></li>
-      <li class="step"><i class="fa-solid fa-vial"></i><h3>Tests the same day</h3><p>Lab and imaging are in the building, so most tests happen before you leave.</p></li>
-      <li class="step"><i class="fa-brands fa-whatsapp"></i><h3>Report on your phone</h3><p>Routine reports arrive the same day. Follow-up is booked before you go.</p></li>
+<?php foreach ((array) $S('visit', 'steps') as $i => $st): ?>
+      <li class="step"><i class="<?= ['fa-solid fa-phone', 'fa-solid fa-id-card', 'fa-solid fa-user-doctor', 'fa-solid fa-vial', 'fa-brands fa-whatsapp'][$i % 5] ?>"></i><h3><?= e($st['title'] ?? '') ?></h3><p><?= e($st['text'] ?? '') ?></p></li>
+<?php endforeach; ?>
     </ol>
   </div>
 </section>
+<?php $blocks['visit'] = ob_get_clean(); ?>
 
+<?php ob_start(); ?>
 <section class="sec" id="packages">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Health checks &amp; lab tests</h2>
-      <p>Book online, give samples at home or here, and get your report the same day.</p>
+      <h2><?= $T('packages', 'title') ?></h2>
+      <p><?= $T('packages', 'lead') ?></p>
     </div>
     <div class="bento" style="grid-auto-rows:auto">
 <?php foreach ($packages as $i => $pk): $hot = $i === (count($packages) > 1 ? 1 : -1); ?>
@@ -336,17 +347,19 @@ $formHidden = static function () use ($csrf): void { ?>
     </div>
   </div>
 </section>
+<?php $blocks['packages'] = ob_get_clean(); ?>
 
+<?php ob_start(); ?>
 <section class="sec" id="insurance">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Cashless partners</h2>
-      <p>Bring your card and a photo ID to the insurance desk on the ground floor — we handle the paperwork.</p>
+      <h2><?= $T('insurance', 'title') ?></h2>
+      <p><?= $T('insurance', 'lead') ?></p>
     </div>
     <div class="partners">
       <article class="tile tile--grad pt-count">
         <span class="tile__ico"><i class="fa-solid fa-shield-heart"></i></span>
-        <span class="pt-count__n">12</span>
+        <span class="pt-count__n"><?= count($partners) ?></span>
         <h3>cashless partners</h3>
         <p>Government schemes, insurers and TPAs — get treated without paying up front.</p>
         <ul class="ticks ticks--sm"><li>Pre-authorisation raised by our desk</li><li>Emergency treatment before payment</li></ul>
@@ -360,7 +373,9 @@ $formHidden = static function () use ($csrf): void { ?>
     </div>
   </div>
 </section>
+<?php $blocks['insurance'] = ob_get_clean(); ?>
 
+<?php ob_start(); ?>
 <?php if ($testimonials): ?>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="g-logo" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></symbol>
@@ -368,7 +383,7 @@ $formHidden = static function () use ($csrf): void { ?>
 <section class="sec" id="stories" aria-labelledby="reviews-t">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="reviews-t">What patients say</h2>
+      <h2 id="reviews-t"><?= $T('stories', 'title') ?></h2>
       <div class="arrows">
         <button type="button" data-gr data-dir="-1" aria-label="Previous review"><i class="fa-solid fa-arrow-left"></i></button>
         <button type="button" data-gr data-dir="1" aria-label="Next review"><i class="fa-solid fa-arrow-right"></i></button>
@@ -398,16 +413,18 @@ $formHidden = static function () use ($csrf): void { ?>
   </div>
 </section>
 <?php endif; ?>
+<?php $blocks['stories'] = ob_get_clean(); ?>
 
+<?php ob_start(); ?>
 <section class="sec" id="emergency">
   <div class="wrap">
     <div class="emg">
       <div>
-        <h2>In an emergency</h2>
+        <h2><?= $T('emergency', 'title') ?></h2>
         <ol class="emg__steps">
-          <li><span><b>Call us or come straight in</b><span>Our ambulance can reach most of Bardhaman town quickly.</span></span></li>
-          <li><span><b>Go to the front entrance</b><span>The ambulance lane leads straight to the resuscitation bay.</span></span></li>
-          <li><span><b>Treatment starts first</b><span>Paperwork and payment come later. Bring ID and old reports if you can.</span></span></li>
+<?php foreach ((array) $S('emergency', 'steps') as $st): ?>
+          <li><span><b><?= e($st['title'] ?? '') ?></b><span><?= e($st['text'] ?? '') ?></span></span></li>
+<?php endforeach; ?>
         </ol>
         <div class="emg__call">
           <a class="btn btn--white" href="<?= e($tel($emergency)) ?>" translate="no"><i class="fa-solid fa-phone"></i> <?= e($emergency['number']) ?></a>
@@ -421,16 +438,18 @@ $formHidden = static function () use ($csrf): void { ?>
     </div>
   </div>
 </section>
+<?php $blocks['emergency'] = ob_get_clean(); ?>
 
+<?php ob_start(); ?>
 <?php if ($posts): ?>
 <section class="sec" id="articles">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Health tips from our doctors</h2>
+      <h2><?= $T('articles', 'title') ?></h2>
       <a class="btn btn--line" href="<?= $url('blog') ?>">All articles</a>
     </div>
     <div class="bento" style="grid-auto-rows:auto">
-<?php foreach ($posts as $i => $post):
+<?php foreach (array_slice($posts, 0, max(1, (int) $S('articles', 'limit'))) as $i => $post):
     $big = $i === 0;
     $tone = $tones[$i % count($tones)];
     $muted = $tone === '' ? ' style="color:var(--ink-2)"' : '';
@@ -454,13 +473,15 @@ $formHidden = static function () use ($csrf): void { ?>
   </div>
 </section>
 <?php endif; ?>
+<?php $blocks['articles'] = ob_get_clean(); ?>
 
+<?php ob_start(); ?>
 <?php if ($faqs): ?>
 <section class="sec" id="faq">
   <div class="wrap faq">
     <div class="faq__side">
       <div class="tile tile--sun" style="min-height:180px">
-        <h2 style="font-size:clamp(1.8rem,3vw,2.5rem)">Questions people ask us</h2>
+        <h2 style="font-size:clamp(1.8rem,3vw,2.5rem)"><?= $T('faq', 'title') ?></h2>
       </div>
       <div class="tile tile--deep">
         <h3>Still not sure?</h3>
@@ -476,13 +497,15 @@ $formHidden = static function () use ($csrf): void { ?>
   </div>
 </section>
 <?php endif; ?>
+<?php $blocks['faq'] = ob_get_clean(); ?>
 
+<?php ob_start(); ?>
 <section class="sec" id="contact">
   <div class="wrap">
     <div class="book">
       <div class="book__l">
-        <h2>Book a visit in under a minute</h2>
-        <p>Tell us what you need and which branch suits you. Reception will call you back to confirm a time — within two working hours.</p>
+        <h2><?= $T('contact', 'title') ?></h2>
+        <p><?= $T('contact', 'lead') ?></p>
         <div class="book__lines" translate="no">
           <a href="<?= e($tel($reception)) ?>"><i class="fa-solid fa-phone"></i> <?= e($reception['number']) ?> · Reception</a>
           <a href="<?= e($tel($emergency)) ?>"><i class="fa-solid fa-truck-medical"></i> <?= e($emergency['number']) ?> · Emergency</a>
@@ -513,11 +536,13 @@ $formHidden = static function () use ($csrf): void { ?>
     </div>
   </div>
 </section>
+<?php $blocks['contact'] = ob_get_clean(); ?>
 
+<?php ob_start(); ?>
 <section class="sec" id="partners" aria-labelledby="partners-t">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="partners-t">Our cashless partners</h2>
+      <h2 id="partners-t"><?= $T('partners', 'title') ?></h2>
       <div class="arrows">
         <button type="button" data-pc data-dir="-1" aria-label="Previous partner"><i class="fa-solid fa-arrow-left"></i></button>
         <button type="button" data-pc data-dir="1" aria-label="Next partner"><i class="fa-solid fa-arrow-right"></i></button>
@@ -529,3 +554,6 @@ $formHidden = static function () use ($csrf): void { ?>
     <div class="pcar__dots" id="pcar-dots" role="group" aria-label="Choose partner"></div>
   </div>
 </section>
+<?php $blocks['partners'] = ob_get_clean(); ?>
+
+<?php foreach (array_keys($sections ?: bento_home_sections()) as $key) { echo $blocks[$key] ?? ''; } ?>

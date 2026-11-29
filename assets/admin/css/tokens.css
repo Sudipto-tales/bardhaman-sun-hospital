@@ -10,19 +10,19 @@
 
 :root {
     /* ---- brand ---- */
-    --brand-red: #2F9E44;
-    --brand-red-soft: #57C06E;
-    --brand-magenta: #1E7A34;
-    --brand-magenta-deep: #145A2B;
-    --brand-navy: #1E4E7C;
-    --brand-blue: #2E6CA8;
-    --accent-orange: #F79A1E;
+    --brand-red: #F7871E;
+    --brand-red-soft: #FFB15E;
+    --brand-magenta: #EF4B5B;
+    --brand-magenta-deep: #C2307A;
+    --brand-navy: #22226B;
+    --brand-blue: #1E78C8;
+    --accent-orange: #FFC23A;
 
     /* ---- semantic ---- */
-    --good: #2E7D32;
+    --good: #2E9E48;
     --bad: #C62828;
-    --warn: #F79A1E;
-    --info: #2E6CA8;
+    --warn: #E08A00;
+    --info: #1E78C8;
 
     /* Tinted backgrounds for badges, banners and toast discs. Kept as
        explicit hex rather than colour-mix so the dark theme can retune
@@ -33,18 +33,18 @@
     --info-bg: #E7EFF9;
 
     /* ---- surfaces ---- */
-    --bg: #F2F6F3;
+    --bg: #F3F2F9;
     --surface: #FFFFFF;
-    --surface-2: #F6FBF7;
-    --surface-3: #EDF5EF;
+    --surface-2: #F8F7FC;
+    --surface-3: #EEEDF7;
     --sidebar-bg: #FFFFFF;
-    --hairline: #E1EAE6;
-    --hairline-strong: #CFE0D6;
+    --hairline: #E4E2EF;
+    --hairline-strong: #D2CFE4;
 
     /* ---- text ---- */
-    --text-dark: #23302B;
-    --text-mid: #566560;
-    --text-muted: #8A9A92;
+    --text-dark: #1D1B3A;
+    --text-mid: #5A5975;
+    --text-muted: #8C8AA6;
     --text-on-brand: #FFFFFF;
 
     /* ---- type ----
@@ -52,8 +52,8 @@
        (the site's own stylesheet) does. Baloo 2 is the brand lockup only;
        Noto Sans Bengali carries the logo slogan, which loses its
        conjuncts in a Latin face. */
-    --font-head: 'Poppins', system-ui, -apple-system, sans-serif;
-    --font-body: 'Poppins', system-ui, -apple-system, sans-serif;
+    --font-head: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-brand: 'Baloo 2', 'Poppins', cursive;
     --font-bn: 'Noto Sans Bengali', 'Poppins', sans-serif;
 
@@ -98,11 +98,11 @@
     --radius-full: 999px;
 
     /* ---- elevation ---- */
-    --card-shadow: 0 10px 24px -12px rgba(15, 59, 70, .22), 0 2px 6px -2px rgba(0, 0, 0, .05);
-    --card-shadow-hover: 0 22px 40px -18px rgba(15, 59, 70, .32), 0 4px 10px -4px rgba(0, 0, 0, .07);
-    --overlay-shadow: 0 32px 64px -24px rgba(8, 37, 44, .45);
+    --card-shadow: 0 10px 24px -12px rgba(34, 34, 107, .2), 0 2px 6px -2px rgba(0, 0, 0, .05);
+    --card-shadow-hover: 0 22px 40px -18px rgba(34, 34, 107, .3), 0 4px 10px -4px rgba(0, 0, 0, .07);
+    --overlay-shadow: 0 32px 64px -24px rgba(34, 34, 107, .45);
     --inset-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);
-    --sidebar-shadow: 6px 0 24px -12px rgba(15, 59, 70, .25);
+    --sidebar-shadow: 6px 0 24px -12px rgba(34, 34, 107, .22);
 
     /* Cards sit on a tinted background and are edged in white rather than a
        hairline, so the surface reads as lifted instead of outlined. Dark
@@ -123,7 +123,7 @@
     --series-2: var(--brand-blue);
     --series-3: var(--brand-navy);
     --series-4: var(--accent-orange);
-    --grid-line: #E1EAE6;
+    --grid-line: #E4E2EF;
 
     color-scheme: light;
 }
@@ -137,12 +137,12 @@
    AA target moves when the background does.
    ========================================================= */
 [data-theme='dark'] {
-    --brand-red: #51C06A;
-    --brand-red-soft: #74D08A;
-    --brand-magenta: #3FA957;
-    --brand-magenta-deep: #2E8F45;
-    --brand-navy: #4E88CC;
-    --brand-blue: #63A4E4;
+    --brand-red: #FF9B3D;
+    --brand-red-soft: #FFB872;
+    --brand-magenta: #FF6B79;
+    --brand-magenta-deep: #E0559A;
+    --brand-navy: #8E8EF0;
+    --brand-blue: #5FA8EE;
     --accent-orange: #FBB04A;
 
     --good: #6ABF6E;
@@ -155,17 +155,17 @@
     --warn-bg: #33281A;
     --info-bg: #1C2733;
 
-    --bg: #0E1512;
-    --surface: #19211D;
-    --surface-2: #212A25;
-    --surface-3: #29332D;
-    --sidebar-bg: #141B17;
-    --hairline: #2C3A33;
-    --hairline-strong: #3B4A41;
+    --bg: #0F0E1F;
+    --surface: #1A1930;
+    --surface-2: #222139;
+    --surface-3: #2A2944;
+    --sidebar-bg: #141327;
+    --hairline: #302E4C;
+    --hairline-strong: #3E3C5E;
 
-    --text-dark: #EAF2EE;
-    --text-mid: #A7B8AF;
-    --text-muted: #7B8B83;
+    --text-dark: #ECEBF7;
+    --text-mid: #AEACC9;
+    --text-muted: #807E9E;
 
     --card-shadow: 0 10px 24px -14px rgba(0, 0, 0, .7), 0 2px 6px -2px rgba(0, 0, 0, .4);
     --card-shadow-hover: 0 22px 40px -20px rgba(0, 0, 0, .8), 0 4px 10px -4px rgba(0, 0, 0, .5);
@@ -174,7 +174,7 @@
     --sidebar-shadow: 6px 0 24px -14px rgba(0, 0, 0, .8);
     --card-edge: var(--hairline);
 
-    --grid-line: #2C3A33;
+    --grid-line: #302E4C;
 
     color-scheme: dark;
 }

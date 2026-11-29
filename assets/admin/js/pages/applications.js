@@ -172,6 +172,8 @@
                         <dl class="kv">
                             <dt>Experience</dt><dd>${U.esc(row.experience || '—')}</dd>
                             <dt>Currently at</dt><dd>${U.esc(row.currentEmployer || '—')}</dd>
+                            <dt>Location</dt><dd>${U.esc(row.location || '—')}</dd>
+                            ${Object.values(row.details || {}).map((d) => `<dt>${U.esc(d.label)}</dt><dd>${/^https?:\/\//.test(d.value) ? `<a href="${U.esc(d.value)}" target="_blank" rel="noopener">${U.esc(d.value)}</a>` : U.esc(d.value)}</dd>`).join('')}
                             <dt>CV</dt><dd>${row.cvFile
                                 ? `<button type="button" class="btn btn--link btn--sm" data-cv>${U.esc(row.cvFile)}</button>`
                                 : '<span class="muted">Not attached</span>'}</dd>

@@ -25,7 +25,7 @@ class HomeController extends SiteController
             'packages' => array_slice(lab_tests_published('package'), 0, 3),
             'facilities' => facilities_published(),
             'faqs' => $faqs,
-            'posts' => posts_published(['limit' => 5]),
+            'posts' => posts_published(['limit' => 12]),
             'reviews' => GoogleReviews::summary(),
             'testimonials' => testimonials_published(),
             'partners' => bento_partners(),

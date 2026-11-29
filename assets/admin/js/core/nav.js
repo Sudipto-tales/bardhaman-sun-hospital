@@ -50,6 +50,7 @@ window.TMH_NAV = [
             { key: 'blog', label: 'Blog & News', icon: 'fa-newspaper', href: 'blog' },
             { key: 'blog-categories', label: 'Categories', icon: 'fa-tags', href: 'blog-categories' },
             { key: 'testimonials', label: 'Testimonials', icon: 'fa-comment-medical', href: 'testimonials' },
+            { key: 'partners', label: 'Insurance partners', icon: 'fa-shield-heart', href: 'partners' },
             { key: 'faqs', label: 'FAQs', icon: 'fa-circle-question', href: 'faqs' },
             { key: 'gallery-items', label: 'Our Gallery', icon: 'fa-photo-film', href: 'gallery-items' },
             { key: 'gallery', label: 'Media Gallery', icon: 'fa-images', href: 'gallery' },

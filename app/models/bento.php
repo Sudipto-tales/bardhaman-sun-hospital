@@ -12,7 +12,8 @@ function bento_dept_tones(array $departments): array
 {
     $out = [];
     foreach (array_values($departments) as $i => $d) {
-        $out[(string) $d['id']] = bento_tone($i);
+        $tone = (string) ($d['tone'] ?? '');
+        $out[(string) $d['id']] = in_array($tone, BENTO_TONES, true) ? $tone : bento_tone($i);
     }
 
     return $out;
@@ -109,6 +110,25 @@ function bento_doctors(array $doctors, array $departments): array
 
 function bento_partners(): array
 {
+    static $cache = null;
+    if ($cache !== null) {
+        return $cache;
+    }
+    $rows = partners_published();
+    if ($rows) {
+        $labels = ['scheme' => 'scheme', 'insurer' => 'Insurer', 'tpa' => 'TPA'];
+        return $cache = array_map(static fn (array $p, int $i): array => array_filter([
+            'id' => (string) $p['id'],
+            'name' => (string) $p['name'],
+            'type' => $labels[$p['type']] ?? 'Insurer',
+            'now' => (string) ($p['nowCalled'] ?? ''),
+            'logo' => site_url((string) ($p['logo'] ?? '')),
+            'tone' => 'var(--' . (($p['tone'] ?? '') ?: bento_tone($i)) . ')',
+            'note' => (string) ($p['note'] ?? ''),
+            'bring' => (string) ($p['bring'] ?? ''),
+        ], static fn ($v) => $v !== ''), $rows, array_keys($rows));
+    }
+
     $logo = static fn (string $f): string => base_url('assets/partners/' . $f . '.png');
 
     return [
@@ -130,4 +150,74 @@ function bento_partners(): array
 function bento_json(array $data): string
 {
     return json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+}
+
+function bento_home_sections(): array
+{
+    return [
+        'hero' => ['Welcome banner', [
+            'welcome' => 'Welcome to',
+            'lead' => 'Bardhaman’s multispeciality hospital — {beds} beds, {doctors} consultants and an emergency that never closes.',
+            'primaryLabel' => 'Book an appointment',
+            'ghostLabel' => 'Find a doctor',
+        ]],
+        'today' => ['Today at the hospital', [
+            'title' => 'Today at The Sun',
+            'lead' => 'What’s open right now, and what to expect if you come in today.',
+        ]],
+        'about' => ['About & mission', [
+            'title' => 'A big hospital that still feels local',
+            'body' => 'The Sun Hospital brings specialist care to Bardhaman, so families don’t have to travel to Kolkata for heart surgery, a spine operation or a high-risk delivery.',
+            'mission' => [
+                ['text' => 'To provide hope, care & cure.'],
+                ['text' => 'To provide high quality, cost-effective healthcare to all.'],
+                ['text' => 'To serve with a “patient first” motto and work towards patient-centred care.'],
+            ],
+            'vision' => 'To bring healthcare of standard to this region, to value as a premier hospital in the city, and to touch the lives of the people we serve through excellence in clinical care, quality & commitment.',
+        ]],
+        'specialities' => ['Specialities explorer', [
+            'title' => '{count} specialities, one building',
+            'lead' => 'Pick a speciality to see what it treats and who you’ll see.',
+        ]],
+        'facilities' => ['Facilities', [
+            'title' => 'What’s inside',
+            'lead' => 'Keep scrolling — each facility stops and stacks so you can read one at a time.',
+        ]],
+        'doctors' => ['Doctors strip', ['title' => 'Meet our doctors']],
+        'visit' => ['Your visit, step by step', [
+            'title' => 'Your visit, step by step',
+            'lead' => 'From the first call to your report — so you know what happens next.',
+            'steps' => [
+                ['title' => 'Book or walk in', 'text' => 'Book online or call reception. General OPD needs no appointment.'],
+                ['title' => 'Register at reception', 'text' => 'Bring a photo ID, old prescriptions and your Swasthya Sathi, WBHS or insurance card.'],
+                ['title' => 'See your doctor', 'text' => 'Your consultant explains the plan in Bangla, Hindi or English.'],
+                ['title' => 'Tests the same day', 'text' => 'Lab and imaging are in the building, so most tests happen before you leave.'],
+                ['title' => 'Report on your phone', 'text' => 'Routine reports arrive the same day. Follow-up is booked before you go.'],
+            ],
+        ]],
+        'packages' => ['Health checks & lab tests', [
+            'title' => 'Health checks & lab tests',
+            'lead' => 'Book online, give samples at home or here, and get your report the same day.',
+        ]],
+        'insurance' => ['Cashless partners', [
+            'title' => 'Cashless partners',
+            'lead' => 'Bring your card and a photo ID to the insurance desk on the ground floor — we handle the paperwork.',
+        ]],
+        'stories' => ['Patient reviews', ['title' => 'What patients say']],
+        'emergency' => ['Emergency & map', [
+            'title' => 'In an emergency',
+            'steps' => [
+                ['title' => 'Call us or come straight in', 'text' => 'Our ambulance can reach most of Bardhaman town quickly.'],
+                ['title' => 'Go to the front entrance', 'text' => 'The ambulance lane leads straight to the resuscitation bay.'],
+                ['title' => 'Treatment starts first', 'text' => 'Paperwork and payment come later. Bring ID and old reports if you can.'],
+            ],
+        ]],
+        'articles' => ['Health tips', ['title' => 'Health tips from our doctors', 'limit' => 5]],
+        'faq' => ['FAQ', ['title' => 'Questions people ask us']],
+        'contact' => ['Booking form', [
+            'title' => 'Book a visit in under a minute',
+            'lead' => 'Tell us what you need and which branch suits you. Reception will call you back to confirm a time — within two working hours.',
+        ]],
+        'partners' => ['Partner logos carousel', ['title' => 'Our cashless partners']],
+    ];
 }

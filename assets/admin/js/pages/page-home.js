@@ -32,7 +32,7 @@
             crumb: [{ label: 'Pages', href: 'pages' }, { label: 'Home Page' }],
             title: 'Home',
             accent: 'Page',
-            sub: 'Twelve sections, in the order they appear on the home page. Drag a card to move a section; switch it off to hide it.',
+            sub: 'Fifteen sections, in the order they appear on the home page. Drag a card to move a section; switch it off to hide it.',
             actions: `
                 <a class="btn btn--ghost" href="${SITE}" target="_blank" rel="noopener">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i> View page</a>`,
@@ -64,133 +64,139 @@
         label: 'Content source', value: note, href, source: label,
     });
 
+    const SECTIONS = {
+        hero: () => F.sect({
+            key: 'hero', label: 'Welcome banner', open: true, enabled: true,
+            sub: 'The video hero with the door-opening animation. The hospital name comes from General settings.',
+            fields: [
+                F.text({ name: 'hero.welcome', label: 'Small line above the name', placeholder: 'Welcome to' }),
+                F.textarea({ name: 'hero.lead', label: 'Standfirst', rows: 2,
+                    hint: '{beds} and {doctors} are replaced with the live numbers.' }),
+                F.text({ name: 'hero.primaryLabel', label: 'Booking button label' }),
+                F.text({ name: 'hero.ghostLabel', label: 'Doctors button label' }),
+            ],
+        }),
+        today: () => F.sect({
+            key: 'today', label: 'Today at the hospital', enabled: on('today'),
+            sub: 'Live open/closed tiles: emergency, OPD, lab, visiting hours.',
+            fields: [
+                F.text({ name: 'today.title', label: 'Heading' }),
+                F.text({ name: 'today.lead', label: 'Standfirst' }),
+                linked('Counters & Numbers', 'stats', 'Ambulance and ICU numbers come from the counters'),
+            ],
+        }),
+        about: () => F.sect({
+            key: 'about', label: 'About & mission', enabled: on('about'),
+            fields: [
+                F.text({ name: 'about.title', label: 'Heading', wide: true }),
+                F.textarea({ name: 'about.body', label: 'Intro paragraph', rows: 3 }),
+                F.repeater({ name: 'about.mission', label: 'Mission points', cols: 1, addLabel: 'Add a point',
+                    fields: [{ key: 'text', placeholder: 'To provide hope, care & cure.' }] }),
+                F.textarea({ name: 'about.vision', label: 'Vision statement', rows: 3 }),
+            ],
+        }),
+        specialities: () => F.sect({
+            key: 'specialities', label: 'Specialities explorer', enabled: on('specialities'),
+            fields: [
+                F.text({ name: 'specialities.title', label: 'Heading', hint: '{count} is replaced with the number of departments.' }),
+                F.text({ name: 'specialities.lead', label: 'Standfirst' }),
+                linked('Departments', 'departments', `${store.allSync('departments').length} departments`),
+            ],
+        }),
+        facilities: () => F.sect({
+            key: 'facilities', label: 'Facilities', enabled: on('facilities'),
+            fields: [
+                F.text({ name: 'facilities.title', label: 'Heading' }),
+                F.text({ name: 'facilities.lead', label: 'Standfirst' }),
+                linked('Facilities', 'facilities', `${store.allSync('facilities').length} facilities — the first seven show as tiles`),
+            ],
+        }),
+        doctors: () => F.sect({
+            key: 'doctors', label: 'Doctors strip', enabled: on('doctors'),
+            fields: [
+                F.text({ name: 'doctors.title', label: 'Heading', wide: true }),
+                linked('Doctors', 'doctors', `${store.allSync('doctors').filter((d) => d.status === 'published').length} published doctors`),
+            ],
+        }),
+        visit: () => F.sect({
+            key: 'visit', label: 'Your visit, step by step', enabled: on('visit'),
+            fields: [
+                F.text({ name: 'visit.title', label: 'Heading' }),
+                F.text({ name: 'visit.lead', label: 'Standfirst' }),
+                F.repeater({ name: 'visit.steps', label: 'Steps', cols: 2, max: 5, addLabel: 'Add a step',
+                    fields: [{ key: 'title', label: 'Step' }, { key: 'text', type: 'textarea', label: 'Text' }] }),
+            ],
+        }),
+        packages: () => F.sect({
+            key: 'packages', label: 'Health checks & lab tests', enabled: on('packages'),
+            fields: [
+                F.text({ name: 'packages.title', label: 'Heading' }),
+                F.text({ name: 'packages.lead', label: 'Standfirst' }),
+                linked('Lab Tests', 'lab-tests', `${store.allSync('lab-tests').length} tests and packages`),
+            ],
+        }),
+        insurance: () => F.sect({
+            key: 'insurance', label: 'Cashless partners', enabled: on('insurance'),
+            fields: [
+                F.text({ name: 'insurance.title', label: 'Heading' }),
+                F.text({ name: 'insurance.lead', label: 'Standfirst' }),
+                linked('Partners', 'partners', 'Logos and schemes come from the Partners list'),
+            ],
+        }),
+        stories: () => F.sect({
+            key: 'stories', label: 'Patient reviews', enabled: on('stories'),
+            fields: [
+                F.text({ name: 'stories.title', label: 'Heading', wide: true }),
+                linked('Testimonials', 'testimonials', `${store.allSync('testimonials').length} testimonials`),
+            ],
+        }),
+        emergency: () => F.sect({
+            key: 'emergency', label: 'Emergency & map', enabled: on('emergency'),
+            fields: [
+                F.text({ name: 'emergency.title', label: 'Heading', wide: true }),
+                F.repeater({ name: 'emergency.steps', label: 'Steps', cols: 2, max: 4, addLabel: 'Add a step',
+                    fields: [{ key: 'title', label: 'Step' }, { key: 'text', type: 'textarea', label: 'Text' }] }),
+                linked('Contact Details', 'settings-contact', 'Number and map come from Settings'),
+            ],
+        }),
+        articles: () => F.sect({
+            key: 'articles', label: 'Health tips', enabled: on('articles'),
+            fields: [
+                F.text({ name: 'articles.title', label: 'Heading' }),
+                F.number({ name: 'articles.limit', label: 'How many to show', min: 1, max: 12 }),
+                linked('Blog', 'blog', `${store.allSync('posts').filter((p) => p.status === 'published').length} published posts`),
+            ],
+        }),
+        faq: () => F.sect({
+            key: 'faq', label: 'FAQ', enabled: on('faq'),
+            fields: [
+                F.text({ name: 'faq.title', label: 'Heading', wide: true }),
+                linked('FAQs', 'faqs', `${store.allSync('faqs').filter((f) => f.group === 'home').length} questions in the Home group`),
+            ],
+        }),
+        contact: () => F.sect({
+            key: 'contact', label: 'Booking form', enabled: on('contact'),
+            fields: [
+                F.text({ name: 'contact.title', label: 'Heading' }),
+                F.textarea({ name: 'contact.lead', label: 'Standfirst', rows: 2 }),
+                linked('Appointments', 'appointments', 'Requests land in Appointments and Enquiries'),
+            ],
+        }),
+        partners: () => F.sect({
+            key: 'partners', label: 'Partner logos carousel', enabled: on('partners'),
+            fields: [F.text({ name: 'partners.title', label: 'Heading', wide: true })],
+        }),
+    };
+
     function markup() {
+        const keys = (page.sections || []).map((x) => x.key).filter((k) => SECTIONS[k]);
+        Object.keys(SECTIONS).forEach((k) => { if (!keys.includes(k)) keys.push(k); });
         return `
         <form id="pageForm" novalidate>
-            ${F.sect({
-                key: 'hero', label: 'Hero banner', open: true, enabled: on('hero'),
-                sub: 'The first screen. Headline splits so the second half carries the brand colour.',
-                fields: [
-                    F.text({ name: 'hero.eyebrow', label: 'Eyebrow', placeholder: 'Bardhaman · Since 2019' }),
-                    F.media({ name: 'hero.image', label: 'Background image', wide: false }),
-                    F.text({ name: 'hero.title', label: 'Headline — first half', required: true }),
-                    F.text({ name: 'hero.titleStrong', label: 'Headline — second half', required: true }),
-                    F.textarea({ name: 'hero.lead', label: 'Standfirst', rows: 3 }),
-                    F.text({ name: 'hero.primaryLabel', label: 'Primary button label' }),
-                    F.text({ name: 'hero.primaryHref', label: 'Primary button link', rule: 'url' }),
-                    F.text({ name: 'hero.ghostLabel', label: 'Secondary button label' }),
-                    F.text({ name: 'hero.ghostHref', label: 'Secondary button link' }),
-                ],
-            })}
-
-            ${F.sect({
-                key: 'about', label: 'About strip', enabled: on('about'),
-                fields: [
-                    F.text({ name: 'about.title', label: 'Heading', wide: true }),
-                    F.textarea({ name: 'about.body', label: 'Body', rows: 3 }),
-                    F.media({ name: 'about.image', label: 'Photo' }),
-                ],
-            })}
-
-            ${F.sect({
-                key: 'care', label: 'Why choose us', enabled: on('care'),
-                fields: [F.text({ name: 'care.title', label: 'Heading', wide: true })],
-            })}
-
-            ${F.sect({
-                key: 'services', label: 'Services grid', enabled: on('services'),
-                fields: [
-                    F.text({ name: 'services.title', label: 'Heading' }),
-                    F.text({ name: 'services.lead', label: 'Standfirst' }),
-                    linked('Departments', 'departments', `${store.allSync('departments').length} departments`),
-                ],
-            })}
-
-            ${F.sect({
-                key: 'specialities', label: 'Specialities', enabled: on('specialities'),
-                fields: [
-                    F.text({ name: 'specialities.title', label: 'Heading', wide: true }),
-                    linked('Departments', 'departments', 'Cards are generated from the department list'),
-                ],
-            })}
-
-            ${F.sect({
-                key: 'why-us', label: 'Numbers band', enabled: on('why-us'),
-                sub: 'The animated counters.',
-                fields: [
-                    F.text({ name: 'why-us.title', label: 'Heading', wide: true }),
-                    linked('Counters & Numbers', 'stats',
-                        `${store.allSync('counters').filter((c) => c.scope === 'home').length} counters scoped to the home page`),
-                ],
-            })}
-
-            ${F.sect({
-                key: 'doctors', label: 'Doctors strip', enabled: on('doctors'),
-                fields: [
-                    F.text({ name: 'doctors.title', label: 'Heading' }),
-                    F.number({ name: 'doctors.limit', label: 'How many to show', min: 1 }),
-                    linked('Doctors', 'doctors',
-                        `${store.allSync('doctors').filter((d) => d.status === 'published').length} published doctors`),
-                ],
-            })}
-
-            ${F.sect({
-                key: 'lab-tests', label: 'Lab tests block', enabled: on('lab-tests'),
-                fields: [
-                    F.text({ name: 'lab-tests.title', label: 'Heading' }),
-                    F.number({ name: 'lab-tests.limit', label: 'How many to show', min: 1 }),
-                    F.text({ name: 'lab-tests.lead', label: 'Standfirst', wide: true }),
-                    linked('Lab Tests', 'lab-tests',
-                        `${store.allSync('lab-tests').filter((t) => t.featured).length} tests marked featured`),
-                ],
-            })}
-
-            ${F.sect({
-                key: 'testimonials', label: 'Testimonials', enabled: on('testimonials'),
-                fields: [
-                    F.text({ name: 'testimonials.title', label: 'Heading', wide: true }),
-                    linked('Testimonials', 'testimonials',
-                        `${store.allSync('testimonials').filter((t) => t.featured).length} featured quotes`),
-                ],
-            })}
-
-            ${F.sect({
-                key: 'articles', label: 'Latest articles', enabled: on('articles'),
-                fields: [
-                    F.text({ name: 'articles.title', label: 'Heading' }),
-                    F.number({ name: 'articles.limit', label: 'How many to show', min: 1 }),
-                    linked('Blog', 'blog',
-                        `${store.allSync('posts').filter((p) => p.status === 'published').length} published posts`),
-                ],
-            })}
-
-            ${F.sect({
-                key: 'faq', label: 'FAQ accordion', enabled: on('faq'),
-                fields: [
-                    F.text({ name: 'faq.title', label: 'Heading' }),
-                    F.select({
-                        name: 'faq.group', label: 'Which FAQ group',
-                        options: [
-                            { value: 'home', label: 'Home' },
-                            { value: 'contact', label: 'Contact' },
-                            { value: 'department', label: 'Department' },
-                        ],
-                    }),
-                    linked('FAQs', 'faqs',
-                        `${store.allSync('faqs').filter((f) => f.group === 'home').length} questions in the Home group`),
-                ],
-            })}
-
-            ${F.sect({
-                key: 'contact', label: 'Contact band', enabled: on('contact'),
-                fields: [
-                    F.text({ name: 'contact.title', label: 'Heading', wide: true }),
-                    linked('Contact Details', 'settings-contact', 'Numbers and address come from Settings'),
-                ],
-            })}
+            ${keys.map((k) => SECTIONS[k]()).join('')}
 
             <article class="card mt-6">
-                ${F.seo({ optional: true, titlePlaceholder: 'The Sun Hospital — Compassionate Care, Every Day' })}
+                ${F.seo({ optional: true, titlePlaceholder: 'The Sun Hospital — Multispeciality Hospital in Bardhaman' })}
                 ${F.bar({ singleSave: true, saveLabel: 'Save home page' })}
             </article>
         </form>`;

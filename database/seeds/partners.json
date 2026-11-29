@@ -1,0 +1,152 @@
+{
+    "table": "partners",
+    "key": "slug",
+    "refs": {},
+    "json": [],
+    "rows": [
+        {
+            "slug": "swasthya-sathi",
+            "name": "Swasthya Sathi",
+            "type": "scheme",
+            "now_called": null,
+            "logo": "/assets/partners/swasthya-sathi.png",
+            "tone": "c1",
+            "note": "West Bengal government health cover for families.",
+            "bring": "the Swasthya Sathi card and Aadhaar of the patient",
+            "sort_order": 1,
+            "status": "published"
+        },
+        {
+            "slug": "west-bengal-health-scheme",
+            "name": "West Bengal Health Scheme",
+            "type": "scheme",
+            "now_called": null,
+            "logo": "/assets/partners/wb-govt-emblem.png",
+            "tone": "c3",
+            "note": "For state government employees, pensioners and their families.",
+            "bring": "your WBHS card and photo ID",
+            "sort_order": 2,
+            "status": "published"
+        },
+        {
+            "slug": "west-bengal-police",
+            "name": "West Bengal Police",
+            "type": "scheme",
+            "now_called": null,
+            "logo": "/assets/partners/wb-govt-emblem.png",
+            "tone": "c4",
+            "note": "For West Bengal Police personnel and their families.",
+            "bring": "your police health card and service ID",
+            "sort_order": 3,
+            "status": "published"
+        },
+        {
+            "slug": "bajaj-allianz-insurance",
+            "name": "Bajaj Allianz Insurance",
+            "type": "insurer",
+            "now_called": "Now Bajaj General Insurance",
+            "logo": "/assets/partners/bajaj-general.png",
+            "tone": null,
+            "note": null,
+            "bring": null,
+            "sort_order": 4,
+            "status": "published"
+        },
+        {
+            "slug": "sbi-general-insurance",
+            "name": "SBI General Insurance",
+            "type": "insurer",
+            "now_called": null,
+            "logo": "/assets/partners/sbi-general.png",
+            "tone": null,
+            "note": null,
+            "bring": null,
+            "sort_order": 5,
+            "status": "published"
+        },
+        {
+            "slug": "chola-ms-general-insurance",
+            "name": "Chola MS General Insurance",
+            "type": "insurer",
+            "now_called": null,
+            "logo": "/assets/partners/chola-ms.png",
+            "tone": null,
+            "note": null,
+            "bring": null,
+            "sort_order": 6,
+            "status": "published"
+        },
+        {
+            "slug": "care-health-tpa",
+            "name": "Care Health TPA",
+            "type": "tpa",
+            "now_called": null,
+            "logo": "/assets/partners/care-health.png",
+            "tone": null,
+            "note": null,
+            "bring": null,
+            "sort_order": 7,
+            "status": "published"
+        },
+        {
+            "slug": "heritage-tpa",
+            "name": "Heritage TPA",
+            "type": "tpa",
+            "now_called": null,
+            "logo": "/assets/partners/heritage-health.png",
+            "tone": null,
+            "note": null,
+            "bring": null,
+            "sort_order": 8,
+            "status": "published"
+        },
+        {
+            "slug": "safeway-insurance-tpa",
+            "name": "Safeway Insurance TPA Ltd.",
+            "type": "tpa",
+            "now_called": "Now Health Assist TPA",
+            "logo": "/assets/partners/health-assist.png",
+            "tone": null,
+            "note": null,
+            "bring": null,
+            "sort_order": 9,
+            "status": "published"
+        },
+        {
+            "slug": "genins-india-tpa",
+            "name": "Genins India TPA",
+            "type": "tpa",
+            "now_called": null,
+            "logo": "/assets/partners/genins-india.png",
+            "tone": null,
+            "note": null,
+            "bring": null,
+            "sort_order": 10,
+            "status": "published"
+        },
+        {
+            "slug": "ericson-tpa",
+            "name": "Ericson TPA",
+            "type": "tpa",
+            "now_called": null,
+            "logo": "/assets/partners/ericson-tpa.png",
+            "tone": null,
+            "note": null,
+            "bring": null,
+            "sort_order": 11,
+            "status": "published"
+        },
+        {
+            "slug": "hi-tpa",
+            "name": "HI TPA",
+            "type": "tpa",
+            "now_called": "Health India TPA",
+            "logo": "/assets/partners/health-india-tpa.png",
+            "tone": null,
+            "note": null,
+            "bring": null,
+            "sort_order": 12,
+            "status": "published"
+        }
+    ]
+}

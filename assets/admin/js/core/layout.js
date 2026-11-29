@@ -157,6 +157,7 @@
         'lab-tests': { group: 'Lab tests', icon: 'fa-flask-vial', href: listAt('lab-tests') },
         facilities: { group: 'Facilities', icon: 'fa-bed-pulse', href: listAt('facilities') },
         testimonials: { group: 'Testimonials', icon: 'fa-comment-medical', href: listAt('testimonials') },
+        partners: { group: 'Insurance partners', icon: 'fa-shield-heart', href: listAt('partners') },
         faqs: { group: 'FAQs', icon: 'fa-circle-question', href: listAt('faqs') },
         counters: { group: 'Counters', icon: 'fa-arrow-up-9-1', href: listAt('stats') },
         'nav-items': { group: 'Navigation', icon: 'fa-sitemap', href: listAt('navigation') },

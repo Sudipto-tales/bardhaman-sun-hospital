@@ -132,7 +132,13 @@
                                     { value: 'hidden', label: 'Hidden — kept, but not shown' },
                                 ] }),
                                 F.number({ name: 'order', label: 'Display order', min: 1, hint: 'Also sets the mega-menu order.' }),
-                                F.toggle({ name: 'showInMenu', label: 'Show in the header mega menu' }),
+                                F.toggle({ name: 'showInMenu', label: 'Show in the footer department links' }),
+                                F.select({ name: 'tone', label: 'Tile colour', options: [
+                                    { value: '', label: 'Automatic (rotates by order)' },
+                                    { value: 'c1', label: 'Orange' }, { value: 'c2', label: 'Coral' },
+                                    { value: 'c3', label: 'Green' }, { value: 'c4', label: 'Blue' },
+                                ], hint: 'Colours the department banner, its doctor cards and its tile.' }),
+                                F.toggle({ name: 'featured', label: 'Featured — large tile on the Departments page' }),
                             ],
                         })}
                     </div>

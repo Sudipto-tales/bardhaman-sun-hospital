@@ -215,6 +215,9 @@
                     : '<span class="muted">Not given</span>'}</dd>
                 <dt>Source</dt><dd>${U.esc(row.source || '—')}</dd>
                 ${row.branch ? `<dt>Branch</dt><dd>${U.esc(row.branch)}</dd>` : ''}
+                ${row.doctorId ? `<dt>Doctor</dt><dd>${U.esc((store.allSync('doctors').find((d) => d.id === row.doctorId) || {}).name || row.doctorId)}</dd>` : ''}
+                ${row.preferredDate ? `<dt>Preferred date</dt><dd>${U.esc(U.fmtDate ? U.fmtDate(row.preferredDate) : row.preferredDate)}</dd>` : ''}
+                ${row.preferredSlot ? `<dt>Preferred slot</dt><dd>${U.esc(row.preferredSlot)}</dd>` : ''}
                 <dt>Received</dt><dd>${U.esc(U.fmtDateTime(row.receivedAt))}</dd>
             </dl>
         </article>`;

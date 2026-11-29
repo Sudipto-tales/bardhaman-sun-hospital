@@ -145,7 +145,9 @@
       ],
       "sort_order": 1,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 1,
+      "tone": null
     },
     {
       "primary_cta": null,
@@ -279,7 +281,9 @@
       "menu_note": "5 Doctors Available",
       "sort_order": 2,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 1,
+      "tone": null
     },
     {
       "slug": "orthopedics",
@@ -413,7 +417,9 @@
       ],
       "sort_order": 3,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "slug": "general-surgery",
@@ -547,7 +553,9 @@
       ],
       "sort_order": 4,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "slug": "gynecology",
@@ -681,7 +689,9 @@
       ],
       "sort_order": 5,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "primary_cta": null,
@@ -815,7 +825,9 @@
       "menu_note": "1 Doctor Available",
       "sort_order": 6,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "slug": "nephrology",
@@ -949,7 +961,9 @@
       ],
       "sort_order": 7,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "primary_cta": null,
@@ -1083,7 +1097,9 @@
       "menu_note": "4 Doctors Available",
       "sort_order": 8,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "slug": "neurology",
@@ -1217,7 +1233,9 @@
       ],
       "sort_order": 9,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "primary_cta": null,
@@ -1351,7 +1369,9 @@
       "menu_note": "2 Doctors Available",
       "sort_order": 10,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "primary_cta": null,
@@ -1485,7 +1505,9 @@
       "menu_note": "USG-4D & Doppler",
       "sort_order": 11,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "slug": "pathology",
@@ -1619,7 +1641,9 @@
       ],
       "sort_order": 12,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "primary_cta": null,
@@ -1753,7 +1777,9 @@
       "menu_note": "2 Doctors Available",
       "sort_order": 13,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "primary_cta": null,
@@ -1859,7 +1885,9 @@
       "menu_note": "3 Doctors Available",
       "sort_order": 14,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "primary_cta": null,
@@ -1953,7 +1981,9 @@
       "menu_note": "3 Doctors Available",
       "sort_order": 15,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "primary_cta": null,
@@ -2047,7 +2077,9 @@
       "menu_note": "3 Doctors Available",
       "sort_order": 16,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "primary_cta": null,
@@ -2141,7 +2173,9 @@
       "menu_note": "3 Doctors Available",
       "sort_order": 17,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "primary_cta": null,
@@ -2235,7 +2269,9 @@
       "menu_note": "3 Doctors Available",
       "sort_order": 18,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "primary_cta": null,
@@ -2321,7 +2357,9 @@
       "menu_note": "1 Doctor · monthly",
       "sort_order": 19,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "primary_cta": null,
@@ -2404,7 +2442,9 @@
       "menu_note": "1 Doctor Available",
       "sort_order": 20,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     },
     {
       "primary_cta": null,
@@ -2490,7 +2530,9 @@
       "menu_note": "1 Doctor Available",
       "sort_order": 21,
       "status": "published",
-      "updated_at": "2026-11-29 10:00:00"
+      "updated_at": "2026-11-29 10:00:00",
+      "featured": 0,
+      "tone": null
     }
   ]
 }
