@@ -1,1164 +1,684 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-
+<!doctype html>
+<html lang="en" data-palette="sunrise">
 <head>
-    <meta charset="UTF-8">
-
-    <!-- Theme resolved before the stylesheet so the first paint is already
-         correct — a deferred script would flash the light page first.
-         Stored choice wins; with none, follow the OS. -->
-    <script>
-        (function () {
-            try {
-                var stored = localStorage.getItem('tsh-theme');
-                document.documentElement.dataset.theme = stored
-                    || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-            } catch (e) { /* private mode — stay on the light default */ }
-
-            /* Language rides on the googtrans cookie because that is what the
-               Google Translate widget reads at init — see initLang() in
-               assets/website.js. Resolving it here rather than in that file
-               matters for one reason: Inter and Sora carry no Bengali glyphs,
-               so the font has to be requested before first paint or the
-               translated page renders in whatever the OS falls back to. */
-            if (/(^|;\s*)googtrans=[^;]*\/bn/.test(document.cookie)) {
-                var el = document.documentElement;
-                el.lang = 'bn';
-                el.dataset.lang = 'bn';
-
-                var link = document.createElement('link');
-                link.rel = 'stylesheet';
-                link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap';
-                document.head.appendChild(link);
-            }
-        })();
-    </script>
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Sun Hospital &mdash; Compassionate Care, Every Day</title>
-    <meta name="description"
-        content="The Sun Hospital — multi-speciality care, expert doctors, 24/7 emergency services and advanced lab facilities.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-
-    <link rel="icon" type="image/png" href="assets/logo-tsh.png">
-    <link rel="stylesheet" href="assets/website.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sun Hospital — Multispeciality Hospital in Bardhaman</title>
+<meta name="description" content="The Sun Hospital, GT Road, Nabapally, Bardhaman — 204 beds, 24×7 emergency, 34 ICU beds, 36+ consultants across 18 departments and same-day lab reports.">
+<link rel="icon" href="assets/logo-tsh.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="assets/bento.css" rel="stylesheet">
+<script>
+  /* Bengali font has to be requested before first paint, or the translated
+     page renders in whatever the OS falls back to. */
+  if (/(^|;\s*)googtrans=[^;]*\/bn/.test(document.cookie)) {
+    document.documentElement.lang = 'bn';
+    var l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap';
+    document.head.appendChild(l);
+  }
+</script>
 </head>
+<body>
 
-<body class="is-home">
+<!-- ================= TOP STRIP ================= -->
+<div class="strip" translate="no">
+  <div class="wrap">
+    <a class="strip__sos" href="tel:+918373095422"><i class="fa-solid fa-truck-medical"></i> Emergency 24×7: +91 83730 95422</a>
+    <div class="strip__info">
+      <span><i class="fa-solid fa-location-dot"></i> GT Road, Nabapally, Bardhaman</span>
+      <a href="mailto:tmh.bdn@gmail.com"><i class="fa-solid fa-envelope"></i> tmh.bdn@gmail.com</a>
+    </div>
+  </div>
+</div>
 
-    <!-- ============ BRAND RAIL (fixed — never scrolls away) ============ -->
-    <!-- translate="no" throughout the brand and contact chrome: the Google
-         widget would otherwise transliterate the wordmark and, worse, rewrite
-         the digits of the emergency number into Bengali numerals.
-         On the home page (body.is-home) this renders as an inline icon +
-         wordmark that is white over the hero and darkens once scrolled. -->
-    <div class="brand-rail" id="brandRail" translate="no">
-        <a href="#hero" class="brand-rail__link">
-            <!-- logo-tsh.png: the TSH heart/hand/sun mark with its white background knocked out -->
-            <img src="assets/logo-tsh.png" alt="" class="brand-rail__icon" aria-hidden="true">
-            <span class="brand-rail__word">The&nbsp;Sun<span>Hospital</span></span>
-        </a>
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="#top" translate="no">
+      <img src="assets/logo-tsh.png" alt="">
+      <span><b>The Sun Hospital</b><small>Multispeciality · Bardhaman</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#today">Today</a>
+      <a href="#specialities">Specialities</a>
+      <a href="#facilities">Facilities</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#packages">Health checks</a>
+      <a href="#insurance">Insurance</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language" translate="no">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="bn">বাং</button>
+    </div>
+    <button class="btn btn--grad" data-open="dlg-book"><i class="fa-solid fa-calendar-check"></i><span>Book appointment</span></button>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Mobile">
+  <button class="menu__x" type="button" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  <a href="#today">Today</a>
+  <a href="#specialities">Specialities</a>
+  <a href="#facilities">Facilities</a>
+  <a href="#doctors">Doctors</a>
+  <a href="#packages">Health checks</a>
+  <a href="#insurance">Insurance</a>
+  <a href="#contact">Contact</a>
+  <div class="lang" role="group" aria-label="Language" translate="no">
+    <button type="button" data-lang="en">English</button><button type="button" data-lang="bn">বাংলা</button>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero" aria-label="Welcome">
+  <video class="hero__video" muted playsinline loop preload="auto" poster="../../assets/video/hero-poster.jpg"
+         data-wide="../../assets/video/hero-wide.mp4" data-tall="../../assets/video/hero-tall.mp4"></video>
+  <div class="hero__tint"></div>
+  <div class="hero__rays" aria-hidden="true"></div>
+  <div class="doors" aria-hidden="true">
+    <div class="door door--l"></div><div class="door door--r"></div>
+    <div class="doors__logo"><img src="assets/logo-tsh.png" alt=""></div>
+  </div>
+  <div class="wrap hero__inner">
+    <p class="hero__welcome">Welcome to</p>
+    <h1 class="hero__name" aria-label="The Sun Hospital" translate="no">
+      <span class="w" data-split>The</span> <span class="w sun" data-split>Sun</span><br><span class="w" data-split>Hospital</span>
+    </h1>
+    <p class="hero__place">Bardhaman’s multispeciality hospital — 204 beds, 36+ consultants and an emergency that never closes.</p>
+    <div class="hero__actions">
+      <button class="btn btn--grad" data-open="dlg-book"><i class="fa-solid fa-calendar-check"></i> Book an appointment</button>
+      <a class="btn btn--ghost" href="#doctors"><i class="fa-solid fa-user-doctor"></i> Find a doctor</a>
+    </div>
+  </div>
+  <div class="hero__ctrl">
+    <button type="button" id="replay" aria-label="Replay welcome"><i class="fa-solid fa-rotate-left"></i></button>
+    <button type="button" id="pause" aria-label="Pause video"><i class="fa-solid fa-pause"></i></button>
+  </div>
+</section>
+
+<div class="quick">
+  <div class="wrap quick__grid">
+    <button class="qt" style="--qt:var(--c1)" data-open="dlg-book">
+      <span class="qt__top"><i class="fa-solid fa-calendar-check"></i><span class="qt__go"><i class="fa-solid fa-arrow-right"></i></span></span>
+      <span class="qt__txt"><b>Book appointment</b><small>Reception calls you back within 2 hours.</small><em>18 specialities</em></span>
+      <i class="fa-solid fa-calendar-check qt__bg" aria-hidden="true"></i>
+    </button>
+    <a class="qt" style="--qt:var(--c4)" href="#doctors">
+      <span class="qt__top"><i class="fa-solid fa-user-doctor"></i><span class="qt__go"><i class="fa-solid fa-arrow-right"></i></span></span>
+      <span class="qt__txt"><b>Find a doctor</b><small>Search 36+ consultants by speciality.</small><em>Profiles &amp; OPD slots</em></span>
+      <i class="fa-solid fa-user-doctor qt__bg" aria-hidden="true"></i>
+    </a>
+    <a class="qt" style="--qt:var(--c2)" href="tel:+918373095422">
+      <span class="qt__top"><i class="fa-solid fa-truck-medical"></i><span class="qt__go"><i class="fa-solid fa-arrow-right"></i></span></span>
+      <span class="qt__txt"><b>Emergency</b><small>Walk in any hour — treatment before payment.</small><em><span translate="no">+91 83730 95422</span></em></span>
+      <i class="fa-solid fa-truck-medical qt__bg" aria-hidden="true"></i>
+    </a>
+    <a class="qt" style="--qt:var(--c3)" href="#packages">
+      <span class="qt__top"><i class="fa-solid fa-flask-vial"></i><span class="qt__go"><i class="fa-solid fa-arrow-right"></i></span></span>
+      <span class="qt__txt"><b>Lab tests</b><small>Same-day reports, home sample collection.</small><em>CBC from ₹299</em></span>
+      <i class="fa-solid fa-flask-vial qt__bg" aria-hidden="true"></i>
+    </a>
+  </div>
+  <div class="wrap">
+    <div class="pstrip">
+      <a class="pstrip__label" href="#insurance"><i class="fa-solid fa-shield-heart"></i><span>Cashless with <b>12 partners</b></span></a>
+      <div class="pstrip__view" aria-label="Cashless partners"><div class="marquee__track" data-partner-track></div></div>
+      <a class="pstrip__all" href="#insurance">See all <i class="fa-solid fa-arrow-down"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TODAY AT THE SUN ================= -->
+<section class="sec" id="today">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Today at The Sun</h2>
+      <p>What’s open right now, and what to expect if you come in today.</p>
+    </div>
+    <div class="bento">
+      <article class="tile tile--c2 s5 r3 t-emg">
+        <span class="live-dot">Open now</span>
+        <h3>Emergency is open — come straight in</h3>
+        <p>No appointment needed. A triage nurse and duty physician are on site every hour of the year, and treatment starts before any payment is discussed.</p>
+        <div class="chips" style="margin-top:6px"><span><i class="fa-solid fa-truck-medical"></i> 6 ambulances</span><span><i class="fa-solid fa-heart-pulse"></i> 2 with advanced life support</span><span><i class="fa-solid fa-bed-pulse"></i> 34 ICU beds</span><span><i class="fa-solid fa-hospital"></i> 1 theatre kept free</span></div>
+        <a class="phone tile__foot" href="tel:+918373095422" translate="no"><i class="fa-solid fa-phone"></i> +91 83730 95422</a>
+      </article>
+      <article class="tile tile--sun s3 t-date">
+        <span class="tile__label" id="today-day">Today</span>
+        <span class="tile__big" id="today-date">—</span>
+      </article>
+      <article class="tile s4">
+        <span class="live-dot" id="opd-status">General OPD</span>
+        <h3>General OPD <span class="confirm">confirm hours</span></h3>
+        <p id="opd-text" style="color:var(--ink-2)">Monday to Saturday, 9am – 5pm. No appointment needed.</p>
+      </article>
+      <article class="tile tile--tint3 s4">
+        <span class="tile__ico" style="background:var(--c3);color:#fff"><i class="fa-solid fa-flask-vial"></i></span>
+        <h3>Lab reports the same day</h3>
+        <p style="color:var(--ink-2)">Delivered to your phone. Home sample collection in Bardhaman town — call before 9am.</p>
+      </article>
+      <article class="tile s3">
+        <span class="tile__ico"><i class="fa-solid fa-user-group"></i></span>
+        <h3>Visiting hours</h3>
+        <div class="t-hours"><span><b>Wards</b> 5 – 7pm</span><span><b>ICU</b> 6 – 6.30pm</span></div>
+      </article>
+      <article class="tile tile--c4 s3">
+        <span class="tile__ico"><i class="fa-solid fa-droplet"></i></span>
+        <h3>Dialysis</h3>
+        <p>16 stations, three shifts a day.</p>
+      </article>
+      <article class="tile tile--deep s2 m-half">
+        <span class="tile__ico"><i class="fa-solid fa-pills"></i></span>
+        <h3>Pharmacy</h3>
+        <p>Open 24 hours</p>
+      </article>
+      <article class="tile tile--tint1 s2 m-half">
+        <span class="tile__ico"><i class="fa-solid fa-square-parking"></i></span>
+        <h3>Parking</h3>
+        <p style="color:var(--ink-2)">Free, 60 cars</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="sec" id="about">
+  <div class="wrap bento">
+    <figure class="tile t-photo s7 r3" style="margin:0">
+      <video muted playsinline loop autoplay preload="none" poster="../../assets/image/herobg1.jpg" data-lazy-src="../../assets/video/hero-wide.mp4" aria-hidden="true"></video>
+      <figcaption><i class="fa-solid fa-location-dot"></i> GT Road, Nabapally — opposite the bus stand</figcaption>
+    </figure>
+    <article class="tile t-story s5 r2">
+      <h2>A big hospital that still feels local</h2>
+      <p>The Sun Hospital brings specialist care to Bardhaman, so families don’t have to travel to Kolkata for heart surgery, a spine operation or a high-risk delivery.</p>
+      <p>Since 2015 <span class="confirm">confirm year</span> we’ve grown to 204 beds, four operating theatres and a cath lab that runs every hour of the year — while keeping the habits patients tell us they value: doctors who explain in Bangla, and a daily call to the family.</p>
+      <a class="btn btn--line tile__foot" href="about.html" style="align-self:flex-start">Read our story</a>
+    </article>
+    <article class="tile tile--grad t-mission s5">
+      <h3>Our mission</h3>
+      <ul class="ticks">
+        <li>To provide hope, care &amp; cure.</li>
+        <li>To provide high quality, cost-effective healthcare to all.</li>
+        <li>To serve with a “patient first” motto and work towards patient-centred care.</li>
+      </ul>
+    </article>
+    <figure class="tile tile--deep t-vision s6 r2" style="margin:0">
+      <figcaption>Our vision</figcaption>
+      <blockquote>To bring healthcare of standard to this region, to value as a premier hospital in the city, and to touch the lives of the people we serve through excellence in clinical care, quality &amp; commitment.</blockquote>
+      <img src="assets/logo-tsh.png" alt="" class="t-vision__logo">
+    </figure>
+    <div class="tile tile--c1 s3 m-half"><span class="tile__big" data-count="204">204</span><span class="tile__label">Beds</span></div>
+    <div class="tile tile--c4 s3 m-half"><span class="tile__big" data-count="36" data-suffix="+">36+</span><span class="tile__label">Doctors &amp; consultants</span></div>
+    <div class="tile tile--c3 s3 m-half"><span class="tile__big" data-count="34">34</span><span class="tile__label">ICU beds</span></div>
+    <div class="tile tile--c2 s3 m-half"><span class="tile__big" data-count="240">240</span><span class="tile__label">Staff</span></div>
+  </div>
+</section>
+
+<!-- ================= SPECIALITIES ================= -->
+<section class="sec" id="specialities">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>18 specialities,<br>one building</h2>
+      <p>Pick a speciality to see what it treats and who you’ll see.</p>
+    </div>
+    <div class="spec">
+      <aside class="spec__panel" id="spec-panel" aria-live="polite"></aside>
+      <div class="spec__grid" id="spec-grid" role="group" aria-label="Specialities"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FACILITIES ================= -->
+<section class="sec" id="facilities">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What’s inside</h2>
+      <p>Keep scrolling — each facility stops and stacks so you can read one at a time.</p>
+    </div>
+    <div class="stack">
+      <article class="scard" style="--n:0">
+        <div class="scard__body">
+          <div class="scard__head"><span class="scard__ico"><i class="fa-solid fa-truck-medical"></i></span><span class="scard__count">1 / 4</span></div>
+          <h3>24×7 Emergency</h3>
+          <p>A resuscitation bay, triage nurse and duty physician on site every hour of the year. Come straight in — no appointment, no payment first.</p>
+          <ul class="scard__feats"><li><i class="fa-solid fa-heart-pulse"></i><span><b>Resuscitation bay</b>Monitored beds ready for cardiac and trauma cases.</span></li><li><i class="fa-solid fa-user-nurse"></i><span><b>Triage on arrival</b>A nurse sees you first and calls the right doctor.</span></li><li><i class="fa-solid fa-hand-holding-medical"></i><span><b>Treatment before payment</b>Billing comes to you afterwards.</span></li><li><i class="fa-solid fa-road"></i><span><b>Ambulance-only lane</b>Straight from the front gate to the emergency door.</span></li></ul>
+          <div class="scard__stats"><div><b>24×7</b><span>doctor on duty</span></div><div><b>6</b><span>ambulances</span></div><div><b>2</b><span>with life support</span></div></div>
+          <div class="scard__btns"><a class="btn btn--white" href="tel:+918373095422" translate="no"><i class="fa-solid fa-phone"></i> +91 83730 95422</a><a class="btn btn--ghost" href="#emergency"><i class="fa-solid fa-diamond-turn-right"></i> How to reach us</a></div>
+        </div>
+        <div class="scard__img">
+          <img src="../../assets/video/still-1.jpg" alt="C-arm imaging unit in the operating theatre" loading="lazy">
+          <img class="scard__thumb" src="../../assets/image/herobg2.jpg" alt="" loading="lazy">
+          <div class="scard__badge"><b>24×7</b>open every day</div>
+        </div>
+      </article>
+      <article class="scard" style="--n:1">
+        <div class="scard__body">
+          <div class="scard__head"><span class="scard__ico"><i class="fa-solid fa-bed-pulse"></i></span><span class="scard__count">2 / 4</span></div>
+          <h3>Intensive care</h3>
+          <p>34 ICU beds across general, cardiac, neuro and neonatal units, with one-to-one nursing and a call to the family every evening.</p>
+          <ul class="scard__feats"><li><i class="fa-solid fa-heart"></i><span><b>Cardiac ICU</b>Post-angioplasty and post-bypass care beside the cath lab.</span></li><li><i class="fa-solid fa-brain"></i><span><b>Neuro ICU</b>Stroke and head-injury monitoring around the clock.</span></li><li><i class="fa-solid fa-baby"></i><span><b>NICU</b>Neonatal intensive care next to the maternity block.</span></li><li><i class="fa-solid fa-phone-volume"></i><span><b>Daily family update</b>A doctor calls you every evening, unprompted.</span></li></ul>
+          <div class="scard__stats"><div><b>34</b><span>ICU beds</span></div><div><b>1:1</b><span>nursing</span></div><div><b>6pm</b><span>visiting, one attendant</span></div></div>
+          <div class="scard__btns"><button class="btn btn--white" data-open="dlg-book" data-pick="Medicine"><i class="fa-solid fa-calendar-check"></i> Book a consultation</button><a class="btn btn--ghost" href="tel:+918373095421" translate="no"><i class="fa-solid fa-phone"></i> Call reception</a></div>
+        </div>
+        <div class="scard__img">
+          <img src="../../assets/image/herobg1.jpg" alt="Cath lab with imaging equipment" loading="lazy">
+          <img class="scard__thumb" src="../../assets/video/still-4.jpg" alt="" loading="lazy">
+          <div class="scard__badge"><b>34</b>ICU beds</div>
+        </div>
+      </article>
+      <article class="scard" style="--n:2">
+        <div class="scard__body">
+          <div class="scard__head"><span class="scard__ico"><i class="fa-solid fa-hospital"></i></span><span class="scard__count">3 / 4</span></div>
+          <h3>Operating theatres</h3>
+          <p>Four laminar-flow modular theatres, one kept free at all times for emergencies, plus a cath lab that runs every hour of the year.</p>
+          <ul class="scard__feats"><li><i class="fa-solid fa-heart-circle-bolt"></i><span><b>Heart & vascular</b>Bypass, valve and aneurysm surgery on site.</span></li><li><i class="fa-solid fa-bone"></i><span><b>Joints & spine</b>Knee and hip replacement, spine fixation.</span></li><li><i class="fa-solid fa-user-doctor"></i><span><b>Keyhole surgery</b>Gallbladder, hernia and appendix with small scars.</span></li><li><i class="fa-solid fa-hand-sparkles"></i><span><b>Reconstruction</b>Burns, hand and microvascular plastic surgery.</span></li></ul>
+          <div class="scard__stats"><div><b>4</b><span>modular theatres</span></div><div><b>1</b><span>always kept free</span></div><div><b>24×7</b><span>cath lab</span></div></div>
+          <div class="scard__btns"><a class="btn btn--white" href="#specialities"><i class="fa-solid fa-stethoscope"></i> Surgical specialities</a><button class="btn btn--ghost" data-open="dlg-book"><i class="fa-solid fa-calendar-check"></i> Book a surgeon</button></div>
+        </div>
+        <div class="scard__img">
+          <img src="../../assets/video/still-2.jpg" alt="Sterile supplies in the theatre store" loading="lazy">
+          <img class="scard__thumb" src="../../assets/image/herobg3.jpg" alt="" loading="lazy">
+          <div class="scard__badge"><b>4</b>theatres</div>
+        </div>
+      </article>
+      <article class="scard" style="--n:3">
+        <div class="scard__body">
+          <div class="scard__head"><span class="scard__ico"><i class="fa-solid fa-microscope"></i></span><span class="scard__count">4 / 4</span></div>
+          <h3>Lab &amp; imaging</h3>
+          <p>Pathology, microbiology and histopathology in one block, with digital X-ray, ultrasound, Doppler and CT read by a consultant radiologist.</p>
+          <ul class="scard__feats"><li><i class="fa-solid fa-vial"></i><span><b>Same-day reports</b>Most routine results reach your phone the same day.</span></li><li><i class="fa-solid fa-house-medical"></i><span><b>Home collection</b>Within Bardhaman town — call before 9am.</span></li><li><i class="fa-solid fa-x-ray"></i><span><b>CT, X-ray &amp; Doppler</b>Imaging in the same building as your doctor.</span></li><li><i class="fa-solid fa-user-doctor"></i><span><b>Consultant reporting</b>A radiologist reads your scan, not a technician.</span></li></ul>
+          <div class="scard__stats"><div><b>Same day</b><span>routine reports</span></div><div><b>₹299</b><span>CBC from</span></div><div><b>CT</b><span>on site</span></div></div>
+          <div class="scard__btns"><a class="btn btn--white" href="#packages"><i class="fa-solid fa-flask-vial"></i> Book a test</a><a class="btn btn--ghost" href="tel:+918373095421" translate="no"><i class="fa-solid fa-phone"></i> Call the lab</a></div>
+        </div>
+        <div class="scard__img">
+          <img src="../../assets/video/still-3.jpg" alt="Patient monitor in the procedure room" loading="lazy">
+          <img class="scard__thumb" src="../../assets/video/still-1.jpg" alt="" loading="lazy">
+          <div class="scard__badge"><b>Same day</b>routine reports</div>
+        </div>
+      </article>
     </div>
 
-    <!-- ============ NAV (separate element — hides on scroll-down) ============ -->
-    <div class="nav-shell" id="navShell">
-        <div class="nav-topbar" translate="no">
-            <span><i class="fa-solid fa-envelope"></i> contact@thesunhospital.in</span>
-            <span><i class="fa-solid fa-phone"></i> +91 342 325 4567</span>
-        </div>
-
-        <nav class="nav-bar" aria-label="Primary">
-            <a href="#hero" class="nav-link is-active">Home</a>
-            <a href="about.html" class="nav-link">About Us</a>
-
-            <div class="nav-drop">
-                <a href="departments.html" class="nav-link">Departments <i class="fa-solid fa-chevron-down"></i></a>
-                <div class="nav-mega">
-                    <a href="departments.html" class="nav-mega-item">All Departments <span>Overview &amp; Directory</span></a>
-                    <a href="cardiology.html" class="nav-mega-item">Cardiology <span>6+ Doctors Available</span></a>
-                    <a href="neuro-surgery.html" class="nav-mega-item">Neuro Surgery <span>2+ Doctors Available</span></a>
-                    <a href="nephrology.html" class="nav-mega-item">Medicine &amp; Nephrology <span>2+ Doctors
-                            Available</span></a>
-                    <a href="orthopedics.html" class="nav-mega-item">Orthopedic Surgery <span>2+ Doctors
-                            Available</span></a>
-                    <a href="dental-care.html" class="nav-mega-item">Dental Care <span>1+ Doctors Available</span></a>
-                    <a href="prenatal-care.html" class="nav-mega-item">Prenatal Care <span>1+ Doctors Available</span></a>
-                    <a href="nutrition.html" class="nav-mega-item">Food &amp; Nutrition <span>1+ Doctors Available</span></a>
-                    <a href="ophthalmology.html" class="nav-mega-item">Ophthalmology <span>2+ Doctors Available</span></a>
-                    <a href="general-surgery.html" class="nav-mega-item">General Surgery <span>1+ Doctors Available</span></a>
-                    <a href="lab-diagnostics.html" class="nav-mega-item">Lab Diagnostics <span>Same-day Reports</span></a>
-                    <a href="pediatric-surgery.html" class="nav-mega-item">Pediatric Surgery <span>2+ Doctors Available</span></a>
-                </div>
-            </div>
-
-            <div class="nav-drop">
-                <a href="gallery.html" class="nav-link">Pages <i class="fa-solid fa-chevron-down"></i></a>
-                <div class="nav-mega nav-mega--pages">
-                    <a href="gallery.html" class="nav-mega-item">Gallery <span>Photos &amp; moments</span></a>
-                    <a href="facilities.html" class="nav-mega-item">Facilities <span>Wards, theatres &amp; ICU</span></a>
-                    <a href="blog.html" class="nav-mega-item">Blogs <span>News &amp; health tips</span></a>
-                    <a href="departments.html" class="nav-mega-item">Departments <span>Overview &amp; directory</span></a>
-                </div>
-            </div>
-
-            <a href="careers.html" class="nav-link">Careers</a>
-            <a href="doctors.html" class="nav-link">Doctors</a>
-            <a href="contact.html" class="nav-link">Contact</a>
-
-            <button type="button" class="nav-search-toggle" id="navSearchBtn" aria-label="Search the site"
-                aria-expanded="false" aria-controls="navSearch"><i class="fa-solid fa-magnifying-glass"></i></button>
-
-            <!-- borrows .nav-search-toggle so it picks up the same shape and
-                 the same over-hero / is-compact colour states -->
-            <button type="button" class="nav-search-toggle nav-theme-toggle" id="themeBtn" aria-pressed="false"
-                aria-label="Switch to dark theme"><i class="fa-solid fa-moon"></i><i
-                    class="fa-solid fa-sun"></i></button>
-
-            <!-- sits here rather than in .nav-topbar because that bar is
-                 display:none below 640px; the nav pill survives every width -->
-            <div class="nav-lang" id="navLang" role="group" aria-label="Language" translate="no">
-                <button type="button" data-lang="en" aria-pressed="true">EN</button>
-                <button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাং</button>
-            </div>
-
-            <a href="contact.html#emergency" class="nav-emergency"><i class="fa-solid fa-truck-medical"></i> Emergency</a>
-
-            <!-- takes over the whole bar while open; see .nav-bar.is-searching -->
-            <div class="nav-search" id="navSearch" role="search">
-                <i class="fa-solid fa-magnifying-glass nav-search__icon"></i>
-                <input type="text" id="navSearchInput" class="nav-search__input" autocomplete="off" spellcheck="false"
-                    placeholder="Search everything — doctors, departments, tests, FAQs…" aria-label="Search the site"
-                    aria-autocomplete="list" aria-controls="navSearchResults">
-                <button type="button" class="nav-search__close" id="navSearchClose" aria-label="Close search"><i
-                        class="fa-solid fa-xmark"></i></button>
-                <div class="nav-search__panel" id="navSearchResults" role="listbox" aria-label="Search results"></div>
-            </div>
-
-            <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-controls="mobileMenu"><span></span></button>
-        </nav>
+    <div class="bento" style="grid-auto-rows:auto">
+      <article class="tile fac s3 m-half"><span class="tile__ico"><i class="fa-solid fa-droplet"></i></span><h3>Blood bank link</h3><p>Licensed storage with a direct line to the district blood bank.</p></article>
+      <article class="tile fac s3 m-half"><span class="tile__ico"><i class="fa-solid fa-pills"></i></span><h3>24-hour pharmacy</h3><p>Every drug on the hospital formulary, day and night.</p></article>
+      <article class="tile fac s3 m-half"><span class="tile__ico"><i class="fa-solid fa-person-walking"></i></span><h3>Physiotherapy</h3><p>Ward rounds every morning, outpatient gym every afternoon.</p></article>
+      <article class="tile fac s3 m-half"><span class="tile__ico"><i class="fa-solid fa-utensils"></i></span><h3>Hospital kitchen</h3><p>Renal, cardiac, diabetic and post-surgical diets cooked on site.</p></article>
+      <article class="tile fac s3 m-half"><span class="tile__ico"><i class="fa-solid fa-wheelchair"></i></span><h3>Accessible</h3><p>Ramps, lifts and accessible toilets on every floor.</p></article>
+      <article class="tile fac s3 m-half"><span class="tile__ico"><i class="fa-solid fa-wifi"></i></span><h3>For visitors</h3><p>Free Wi-Fi, cafeteria, prayer room and attendant lounge.</p></article>
+      <article class="tile fac s3 m-half"><span class="tile__ico"><i class="fa-solid fa-baby"></i></span><h3>Maternity block</h3><p>Antenatal care, delivery and NICU on one floor.</p></article>
+      <a class="tile tile--c1 fac s3 m-half" href="facilities.html" style="text-decoration:none"><span class="tile__ico"><i class="fa-solid fa-arrow-right"></i></span><h3>All facilities</h3><p style="color:#fff;opacity:.9">Wards, theatres, ICU and more.</p></a>
     </div>
+  </div>
+</section>
 
-    <!-- mobile overlay menu (the old build simply hid the nav below 1024px) -->
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="#hero">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="departments.html">Departments</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="facilities.html">Facilities</a>
-        <a href="blog.html">Blogs</a>
-        <a href="doctors.html">Doctors</a>
-        <a href="careers.html">Careers</a>
-        <a href="contact.html">Contact</a>
+<!-- ================= DOCTORS ================= -->
+<section class="sec" id="doctors">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Meet our doctors</h2>
+      <div class="arrows">
+        <button type="button" data-scroll="-1" aria-label="Previous doctors"><i class="fa-solid fa-arrow-left"></i></button>
+        <button type="button" data-scroll="1" aria-label="Next doctors"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
     </div>
+    <div class="filters" id="doc-filters" role="group" aria-label="Filter by speciality"></div>
+    <div class="docs" id="docs"></div>
+  </div>
+</section>
 
-    <!-- ============ FLOATING GLASS DOCK (left) ============ -->
-    <aside class="dock" aria-label="Quick actions">
-        <div class="dock__inner" id="dock">
-            <a href="doctors.html" class="dock__btn" aria-label="Find a Doctor">
-                <i class="fa-solid fa-stethoscope"></i>
-                <span class="dock__tip">Find a Doctor</span>
-            </a>
-            <a href="contact.html#map" class="dock__btn" aria-label="Our Location">
-                <i class="fa-solid fa-truck-medical"></i>
-                <span class="dock__tip">Our Location</span>
-            </a>
-            <a href="tel:+913423254567" class="dock__btn" aria-label="Connect With Us">
-                <i class="fa-solid fa-phone"></i>
-                <span class="dock__tip">Connect With Us</span>
-            </a>
-            <a href="https://wa.me/913423254567" class="dock__btn dock__btn--wa" aria-label="WhatsApp" target="_blank"
-                rel="noopener">
-                <i class="fa-brands fa-whatsapp"></i>
-                <span class="dock__tip">WhatsApp</span>
-            </a>
-        </div>
-    </aside>
-
-    <!-- ============ SCROLL-SPY RAIL (right, populated from [data-section]) ============ -->
-    <nav class="spy" id="spy" aria-label="Section navigation"></nav>
-
-    <!-- ============ HERO ============ -->
-    <!-- One rounded "card" holding a full-bleed patient photo, a dark left scrim,
-         a big two-line headline with a pill CTA, a floating glass review chip, a
-         column of speciality pills and a thin footer strip — the "clinic landing"
-         card composition. A giant faint wordmark sits behind the card. -->
-    <section class="hero" id="hero" data-section="Home">
-        <span class="hero__watermark" aria-hidden="true" translate="no">CARE</span>
-
-        <div class="hero__card">
-            <div class="hero__media" aria-hidden="true">
-                <!-- autoplay bg video; poster paints instantly and is the
-                     fallback if the video is blocked or still buffering -->
-                <video class="hero__photo" autoplay muted loop playsinline preload="auto"
-                    poster="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?q=80&w=1600&auto=format&fit=crop">
-                    <source src="https://videos.pexels.com/video-files/3191572/3191572-hd_1920_1080_25fps.mp4"
-                        type="video/mp4">
-                </video>
-            </div>
-            <div class="hero__scrim" aria-hidden="true"></div>
-
-            <div class="hero__content">
-                <div class="hero__lead">
-                    <span class="hero__eyebrow"><span class="hero__eyebrow-dot"></span> The Sun Hospital ·
-                        Bardhaman</span>
-                    <h1 class="hero__title">Compassionate&nbsp;Care<br>Every Single Day</h1>
-                    <p class="hero__text">Multi-speciality treatment, expert doctors and round-the-clock
-                        emergency care — modern medicine delivered with genuine warmth, all under one roof.</p>
-
-                    <div class="hero__actions">
-                        <a href="contact.html#book" class="hero__cta">
-                            Book an Appointment
-                            <span class="hero__cta-ico"><i class="fa-solid fa-arrow-right"></i></span>
-                        </a>
-                    </div>
-
-                    <!-- floating glass review chip -->
-                    <a href="#testimonials" class="hero__review">
-                        <span class="hero__review-thumb">
-                            <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=240&auto=format&fit=crop"
-                                alt="" loading="lazy">
-                        </span>
-                        <span class="hero__review-body">
-                            <span class="hero__review-text">Trusted multi-speciality care, close to home.</span>
-                            <span class="hero__review-foot">
-                                <i class="fa-solid fa-star"></i> 4.9 <span>Rating</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square hero__review-go"></i>
-                            </span>
-                        </span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- speciality pills, lower-right -->
-            <div class="hero__pills" aria-hidden="true">
-                <span class="hero__pill is-active">24/7 Emergency</span>
-                <span class="hero__pill">Cardiology</span>
-                <span class="hero__pill">Neurology</span>
-                <span class="hero__pill">Orthopedics</span>
-                <span class="hero__pill">Diagnostics</span>
-            </div>
-
-            <!-- thin footer strip inside the card -->
-            <div class="hero__strip" aria-hidden="true">
-                <span class="hero__strip-cell">Your Health, Our Science</span>
-                <span class="hero__strip-cell hero__strip-mid">
-                    <span class="hero__strip-count"><strong>24</strong> / 7 care</span>
-                </span>
-                <span class="hero__strip-cell hero__strip-end">Scroll for More <i
-                        class="fa-solid fa-arrow-down"></i></span>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="about" id="about" data-section="About" data-floaters="3">
-        <div class="about__content">
-            <span class="eyebrow">About The Sun</span>
-            <h2 class="about__title" data-reveal-copy>We deliver personalised patient
-                care with <em>compassion</em> and advanced technology.</h2>
-            <p class="about__desc" data-reveal-copy>Embrace a world of comprehensive healthcare where your well-being takes centre
-                stage. We're dedicated to providing personalised, compassionate medical services — the shortest
-                possible distance between a patient and the right specialist.</p>
-
-            <ul class="about__features">
-                <li><i class="fa-solid fa-check"></i> 24/7 Emergency &amp; Trauma Care</li>
-                <li><i class="fa-solid fa-check"></i> Advanced Diagnostic Labs</li>
-                <li><i class="fa-solid fa-check"></i> 50+ Visiting Specialists</li>
-                <li><i class="fa-solid fa-check"></i> Transparent, Fair Pricing</li>
-            </ul>
-
-            <div class="about__cta-row">
-                <a href="about.html" class="hero__cta">
-                    Read Our Story
-                    <span class="hero__cta-ico"><i class="fa-solid fa-arrow-right"></i></span>
-                </a>
-                <div class="about__trust">
-                    <div class="about__avatars">
-                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=120&auto=format&fit=crop" alt="" loading="lazy">
-                        <img src="https://images.unsplash.com/photo-1594824436998-d40d9b4b0870?q=80&w=120&auto=format&fit=crop" alt="" loading="lazy">
-                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=120&auto=format&fit=crop" alt="" loading="lazy">
-                    </div>
-                    <p>Trusted by Thousands<br>of Happy Patients</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="about__visuals">
-            <div class="about__frame">
-                <div class="img-stretch about__media">
-                    <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1000&auto=format&fit=crop"
-                        alt="Surgical team at The Sun Hospital" class="about__img" loading="lazy">
-                </div>
-                <a href="#care" class="about__play" aria-label="Watch our care in action">
-                    <i class="fa-solid fa-play"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ STATS STRIP ============ -->
-    <section class="stats" aria-label="Our track record">
-        <div class="stats__row">
-            <div class="stats__item">
-                <span class="stats__ico"><i class="fa-solid fa-face-smile"></i></span>
-                <div>
-                    <h3>98%</h3>
-                    <p>Patient Satisfaction</p>
-                </div>
-            </div>
-            <div class="stats__item">
-                <span class="stats__ico"><i class="fa-solid fa-hand-holding-medical"></i></span>
-                <div>
-                    <h3>15K+</h3>
-                    <p>Patients Treated</p>
-                </div>
-            </div>
-            <div class="stats__item">
-                <span class="stats__ico"><i class="fa-solid fa-star"></i></span>
-                <div>
-                    <h3>4.9/5</h3>
-                    <p>Average Rating</p>
-                </div>
-            </div>
-            <div class="stats__item">
-                <span class="stats__ico"><i class="fa-solid fa-calendar-check"></i></span>
-                <div>
-                    <h3>20+</h3>
-                    <p>Years of Service</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ SPECIALITIES ============ -->
-    <section class="spec" id="specialities" data-section="Specialities" data-floaters="4">
-        <div class="spec__header">
-            <div>
-                <span class="eyebrow">Centres of Excellence</span>
-                <h2>Discover Our Top<br><strong>Specialities</strong></h2>
-            </div>
-            <p>Experience world-class healthcare at our specialised centres of medical excellence, where innovation
-                and expert care set new standards in clinical outcomes.</p>
-        </div>
-
-        <div class="spec__console">
-            <div class="spec__index" data-lenis-prevent>
-                <ul class="spec__list" id="specialtyList" role="tablist" aria-label="Specialities">
-                    <span class="spec__hl" aria-hidden="true"></span>
-                    <li class="is-active" data-target="cardiac" role="tab" tabindex="0" aria-selected="true">
-                        <i class="fa-solid fa-heart-pulse"></i> Cardiac Sciences
-                        <i class="fa-solid fa-arrow-right-long arrow"></i>
-                    </li>
-                    <li data-target="oncology" role="tab" tabindex="-1" aria-selected="false">
-                        <i class="fa-solid fa-dna"></i> Oncology
-                        <i class="fa-solid fa-arrow-right-long arrow"></i>
-                    </li>
-                    <li data-target="neurology" role="tab" tabindex="-1" aria-selected="false">
-                        <i class="fa-solid fa-brain"></i> Neurology
-                        <i class="fa-solid fa-arrow-right-long arrow"></i>
-                    </li>
-                    <li data-target="nephrology" role="tab" tabindex="-1" aria-selected="false">
-                        <i class="fa-solid fa-droplet"></i> Nephrology
-                        <i class="fa-solid fa-arrow-right-long arrow"></i>
-                    </li>
-                    <li data-target="gastro" role="tab" tabindex="-1" aria-selected="false">
-                        <i class="fa-solid fa-notes-medical"></i> Gastroenterology &amp; Hepatology
-                        <i class="fa-solid fa-arrow-right-long arrow"></i>
-                    </li>
-                    <li data-target="gynaecology" role="tab" tabindex="-1" aria-selected="false">
-                        <i class="fa-solid fa-person-pregnant"></i> Gynaecology
-                        <i class="fa-solid fa-arrow-right-long arrow"></i>
-                    </li>
-                    <li data-target="pulmonology" role="tab" tabindex="-1" aria-selected="false">
-                        <i class="fa-solid fa-lungs"></i> Pulmonology
-                        <i class="fa-solid fa-arrow-right-long arrow"></i>
-                    </li>
-                    <li data-target="orthopaedics" role="tab" tabindex="-1" aria-selected="false">
-                        <i class="fa-solid fa-bone"></i> Orthopaedics
-                        <i class="fa-solid fa-arrow-right-long arrow"></i>
-                    </li>
-                    <li data-target="urology" role="tab" tabindex="-1" aria-selected="false">
-                        <i class="fa-solid fa-stethoscope"></i> Urology
-                        <i class="fa-solid fa-arrow-right-long arrow"></i>
-                    </li>
-                    <li data-target="paediatrics" role="tab" tabindex="-1" aria-selected="false">
-                        <i class="fa-solid fa-baby"></i> Paediatrics &amp; Neonatology
-                        <i class="fa-solid fa-arrow-right-long arrow"></i>
-                    </li>
-                    <li data-target="ent" role="tab" tabindex="-1" aria-selected="false">
-                        <i class="fa-solid fa-ear-listen"></i> ENT &amp; Head-Neck Surgery
-                        <i class="fa-solid fa-arrow-right-long arrow"></i>
-                    </li>
-                    <li data-target="dermatology" role="tab" tabindex="-1" aria-selected="false">
-                        <i class="fa-solid fa-hand-dots"></i> Dermatology
-                        <i class="fa-solid fa-arrow-right-long arrow"></i>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="spec__stage">
-                <div class="spec__card">
-                    <img id="featImage"
-                        src="https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?q=80&w=800&auto=format&fit=crop"
-                        alt="Cardiac Sciences" class="spec__stage-img" loading="lazy">
-                    <div class="spec__stage-scrim" aria-hidden="true"></div>
-                    <div class="spec__panel">
-                        <h3 id="featTitle">Cardiac Sciences</h3>
-                        <p id="featDesc"></p>
-                        <span class="spec__proc-label">Our Procedures</span>
-                        <div class="spec__proc-tags" id="featProcedures"></div>
-                        <a href="doctors.html" class="spec__btn" id="featBtn">
-                            Meet Our Cardiac Sciences Experts <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="spec__conditions">
-                    <span class="spec__cond-title"><i class="fa-solid fa-notes-medical"></i> Conditions We Treat</span>
-                    <ul class="spec__cond-list" id="conditionsList" aria-label="Conditions we treat"></ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ SERVICES REVEAL (sticky video) ============ -->
-    <div class="reveal-wrap" id="care" data-section="Care">
-        <div class="reveal__video">
-            <div class="reveal__overlay"></div>
-            <!-- Swap this source for your own hospital footage when you have it.
-                 If it fails to load, the poster and the section background show instead. -->
-            <video autoplay muted loop playsinline class="reveal__vid"
-                poster="https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=1600&auto=format&fit=crop">
-                <source src="https://videos.pexels.com/video-files/3195394/3195394-hd_1920_1080_25fps.mp4"
-                    type="video/mp4">
-            </video>
-        </div>
-
-        <section class="reveal__content" data-floaters="4" data-floaters-dark>
-            <div class="section-head section-head--center">
-                <span class="eyebrow eyebrow--onDark">Our Services</span>
-                <h2>We Serve in Different <strong>Areas for<br>Our Patients</strong></h2>
-            </div>
-
-            <div class="reveal__strip" data-lenis-prevent>
-                <div class="reveal__card">
-                    <span class="reveal__card-num">01</span>
-                    <i class="fa-solid fa-leaf reveal__card-icon"></i>
-                    <h4>Food &amp; Nutrition</h4>
-                    <p>20+ doctors are available under this department.</p>
-                    <a href="nutrition.html" class="reveal__more">Read More <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-                <div class="reveal__card">
-                    <span class="reveal__card-num">02</span>
-                    <i class="fa-regular fa-eye reveal__card-icon"></i>
-                    <h4>Ophthalmology</h4>
-                    <p>20+ doctors are available under this department.</p>
-                    <a href="ophthalmology.html" class="reveal__more">Read More <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-                <div class="reveal__card">
-                    <span class="reveal__card-num">03</span>
-                    <i class="fa-solid fa-tooth reveal__card-icon"></i>
-                    <h4>Dental Care</h4>
-                    <p>20+ doctors are available under this department.</p>
-                    <a href="dental-care.html" class="reveal__more">Read More <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-                <div class="reveal__card">
-                    <span class="reveal__card-num">04</span>
-                    <i class="fa-solid fa-syringe reveal__card-icon"></i>
-                    <h4>Surgery</h4>
-                    <p>25+ doctors are available under this department.</p>
-                    <a href="general-surgery.html" class="reveal__more">Read More <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-                <div class="reveal__card">
-                    <span class="reveal__card-num">05</span>
-                    <i class="fa-solid fa-bone reveal__card-icon"></i>
-                    <h4>Orthopedic</h4>
-                    <p>20+ doctors are available under this department.</p>
-                    <a href="orthopedics.html" class="reveal__more">Read More <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-                <div class="reveal__card">
-                    <span class="reveal__card-num">06</span>
-                    <i class="fa-solid fa-dna reveal__card-icon"></i>
-                    <h4>Neurology</h4>
-                    <p>20+ doctors are available under this department.</p>
-                    <a href="neuro-surgery.html" class="reveal__more">Read More <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-                <div class="reveal__card">
-                    <span class="reveal__card-num">07</span>
-                    <i class="fa-solid fa-heart-pulse reveal__card-icon"></i>
-                    <h4>Cardiology</h4>
-                    <p>20+ doctors are available under this department.</p>
-                    <a href="cardiology.html" class="reveal__more">Read More <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-                <div class="reveal__card">
-                    <span class="reveal__card-num">08</span>
-                    <i class="fa-solid fa-pills reveal__card-icon"></i>
-                    <h4>Medicine &amp; Nephrology</h4>
-                    <p>20+ doctors are available under this department.</p>
-                    <a href="nephrology.html" class="reveal__more">Read More <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-            </div>
-
-            <div class="reveal__foot">
-                <p>We have 8+ more care services including our Emergency Department.</p>
-                <a href="departments.html" class="reveal__foot-btn">View All Services <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-        </section>
+<!-- ================= YOUR VISIT ================= -->
+<section class="sec" id="visit">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Your visit, step by step</h2>
+      <p>From the first call to your report — so you know what happens next.</p>
     </div>
+    <ol class="steps">
+      <li class="step"><i class="fa-solid fa-phone"></i><h3>Book or walk in</h3><p>Book online or call reception. General OPD needs no appointment.</p></li>
+      <li class="step"><i class="fa-solid fa-id-card"></i><h3>Register at reception</h3><p>Bring a photo ID, old prescriptions and your Swasthya Sathi, WBHS or insurance card.</p></li>
+      <li class="step"><i class="fa-solid fa-user-doctor"></i><h3>See your doctor</h3><p>Your consultant explains the plan in Bangla, Hindi or English.</p></li>
+      <li class="step"><i class="fa-solid fa-vial"></i><h3>Tests the same day</h3><p>Lab and imaging are in the building, so most tests happen before you leave.</p></li>
+      <li class="step"><i class="fa-brands fa-whatsapp"></i><h3>Report on your phone</h3><p>Routine reports arrive the same day. Follow-up is booked before you go.</p></li>
+    </ol>
+  </div>
+</section>
 
-    <!-- ============ TRACK RECORD ============ -->
-    <section class="track" id="testimonials" data-section="Testimonials" data-floaters="3">
-        <div class="track__spring">
-            <svg width="60" height="60" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-                <path d="M20 80 C 10 50, 90 50, 80 20" stroke="currentColor" stroke-width="8" stroke-linecap="round"
-                    stroke-dasharray="10 15" />
-                <path d="M30 90 C 20 60, 100 60, 90 30" stroke="currentColor" stroke-width="6" stroke-linecap="round"
-                    stroke-dasharray="8 12" opacity=".55" />
-            </svg>
-        </div>
-
-        <div class="track__header">
-            <span class="eyebrow">Your Health Is Our Top Priority</span>
-            <h2 data-reveal-copy>Our track record speaks for itself. Many individuals have chosen
-                <span class="track__faded">our medical centre and have had positive, transformative
-                    experiences.</span>
-            </h2>
-        </div>
-
-        <div class="track__stage">
-            <!-- two badge pills across the top -->
-            <div class="track__badges">
-                <div class="track__item track__rating">
-                    <span class="track__rating-label">AVERAGE GOOGLE RATING</span>
-                    <div class="track__rating-score">
-                        <i class="fa-solid fa-star"></i> <span id="tRatingNum">4.9</span>
-                    </div>
-                </div>
-
-                <div class="track__item track__award">
-                    <div class="track__award-icon">
-                        <i class="fa-solid fa-staff-snake"></i>
-                    </div>
-                    <div>
-                        <span class="track__award-label">NABH ACCREDITED</span>
-                        <h4>Award-winning quality care, independently verified</h4>
-                        <a href="#about" class="arrow-link"><i class="fa-solid fa-arrow-right"></i> Learn More</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- centre spotlight: the auto-advancing quote, swapped by initTestimonials() -->
-            <div class="track__item track__quote" id="testimonialCard" aria-live="polite">
-                <i class="fa-solid fa-quote-left track__quote-mark"></i>
-                <p class="track__quote-text" id="tQuote">"I had a great experience at this hospital. I was seen
-                    quickly, and the doctor was able to diagnose and treat my condition very patiently."</p>
-
-                <div class="track__quote-foot">
-                    <div class="track__author">
-                        <img id="tAvatar"
-                            src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=150&auto=format&fit=crop"
-                            alt="Jane Ronan" loading="lazy">
-                        <div>
-                            <h4 id="tName">JANE RONAN</h4>
-                            <span id="tRole">Cardio Patient</span>
-                        </div>
-                    </div>
-                    <div class="track__nav">
-                        <div class="track__dots" id="tDots" role="tablist" aria-label="Choose testimonial"></div>
-                        <button class="track__nav-btn" id="tPrev" aria-label="Previous testimonial"><i
-                                class="fa-solid fa-arrow-left"></i></button>
-                        <button class="track__nav-btn" id="tNext" aria-label="Next testimonial"><i
-                                class="fa-solid fa-arrow-right"></i></button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- supporting images, a two-up strip beneath the spotlight -->
-            <div class="track__moments">
-                <div class="track__item track__img img-stretch">
-                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=800&auto=format&fit=crop"
-                        alt="Doctor consulting a patient" loading="lazy">
-                </div>
-                <div class="track__item track__img img-stretch">
-                    <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=800&auto=format&fit=crop"
-                        alt="Surgical team operating" loading="lazy">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ WHY CHOOSE ============ -->
-    <section class="why" id="why" data-section="Why Us" data-floaters="3">
-        <div class="why__header section-head">
-            <span class="eyebrow">Why Choose The Sun</span>
-            <h2>We Are Different To <strong>Protect<br>Your Health</strong></h2>
-        </div>
-
-        <div class="why__rows">
-            <article class="why__row">
-                <span class="why__num" aria-hidden="true">01</span>
-                <div class="why__media">
-                    <div class="why__star">
-                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=300&auto=format&fit=crop"
-                            alt="Doctor portrait" loading="lazy">
-                    </div>
-                </div>
-                <div class="why__body">
-                    <h3>Not Just Better Care, But a Better Experience</h3>
-                    <p>We believe in providing not just better care but a better experience overall. We understand that
-                        your journey to health matters as much as the destination.</p>
-                    <a href="#about" class="arrow-link"><i class="fa-solid fa-arrow-right"></i> Learn More</a>
-                </div>
-            </article>
-
-            <article class="why__row">
-                <span class="why__num" aria-hidden="true">02</span>
-                <div class="why__media">
-                    <div class="why__star">
-                        <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?q=80&w=300&auto=format&fit=crop"
-                            alt="Medical team" loading="lazy">
-                    </div>
-                </div>
-                <div class="why__body">
-                    <h3>Serving All People Through Exemplary Care</h3>
-                    <p>Every patient is treated with the same standard of clinical rigour and human warmth, regardless of
-                        where they have come from.</p>
-                    <a href="#about" class="arrow-link"><i class="fa-solid fa-arrow-right"></i> Learn More</a>
-                </div>
-            </article>
-
-            <article class="why__row">
-                <span class="why__num" aria-hidden="true">03</span>
-                <div class="why__media">
-                    <div class="why__star">
-                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=300&auto=format&fit=crop"
-                            alt="Doctor examining a patient" loading="lazy">
-                    </div>
-                </div>
-                <div class="why__body">
-                    <h3>Specialty Medicine with Compassion and Care</h3>
-                    <p>Sub-speciality expertise backed by multidisciplinary review, so complex cases get more than one
-                        expert opinion by default.</p>
-                    <a href="#about" class="arrow-link"><i class="fa-solid fa-arrow-right"></i> Learn More</a>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <!-- ============ LAB FACILITIES ============ -->
-    <section class="lab" id="lab" data-section="Lab Tests" data-floaters="3">
-        <div class="lab__top">
-            <div class="lab__intro">
-                <span class="eyebrow">Lab Test</span>
-                <h2>We Have Lab Test Facilities<br><strong>Book Yours Today</strong></h2>
-            </div>
-
-            <div class="lab__visual">
-                <div class="lab__img-wrap img-stretch">
-                    <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=1000&auto=format&fit=crop"
-                        alt="Lab technician at work" class="lab__img" loading="lazy">
-                </div>
-
-                <div class="lab__pill">
-                    <div class="lab__pill-icon">
-                        <i class="fa-solid fa-award"></i>
-                    </div>
-                    <div class="lab__pill-text">
-                        <h4>PRECISION PROFICIENCY AWARD</h4>
-                        <p>Awarded to our lab for consistently achieving unparalleled precision in test results.</p>
-                    </div>
-                    <button class="lab__pill-btn" aria-label="Read more"><i
-                            class="fa-solid fa-arrow-right"></i></button>
-                </div>
-            </div>
-        </div>
-
-        <div class="lab__rail">
-            <div class="lab__viewport">
-                <div class="lab__track" id="labSlider">
-                        <div class="lab__card">
-                            <span class="lab__badge">30% Off</span>
-                            <div class="lab__card-icon" style="color:var(--crimson)"><i
-                                    class="fa-solid fa-bone"></i></div>
-                            <h3>Orthopedic Test</h3>
-                            <p>We do all kinds of MRI &amp; CT scans for our patients.</p>
-                            <div class="lab__price">STARTING FROM <strong>&#8377;2,400</strong></div>
-                            <a href="contact.html#book" class="lab__btn"><i class="fa-solid fa-arrow-right"></i> Schedule a
-                                Test</a>
-                        </div>
-
-                        <div class="lab__card">
-                            <span class="lab__badge">30% Off</span>
-                            <div class="lab__card-icon" style="color:var(--magenta)"><i
-                                    class="fa-solid fa-magnet"></i></div>
-                            <h3>Ultrasound</h3>
-                            <p>Full abdominal, obstetric and doppler ultrasound studies.</p>
-                            <div class="lab__price">STARTING FROM <strong>&#8377;1,200</strong></div>
-                            <a href="contact.html#book" class="lab__btn"><i class="fa-solid fa-arrow-right"></i> Schedule a
-                                Test</a>
-                        </div>
-
-                        <div class="lab__card">
-                            <span class="lab__badge">20% Off</span>
-                            <div class="lab__card-icon" style="color:var(--blue)"><i
-                                    class="fa-solid fa-flask"></i></div>
-                            <h3>Blood Analysis</h3>
-                            <p>Complete haematology and biochemistry panels, same day.</p>
-                            <div class="lab__price">STARTING FROM <strong>&#8377;650</strong></div>
-                            <a href="contact.html#book" class="lab__btn"><i class="fa-solid fa-arrow-right"></i> Schedule a
-                                Test</a>
-                        </div>
-
-                        <div class="lab__card">
-                            <span class="lab__badge">15% Off</span>
-                            <div class="lab__card-icon" style="color:var(--navy)"><i
-                                    class="fa-solid fa-brain"></i></div>
-                            <h3>Neurology Scan</h3>
-                            <p>EEG, NCV and contrast MRI brain studies with reporting.</p>
-                            <div class="lab__price">STARTING FROM <strong>&#8377;3,600</strong></div>
-                            <a href="contact.html#book" class="lab__btn"><i class="fa-solid fa-arrow-right"></i> Schedule a
-                                Test</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lab__progress">
-                    <div class="lab__progress-bar" id="labProgressBar"></div>
-                </div>
-            </div>
-    </section>
-
-    <!-- ============ DOCTORS ============ -->
-    <section class="doc" id="doctors" data-section="Doctors" data-floaters="3">
-        <div class="doc__header section-head">
-            <span class="eyebrow">Doctors</span>
-            <h2>Our Expert Doctors <strong>For<br>The Patients</strong></h2>
-        </div>
-
-        <div class="doc__tabs">
-            <button class="doc__tab is-active" data-filter="all">ALL</button>
-            <button class="doc__tab" data-filter="cardiologist">CARDIOLOGIST</button>
-            <button class="doc__tab" data-filter="orthopedist">ORTHOPEDIST</button>
-            <button class="doc__tab" data-filter="nutritionist">NUTRITIONIST</button>
-            <button class="doc__tab" data-filter="gynocologist">GYNOCOLOGIST</button>
-        </div>
-
-        <div class="doc__carousel">
-            <button class="doc__nav" id="docPrev" aria-label="Previous doctors"><i
-                    class="fa-solid fa-arrow-left"></i></button>
-
-            <div class="doc__viewport">
-                <div class="doc__track" id="docTrack">
-                    <div class="doc__card" data-specialty="orthopedist">
-                        <div class="doc__card-img">
-                            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=400&auto=format&fit=crop"
-                                alt="Dr. Victor James" loading="lazy">
-                            <a href="contact.html?doctor=dr-victor-james#book" class="doc__book">
-                                <span class="doc__book-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                Book an Appointment
-                            </a>
-                        </div>
-                        <div class="doc__card-info">
-                            <h4>Dr. Victor James</h4>
-                            <p>Head of Orthopedics Department</p>
-                        </div>
-                    </div>
-
-                    <div class="doc__card" data-specialty="gynocologist">
-                        <div class="doc__card-img">
-                            <img src="https://images.unsplash.com/photo-1537368910025-702800faa86b?q=80&w=400&auto=format&fit=crop"
-                                alt="Dr. Philips Rownd" loading="lazy">
-                            <a href="contact.html?doctor=dr-philips-rownd#book" class="doc__book">
-                                <span class="doc__book-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                Book an Appointment
-                            </a>
-                        </div>
-                        <div class="doc__card-info">
-                            <h4>Dr. Philips Rownd</h4>
-                            <p>Gynocologist</p>
-                        </div>
-                    </div>
-
-                    <div class="doc__card" data-specialty="cardiologist">
-                        <div class="doc__card-img">
-                            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=400&auto=format&fit=crop"
-                                alt="Dr. Jonathon Ronan" loading="lazy">
-                            <a href="contact.html?doctor=dr-jonathon-ronan#book" class="doc__book">
-                                <span class="doc__book-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                Book an Appointment
-                            </a>
-                        </div>
-                        <div class="doc__card-info">
-                            <h4>Dr. Jonathon Ronan</h4>
-                            <p>Head of Cardiology Department</p>
-                        </div>
-                    </div>
-
-                    <div class="doc__card" data-specialty="nutritionist">
-                        <div class="doc__card-img">
-                            <img src="https://images.unsplash.com/photo-1594824436998-d40d9b4b0870?q=80&w=400&auto=format&fit=crop"
-                                alt="Dr. Jane Ronan" loading="lazy">
-                            <a href="contact.html?doctor=dr-jane-ronan#book" class="doc__book">
-                                <span class="doc__book-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                Book an Appointment
-                            </a>
-                        </div>
-                        <div class="doc__card-info">
-                            <h4>Dr. Jane Ronan</h4>
-                            <p>Pediatric Nutritionist</p>
-                        </div>
-                    </div>
-
-                    <div class="doc__card" data-specialty="cardiologist">
-                        <div class="doc__card-img">
-                            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=400&auto=format&fit=crop"
-                                alt="Dr. Anita Sharma" loading="lazy">
-                            <a href="contact.html?doctor=dr-anita-sharma#book" class="doc__book">
-                                <span class="doc__book-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                Book an Appointment
-                            </a>
-                        </div>
-                        <div class="doc__card-info">
-                            <h4>Dr. Anita Sharma</h4>
-                            <p>Interventional Cardiologist</p>
-                        </div>
-                    </div>
-
-                    <div class="doc__card" data-specialty="orthopedist">
-                        <div class="doc__card-img">
-                            <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?q=80&w=400&auto=format&fit=crop"
-                                alt="Dr. Rahul Dey" loading="lazy">
-                            <a href="contact.html?doctor=dr-rahul-dey#book" class="doc__book">
-                                <span class="doc__book-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                Book an Appointment
-                            </a>
-                        </div>
-                        <div class="doc__card-info">
-                            <h4>Dr. Rahul Dey</h4>
-                            <p>Joint Replacement Surgeon</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <button class="doc__nav" id="docNext" aria-label="Next doctors"><i
-                    class="fa-solid fa-arrow-right"></i></button>
-        </div>
-    </section>
-
-    <!-- ============ FAQ ============ -->
-    <section class="faq" id="faq" data-section="FAQ" data-floaters="3">
-        <div class="faq__head section-head section-head--center">
-            <span class="eyebrow">FAQ</span>
-            <h2>We Are Here <strong>To Answer Your Questions</strong></h2>
-        </div>
-
-        <div class="faq__grid">
-            <div class="faq__aside img-stretch">
-                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=800&auto=format&fit=crop"
-                    alt="Medical team smiling" class="faq__img" loading="lazy">
-            </div>
-
-            <div class="faq__accordion">
-                    <div class="faq__item">
-                        <button class="faq__q" aria-expanded="false">
-                            How do I book an online appointment?
-                            <i class="fa-solid fa-plus faq__q-ic"></i>
-                        </button>
-                        <div class="faq__a">
-                            <p>Book through our online portal by choosing your preferred doctor and time slot, then
-                                confirming your details. You'll receive an SMS confirmation immediately.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq__item">
-                        <button class="faq__q" aria-expanded="false">
-                            How do I make a payment?
-                            <i class="fa-solid fa-plus faq__q-ic"></i>
-                        </button>
-                        <div class="faq__a">
-                            <p>We accept credit and debit cards, net banking and UPI for online consultations.
-                                In-person visits can also be settled by cash or through your insurer.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq__item">
-                        <button class="faq__q" aria-expanded="false">
-                            How do I book a cabin in the hospital?
-                            <i class="fa-solid fa-plus faq__q-ic"></i>
-                        </button>
-                        <div class="faq__a">
-                            <p>Cabin bookings can be requested during admission or pre-booked by contacting our
-                                inpatient services desk at +91 342 325 4567.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq__item">
-                        <button class="faq__q" aria-expanded="false">
-                            How much does my insurance cover?
-                            <i class="fa-solid fa-plus faq__q-ic"></i>
-                        </button>
-                        <div class="faq__a">
-                            <p>Coverage depends on your specific policy and provider. Share your policy details with
-                                our billing department for a full breakdown before admission.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq__item">
-                        <button class="faq__q" aria-expanded="false">
-                            What are the general visiting hours?
-                            <i class="fa-solid fa-plus faq__q-ic"></i>
-                        </button>
-                        <div class="faq__a">
-                            <p>General visiting hours are 4:00 PM to 7:00 PM daily. ICU visiting hours are strictly
-                                11:00 AM &ndash; 12:00 PM and 5:00 PM &ndash; 6:00 PM.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-    </section>
-
-    <!-- ============ BLOG ============ -->
-    <section class="blog" id="blog" data-section="Articles" data-floaters="3">
-        <div class="blog__header section-head">
-            <span class="eyebrow">Blog &amp; Articles</span>
-            <h2>Read Top Articles From<br><strong>Expert Doctors</strong></h2>
-        </div>
-
-        <div class="blog__grid">
-            <article class="blog__card blog__card--feature">
-                <div class="blog__card-img img-stretch">
-                    <img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?q=80&w=800&auto=format&fit=crop"
-                        alt="Expectant parents" loading="lazy">
-                    <span class="blog__cat">Maternity</span>
-                </div>
-                <div class="blog__body">
-                    <div class="blog__meta">
-                        <span>January 29, 2025</span> &ndash; <span>4 MINS READ</span>
-                    </div>
-                    <h3>How to prepare for your baby's arrival: a checklist for expectant parents</h3>
-                    <a href="blog-post.html" class="arrow-link"><i class="fa-solid fa-arrow-right"></i> Read More</a>
-                </div>
-            </article>
-
-            <div class="blog__list">
-                <article class="blog__row">
-                    <a href="blog-post.html" class="blog__row-img">
-                        <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=400&auto=format&fit=crop"
-                            alt="Mother with baby clothes" loading="lazy">
-                    </a>
-                    <div class="blog__row-body">
-                        <div class="blog__meta">
-                            <span class="blog__tag">Maternity</span>
-                            <span>January 29, 2025</span> &ndash; <span>4 MINS READ</span>
-                        </div>
-                        <h3><a href="blog-post.html">Caring for yourself postpartum: what every new mother should know</a></h3>
-                    </div>
-                </article>
-
-                <article class="blog__row">
-                    <a href="blog-post.html" class="blog__row-img">
-                        <img src="https://images.unsplash.com/photo-1498551172505-8ee7ad69f235?q=80&w=400&auto=format&fit=crop"
-                            alt="Person under stress at a desk" loading="lazy">
-                    </a>
-                    <div class="blog__row-body">
-                        <div class="blog__meta">
-                            <span class="blog__tag">Psychiatric</span>
-                            <span>January 28, 2025</span> &ndash; <span>4 MINS READ</span>
-                        </div>
-                        <h3><a href="blog-post.html">The importance of self-care in managing everyday stress</a></h3>
-                    </div>
-                </article>
-
-                <article class="blog__row">
-                    <a href="blog-post.html" class="blog__row-img">
-                        <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?q=80&w=400&auto=format&fit=crop"
-                            alt="Cardiologist reviewing a scan" loading="lazy">
-                    </a>
-                    <div class="blog__row-body">
-                        <div class="blog__meta">
-                            <span class="blog__tag">Cardiology</span>
-                            <span>January 24, 2025</span> &ndash; <span>5 MINS READ</span>
-                        </div>
-                        <h3><a href="blog-post.html">Know your numbers: blood pressure targets that protect your heart</a></h3>
-                    </div>
-                </article>
-
-                <article class="blog__row">
-                    <a href="blog-post.html" class="blog__row-img">
-                        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=400&auto=format&fit=crop"
-                            alt="Child at a paediatric check-up" loading="lazy">
-                    </a>
-                    <div class="blog__row-body">
-                        <div class="blog__meta">
-                            <span class="blog__tag">Paediatrics</span>
-                            <span>January 21, 2025</span> &ndash; <span>3 MINS READ</span>
-                        </div>
-                        <h3><a href="blog-post.html">The childhood vaccination schedule, explained simply for parents</a></h3>
-                    </div>
-                </article>
-
-                <article class="blog__row">
-                    <a href="blog-post.html" class="blog__row-img">
-                        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=400&auto=format&fit=crop"
-                            alt="Fresh vegetables and grains" loading="lazy">
-                    </a>
-                    <div class="blog__row-body">
-                        <div class="blog__meta">
-                            <span class="blog__tag">Nutrition</span>
-                            <span>January 18, 2025</span> &ndash; <span>4 MINS READ</span>
-                        </div>
-                        <h3><a href="blog-post.html">Eating for recovery: foods that help your body heal after surgery</a></h3>
-                    </div>
-                </article>
-
-                <article class="blog__row">
-                    <a href="blog-post.html" class="blog__row-img">
-                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=400&auto=format&fit=crop"
-                            alt="Person exercising outdoors" loading="lazy">
-                    </a>
-                    <div class="blog__row-body">
-                        <div class="blog__meta">
-                            <span class="blog__tag">Orthopaedics</span>
-                            <span>January 15, 2025</span> &ndash; <span>5 MINS READ</span>
-                        </div>
-                        <h3><a href="blog-post.html">Protecting your joints: simple habits that keep you moving for life</a></h3>
-                    </div>
-                </article>
-            </div>
-        </div>
-
-        <div class="blog__footer">
-            <a href="blog.html" class="blog__viewall">
-                We have 21 more articles. <span>View All <i class="fa-solid fa-arrow-right"></i></span>
-            </a>
-        </div>
-    </section>
-
-    <!-- ============ PRE-FOOTER ============ -->
-    <div class="prefooter" id="prefooter">
-        <div class="prefooter__card">
-            <p>Access safe, quality health care services and information to support your health.</p>
-            <button class="prefooter__btn" aria-label="Read more"><i class="fa-solid fa-arrow-right"></i></button>
-        </div>
-        <div class="prefooter__card">
-            <p>The Sun operates more than 20 units, including specialist day-care centres.</p>
-            <button class="prefooter__btn" aria-label="Read more"><i class="fa-solid fa-arrow-right"></i></button>
-        </div>
-        <div class="prefooter__card">
-            <p>Delivering an exceptional care experience for every kind of patient.</p>
-            <button class="prefooter__btn" aria-label="Read more"><i class="fa-solid fa-arrow-right"></i></button>
-        </div>
-        <div class="prefooter__card">
-            <p>It is our privilege to care for more than a million people across the district.</p>
-            <button class="prefooter__btn" aria-label="Read more"><i class="fa-solid fa-arrow-right"></i></button>
-        </div>
-        <div class="prefooter__card">
-            <p>Driven by a desire to help, we collaborate and support one another.</p>
-            <button class="prefooter__btn" aria-label="Read more"><i class="fa-solid fa-arrow-right"></i></button>
-        </div>
+<!-- ================= PACKAGES & TESTS ================= -->
+<section class="sec" id="packages">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Health checks &amp; lab tests</h2>
+      <p>Book online, give samples at home or here, and get your report the same day.</p>
     </div>
-
-    <!-- ============ FOOTER ============ -->
-    <footer class="site-footer" id="contact" data-section="Contact">
-        <svg class="site-footer__ecg" id="footerEcg" viewBox="0 0 1200 60" preserveAspectRatio="none"
-            aria-hidden="true">
-            <path d="M0 30 H320 l14 -22 l16 44 l14 -30 l12 14 H700 l16 -26 l18 40 l14 -28 H1200" fill="none"
-                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-
-        <div class="ft__grid">
-            <div class="ft__col">
-                <a class="ft__logo" href="#hero" aria-label="The Sun Hospital">
-                    <img src="assets/logo-tsh.png" alt="The Sun Hospital" loading="lazy">
-                </a>
-
-                <div class="ft__contact">
-                    <p><strong>Location:</strong> G.T. Road, Bardhaman,<br>West Bengal 713101</p>
-                    <p><strong>Visiting Hours:</strong><br>
-                        Sunday: 08:00 AM &ndash; 10:00 PM<br>
-                        Monday &ndash; Friday: 06:00 AM &ndash; 12:00 AM</p>
-                </div>
-            </div>
-
-            <div class="ft__col">
-                <h4>Community</h4>
-                <ul>
-                    <li><a href="doctors.html">Doctors</a></li>
-                    <li><a href="#testimonials">Testimonials</a></li>
-                    <li><a href="#faq">FAQs</a></li>
-                    <li><a href="blog.html">Blog</a></li>
-                    <li><a href="departments.html">Site Map</a></li>
-                </ul>
-            </div>
-
-            <div class="ft__col">
-                <h4>About</h4>
-                <ul>
-                    <li><a href="careers.html">Careers</a></li>
-                    <li><a href="blog.html">Education</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="departments.html">Areas of Care</a></li>
-                    <li><a href="careers.html#openings">Volunteers</a></li>
-                </ul>
-            </div>
-
-            <div class="ft__col">
-                <h4>Support</h4>
-                <ul>
-                    <li><a href="facilities.html#visiting">Visitor Information</a></li>
-                    <li><a href="contact.html#emergency">Emergency Care</a></li>
-                    <li><a href="#">Donate</a></li>
-                    <li><a href="lab-diagnostics.html">Online Services</a></li>
-                    <li><a href="#">Pay Your Bills</a></li>
-                </ul>
-            </div>
-
-            <div class="ft__col">
-                <h4>Trust &amp; Legal</h4>
-                <ul>
-                    <li><a href="#">Terms &amp; Conditions</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="facilities.html#visiting">Hospital Stay</a></li>
-                </ul>
-
-                <h4>Social Media</h4>
-                <div class="ft__social">
-                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <div class="ft__bottom">
-        <p class="ft__bottom-copy">&copy; 2026 The Sun Hospital. All rights reserved.</p>
-        <!-- already Bengali; left to the widget it gets round-tripped -->
-        <p class="ft__bottom-tag" lang="bn" translate="no">BEST FOR YOU AND YOUR FAMILY.</p>
-        <a class="ft__dev" href="https://promix.tech/" target="_blank" rel="noopener noreferrer" data-tip="Promix"
-            aria-label="Developed by Promix">
-            <span>Developed by</span>
-            <img src="assets/promix-logo.png" alt="Promix" loading="lazy">
-        </a>
+    <div class="bento" style="grid-auto-rows:auto">
+      <article class="tile pk s4">
+        <span class="tile__ico"><i class="fa-solid fa-clipboard-check"></i></span>
+        <h3>Basic Health Check</h3>
+        <div class="pk__price">₹1,799<s>₹2,400</s></div>
+        <ul><li>Complete blood count</li><li>Blood sugar (fasting)</li><li>Lipid profile</li><li>Urine routine</li><li>ECG</li><li>Physician consultation</li></ul>
+        <button class="btn btn--deep" data-open="dlg-book" data-pick="Health check-up">Book this check</button>
+      </article>
+      <article class="tile tile--grad pk s4">
+        <span class="pk__tag">Most booked</span>
+        <span class="tile__ico"><i class="fa-solid fa-heart-circle-check"></i></span>
+        <h3>Cardiac Screening</h3>
+        <div class="pk__price">₹4,999<s>₹6,500</s></div>
+        <ul><li>Lipid profile</li><li>ECG</li><li>Echocardiogram</li><li>Treadmill test</li><li>Cardiologist consultation</li></ul>
+        <button class="btn btn--white" data-open="dlg-book" data-pick="Health check-up">Book this check</button>
+      </article>
+      <article class="tile pk s4">
+        <span class="tile__ico"><i class="fa-solid fa-syringe"></i></span>
+        <h3>Diabetic Care</h3>
+        <div class="pk__price">₹2,499<s>₹3,200</s></div>
+        <ul><li>HbA1c</li><li>Fasting and post-meal sugar</li><li>Kidney function</li><li>Eye screening</li><li>Diet consultation</li></ul>
+        <button class="btn btn--deep" data-open="dlg-book" data-pick="Health check-up">Book this check</button>
+      </article>
+      <article class="tile s8">
+        <h3>Find a test</h3>
+        <label class="tests__search"><i class="fa-solid fa-magnifying-glass" style="color:var(--ink-2)"></i><span class="sr-only">Search tests</span><input id="test-q" type="search" placeholder="Try “thyroid” or “sugar”" autocomplete="off"></label>
+        <div class="tests__list" id="tests"></div>
+      </article>
+      <article class="tile tile--c3 s4">
+        <span class="tile__ico"><i class="fa-solid fa-house-medical"></i></span>
+        <h3>Home sample collection</h3>
+        <p>Within Bardhaman town. Call before 9am and we’ll collect the same day.</p>
+        <a class="btn btn--white tile__foot" href="tel:+918373095421" style="align-self:flex-start" translate="no"><i class="fa-solid fa-phone"></i> +91 83730 95421</a>
+      </article>
     </div>
+  </div>
+</section>
 
-    <button class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<!-- ================= INSURANCE ================= -->
+<section class="sec" id="insurance">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Cashless partners</h2>
+      <p>Bring your card and a photo ID to the insurance desk on the ground floor — we handle the paperwork. <span class="confirm">brochure says 13 — 12 listed</span></p>
+    </div>
+    <div class="partners">
+      <article class="tile tile--grad pt-count">
+        <span class="tile__ico"><i class="fa-solid fa-shield-heart"></i></span>
+        <span class="pt-count__n">12</span>
+        <h3>cashless partners</h3>
+        <p>Government schemes, insurers and TPAs — get treated without paying up front.</p>
+        <ul class="ticks ticks--sm"><li>Pre-authorisation raised by our desk</li><li>Emergency treatment before payment</li></ul>
+        <button class="btn btn--white tile__foot" data-open="dlg-ins" style="align-self:flex-start"><i class="fa-solid fa-magnifying-glass"></i> Check your cover</button>
+      </article>
+      <div class="pt-schemes" id="pt-schemes"></div>
+      <article class="tile pt-ins">
+        <div class="pt-ins__head"><h3>Insurers &amp; TPAs</h3></div>
+        <div class="pt-grid" id="pt-ins"></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <!-- ============ SCRIPTS ============ -->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-    <script src="assets/website.js"></script>
-    <!-- panel-controlled overlays; popups.js inserts nothing when they are off -->
-    <script src="assets/popups-config.js"></script>
-    <script src="assets/popups.js"></script>
+<!-- ================= GOOGLE REVIEWS ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-logo" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></symbol>
+</svg>
+<section class="sec" id="stories" aria-labelledby="reviews-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="reviews-t">What patients say on Google</h2>
+      <div class="arrows">
+        <button type="button" data-gr data-dir="-1" aria-label="Previous review"><i class="fa-solid fa-arrow-left"></i></button>
+        <button type="button" data-gr data-dir="1" aria-label="Next review"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+    <div class="greviews">
+      <aside class="gsum">
+        <div class="gsum__brand"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#g-logo"/></svg><b>Google reviews</b></div>
+        <div class="gsum__score"><span id="g-score">—</span><span class="confirm">sample rating</span></div>
+        <div id="g-stars"></div>
+        <p id="g-count">Reviews on Google</p>
+        <div class="gsum__btns">
+          <a class="btn btn--grad" id="g-write" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-pen"></i> Write a review</a>
+          <a class="btn btn--white" id="g-read" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Read all on Google</a>
+        </div>
+        <small class="gsum__note">Reviews are shown as posted on Google. <span class="confirm">sample reviews until the Google feed is connected</span></small>
+      </aside>
+      <div class="gcar-wrap">
+        <div class="pcar gcar" id="gcar" aria-roledescription="carousel" aria-label="Google reviews">
+          <div class="pcar__track" id="gcar-track"></div>
+        </div>
+        <div class="pcar__dots" id="gcar-dots" role="group" aria-label="Choose review"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EMERGENCY ================= -->
+<section class="sec" id="emergency">
+  <div class="wrap">
+    <div class="emg">
+      <div>
+        <h2>In an emergency</h2>
+        <ol class="emg__steps">
+          <li><span><b>Call us or come straight in</b><span>Our ambulance can reach most of Bardhaman town quickly.</span></span></li>
+          <li><span><b>Go to the front entrance</b><span>The ambulance lane leads straight to the resuscitation bay.</span></span></li>
+          <li><span><b>Treatment starts first</b><span>Paperwork and payment come later. Bring ID and old reports if you can.</span></span></li>
+        </ol>
+        <div class="emg__call">
+          <a class="btn btn--white" href="tel:+918373095422" translate="no"><i class="fa-solid fa-phone"></i> +91 83730 95422</a>
+          <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=23.2599,87.8615" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Get directions</a>
+        </div>
+      </div>
+      <div class="emg__map">
+        <iframe title="Map to The Sun Hospital" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=23.2599,87.8615&amp;z=16&amp;output=embed"></iframe>
+        <p><i class="fa-solid fa-location-dot"></i><span>GT Road, Nabapally, Bardhaman 713101. Opposite the Nabapally bus stand, five minutes from Bardhaman station by toto.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ARTICLES ================= -->
+<section class="sec" id="articles">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Health tips from our doctors</h2>
+      <a class="btn btn--line" href="blog.html">All articles</a>
+    </div>
+    <div class="bento" style="grid-auto-rows:auto">
+      <a class="tile tile--c2 post post--big s6 r2" href="blog-post.html">
+        <span class="post__cat">Cardiology</span>
+        <h3>The six hours after chest pain: what actually decides the outcome</h3>
+        <p>Heart muscle does not wait. Here is what happens between the first symptom and the cath lab — and the part of it you control.</p>
+        <span class="post__meta"><span>2 Aug 2026</span><span>6 min read</span></span>
+        <i class="fa-solid fa-heart-pulse post__art" aria-hidden="true"></i>
+      </a>
+      <a class="tile post s3" href="blog-post.html">
+        <span class="post__cat">Maternity</span>
+        <h3>Caring for yourself postpartum</h3>
+        <p style="color:var(--ink-2)">The six weeks after birth deserve a care plan of their own.</p>
+        <span class="post__meta" style="color:var(--ink-2)"><span>4 min read</span></span>
+      </a>
+      <a class="tile tile--c3 post s3" href="blog-post.html">
+        <span class="post__cat">Nutrition</span>
+        <h3>Eating for a diabetic household without cooking two dinners</h3>
+        <span class="post__meta"><span>5 min read</span></span>
+      </a>
+      <a class="tile tile--c4 post s3" href="blog-post.html">
+        <span class="post__cat">Orthopedics</span>
+        <h3>After a knee replacement: the first fortnight</h3>
+        <span class="post__meta"><span>5 min read</span></span>
+      </a>
+      <a class="tile post s3" href="blog-post.html">
+        <span class="post__cat">Wellness</span>
+        <h3>Self-care for everyday stress</h3>
+        <p style="color:var(--ink-2)">Small, repeatable habits beat one heroic weekend of rest.</p>
+        <span class="post__meta" style="color:var(--ink-2)"><span>4 min read</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" id="faq">
+  <div class="wrap faq">
+    <div class="faq__side">
+      <div class="tile tile--sun" style="min-height:180px">
+        <h2 style="font-size:clamp(1.8rem,3vw,2.5rem)">Questions people ask us</h2>
+      </div>
+      <div class="tile tile--deep">
+        <h3>Still not sure?</h3>
+        <p style="opacity:.85">Message reception on WhatsApp — someone replies during OPD hours.</p>
+        <a class="btn btn--white" href="https://wa.me/918373095421" target="_blank" rel="noopener" style="align-self:flex-start"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+      </div>
+    </div>
+    <div class="faq__list">
+      <details open><summary>Do I need an appointment for emergency?</summary><p>No. Emergency is open every hour of the year and works on clinical triage, not appointments. Come straight in.</p></details>
+      <details><summary>Is treatment started before payment?</summary><p>Yes. Emergency treatment begins before any payment discussion. The billing desk comes to you afterwards.</p></details>
+      <details><summary>Which insurance do you accept?</summary><p>We are cashless with 12 partners: Swasthya Sathi, the West Bengal Health Scheme, West Bengal Police, Bajaj Allianz, SBI General, Chola MS, Care Health TPA, Heritage TPA, Safeway TPA, Genins India TPA, Ericson TPA and HI TPA. Bring your card and a photo ID to the insurance desk on the ground floor.</p></details>
+      <details><summary>Can I book a doctor’s appointment online?</summary><p>Yes — use the booking form on this page, or call reception. You will get a confirmation call within two working hours.</p></details>
+      <details><summary>What are the visiting hours?</summary><p>General wards: 5pm to 7pm daily. ICU: one attendant, 6pm to 6.30pm. Maternity has its own arrangement — ask the ward sister.</p></details>
+      <details><summary>Do you collect samples from home?</summary><p>For most routine blood tests, yes, within Bardhaman town. Book by phone before 9am for a same-day visit.</p></details>
+      <details><summary>Where can I park?</summary><p>There is free parking for sixty cars behind the main block, with an ambulance-only lane at the front entrance.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOOK / CONTACT ================= -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="book">
+      <div class="book__l">
+        <h2>Book a visit in under a minute</h2>
+        <p>Tell us what you need. Reception will call you back to confirm a time — within two working hours.</p>
+        <div class="book__lines" translate="no">
+          <a href="tel:+918373095421"><i class="fa-solid fa-phone"></i> +91 83730 95421 · Reception</a>
+          <a href="tel:+918373095422"><i class="fa-solid fa-truck-medical"></i> +91 83730 95422 · Emergency</a>
+          <a href="mailto:tmh.bdn@gmail.com"><i class="fa-solid fa-envelope"></i> tmh.bdn@gmail.com</a>
+        </div>
+      </div>
+      <div class="book__r">
+        <form class="form" data-form>
+          <label>Your name<input required name="name" autocomplete="name" placeholder="Full name"></label>
+          <label>Phone<input required name="phone" type="tel" autocomplete="tel" inputmode="numeric" pattern="[0-9+ ]{10,14}" placeholder="10-digit mobile"></label>
+          <label class="full">Speciality<select name="dept" data-dept-select></select></label>
+          <label class="full">Preferred date<input type="date" name="date"></label>
+          <label class="full">Anything we should know? (optional)<textarea name="note" rows="2"></textarea></label>
+          <button class="btn btn--grad full" type="submit"><i class="fa-solid fa-paper-plane"></i> Request a call-back</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= PARTNER LOGO CAROUSEL ================= -->
+<section class="sec" id="partners" aria-labelledby="partners-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="partners-t">Our cashless partners</h2>
+      <div class="arrows">
+        <button type="button" data-pc data-dir="-1" aria-label="Previous partner"><i class="fa-solid fa-arrow-left"></i></button>
+        <button type="button" data-pc data-dir="1" aria-label="Next partner"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+    <div class="pcar" id="pcar" aria-roledescription="carousel">
+      <div class="pcar__track" id="pcar-track"></div>
+    </div>
+    <div class="pcar__dots" id="pcar-dots" role="group" aria-label="Choose partner"></div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__brand" translate="no"><img src="assets/logo-tsh.png" alt=""><b>The Sun Hospital</b></div>
+        <p>We offer the best health care for you and your family. GT Road, Nabapally, Bardhaman, West Bengal 713101.</p>
+        <div class="foot__social">
+          <a href="https://www.facebook.com/thesunhospital/" aria-label="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://instagram.com/thesunhospital" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://wa.me/918373095421" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div><h4>Hospital</h4><ul><li><a href="about.html">About us</a></li><li><a href="doctors.html">Doctors</a></li><li><a href="facilities.html">Facilities</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="careers.html">Careers</a></li></ul></div>
+      <div><h4>Patients</h4><ul><li><a href="#contact">Book appointment</a></li><li><a href="#packages">Health checks</a></li><li><a href="#insurance">Insurance</a></li><li><a href="blog.html">Health tips</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Contact</h4><ul translate="no"><li><a href="tel:+918373095421">+91 83730 95421</a></li><li><a href="tel:+918373095422">Emergency +91 83730 95422</a></li><li><a href="mailto:tmh.bdn@gmail.com">tmh.bdn@gmail.com</a></li><li>Open 24 hours, every day</li></ul></div>
+    </div>
+    <div class="foot__base"><span>© <span id="year">2026</span> The Sun Hospital, Bardhaman</span><span>Reg. No. WB/HOSP/1994/0412 <span class="confirm">confirm</span></span></div>
+  </div>
+</footer>
+
+<div class="fab">
+  <a class="call" href="tel:+918373095422" aria-label="Call emergency"><i class="fa-solid fa-phone"></i></a>
+  <a class="wa" href="https://wa.me/918373095421" target="_blank" rel="noopener" aria-label="WhatsApp us"><i class="fa-brands fa-whatsapp"></i></a>
+</div>
+
+<!-- ================= POPUPS ================= -->
+<dialog id="dlg-offer" aria-labelledby="offer-t">
+  <button class="dlg__x" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <div class="offer__img"><img src="../../assets/video/still-3.jpg" alt=""><div class="offer__date">Free<small>HEALTH CAMP</small></div></div>
+  <div class="dlg__body">
+    <h3 id="offer-t">Free cardiac screening camp <span class="confirm">set new dates</span></h3>
+    <p>ECG, blood pressure and a consultant review at no charge, in the OPD block. Slots are limited.</p>
+    <div class="dlg__row">
+      <button class="btn btn--grad" data-close data-open="dlg-book" data-pick="Cardiology"><i class="fa-solid fa-calendar-check"></i> Book a slot</button>
+      <button class="btn btn--line" data-close>Maybe later</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-book" aria-labelledby="book-t">
+  <button class="dlg__x" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <div class="dlg__body">
+    <h3 id="book-t">Book an appointment</h3>
+    <p>Reception will call you back to confirm the time.</p>
+    <form class="form" data-form>
+      <label>Your name<input required name="name" autocomplete="name"></label>
+      <label>Phone<input required name="phone" type="tel" autocomplete="tel" inputmode="numeric" pattern="[0-9+ ]{10,14}"></label>
+      <label class="full">Speciality<select name="dept" data-dept-select></select></label>
+      <button class="btn btn--grad full" type="submit">Request a call-back</button>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="dlg-doc" aria-labelledby="doc-t">
+  <button class="dlg__x" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <div class="dlg-doc__head"><span class="av-lg" id="doc-av"></span><div><h3 id="doc-t"></h3><span id="doc-spec"></span></div></div>
+  <div class="dlg__body">
+    <p id="doc-q" style="color:var(--ink-2)"></p>
+    <b>Pick an OPD slot this week <span class="confirm">real OPD days</span></b>
+    <div class="slots" id="doc-slots"></div>
+    <button class="btn btn--grad" id="doc-book"><i class="fa-solid fa-calendar-check"></i> Request this slot</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-ins" aria-labelledby="ins-t">
+  <button class="dlg__x" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <div class="dlg__body">
+    <h3 id="ins-t">Check your cover</h3>
+    <p>Choose how you’re paying and we’ll tell you what to bring.</p>
+    <form class="form" id="ins-form">
+      <label class="full">I’m covered by<select id="ins-type"></select></label>
+      <button class="btn btn--grad full" type="submit">Check</button>
+    </form>
+    <div class="ins-result" id="ins-result" role="status"><i class="fa-solid fa-circle-check"></i><span></span></div>
+  </div>
+</dialog>
+
+<div class="toast" role="status" id="toast"><i class="fa-solid fa-circle-check"></i><span></span></div>
+
+<!-- Preview-only controls — remove before going live -->
+<div class="preview-bar" role="group" aria-label="Preview controls">
+  <span>Palette</span>
+  <button data-palette-btn="sunrise"><i style="background:linear-gradient(120deg,#F7871E,#EF4B5B)"></i>A<b>&nbsp;Sunrise</b></button>
+  <button data-palette-btn="vibrant"><i style="background:linear-gradient(120deg,#2457E6,#D61F69)"></i>B<b>&nbsp;Vibrant</b></button>
+  <button data-palette-btn="fresh"><i style="background:linear-gradient(120deg,#1B8A8C,#2F9E44)"></i>C<b>&nbsp;Fresh</b></button>
+  <span class="sep"></span>
+  <button id="toggle-confirm" aria-pressed="false" title="Hide or show the yellow confirm tags"><i style="background:#FFE66D"></i><b>Tags</b></button>
+</div>
+
+<script src="assets/bento-data.js"></script>
+<script src="assets/bento.js"></script>
 </body>
-
 </html>

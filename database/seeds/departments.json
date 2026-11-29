@@ -14,144 +14,10 @@
   ],
   "rows": [
     {
-      "primary_cta": null,
-      "ghost_cta": null,
-      "show_in_menu": 1,
-      "name": "Cardio Thoracic & Vascular Surgery",
-      "icon": "fa-heart-circle-bolt",
-      "banner": "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?q=80&w=1600&auto=format&fit=crop",
-      "title_lead": "Cardio Thoracic &",
-      "title_strong": "Vascular Surgery",
-      "lead": "Open-heart, lung and vascular surgery with a dedicated cardiac theatre and a post-operative ICU that never closes.",
-      "chips": [
-        {
-          "text": "Dedicated cardiac theatre"
-        },
-        {
-          "text": "Post-op cardiac ICU"
-        },
-        {
-          "text": "Vascular emergencies 24/7"
-        }
-      ],
-      "intro_title": "The surgery is planned <strong>long before the theatre doors open</strong>",
-      "intro_body": [
-        {
-          "paragraph": "Every case is discussed with the cardiologists first. Angiogram, echo and CT are read together, so a patient who does not need surgery is told that in the clinic rather than on the table."
-        },
-        {
-          "paragraph": "Recovery is where cardiac surgery is won or lost. Patients come out of theatre into an ICU staffed by nurses who do nothing else, and physiotherapy starts on the first morning after."
-        }
-      ],
-      "checks": [
-        {
-          "text": "Dedicated cardiac operating theatre"
-        },
-        {
-          "text": "Heart-lung machine and perfusion team"
-        },
-        {
-          "text": "Post-operative cardiac ICU"
-        },
-        {
-          "text": "Joint review with cardiology"
-        },
-        {
-          "text": "Vascular and endovascular cover"
-        },
-        {
-          "text": "Day-one chest physiotherapy"
-        }
-      ],
-      "intro_img": "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?q=80&w=1000&auto=format&fit=crop",
-      "badge": {
-        "icon": "fa-truck-medical",
-        "title": "Vascular emergency?",
-        "text": "A cold, pulseless limb is time-critical — come straight to Emergency."
-      },
-      "procedures": [
-        {
-          "icon": "fa-heart-pulse",
-          "title": "Coronary Artery Bypass",
-          "text": "On-pump and beating-heart bypass grafting, planned with the cardiology team."
-        },
-        {
-          "icon": "fa-heart",
-          "title": "Valve Replacement",
-          "text": "Mitral and aortic valve repair or replacement, mechanical and tissue."
-        },
-        {
-          "icon": "fa-lungs",
-          "title": "Thoracic Surgery",
-          "text": "Lung resection, decortication and chest wall procedures."
-        },
-        {
-          "icon": "fa-diagram-project",
-          "title": "Aneurysm Repair",
-          "text": "Open and endovascular repair of aortic and peripheral aneurysms."
-        },
-        {
-          "icon": "fa-water",
-          "title": "Varicose Vein Surgery",
-          "text": "Laser and conventional treatment for venous disease of the legs."
-        },
-        {
-          "icon": "fa-child-reaching",
-          "title": "Congenital Heart Surgery",
-          "text": "Correction of septal defects and other congenital lesions in children."
-        }
-      ],
-      "conditions_title": "Conditions the cardiothoracic team treats",
-      "conditions_lead": "Chest and blood vessels — assessed jointly with cardiology, so surgery is offered only where it is the better answer.",
-      "conditions": [
-        {
-          "text": "Coronary artery disease"
-        },
-        {
-          "text": "Valvular heart disease"
-        },
-        {
-          "text": "Aortic aneurysm"
-        },
-        {
-          "text": "Peripheral arterial disease"
-        },
-        {
-          "text": "Varicose veins"
-        },
-        {
-          "text": "Lung tumours"
-        },
-        {
-          "text": "Empyema"
-        },
-        {
-          "text": "Congenital heart defects"
-        },
-        {
-          "text": "Deep vein thrombosis"
-        },
-        {
-          "text": "Chest trauma"
-        },
-        {
-          "text": "Pericardial effusion"
-        },
-        {
-          "text": "Diabetic foot vessels"
-        }
-      ],
-      "slug": "cardio-thoracic-vascular-surgery",
-      "menu_note": "2 Doctors Available",
-      "sort_order": 1,
-      "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
-    },
-    {
       "slug": "cardiology",
       "name": "Cardiology",
       "icon": "fa-heart-pulse",
-      "menu_note": "3 Doctors Available",
+      "menu_note": "4 Doctors Available",
       "show_in_menu": 1,
       "banner": "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?q=80&w=1600&auto=format&fit=crop",
       "title_lead": "Cardiology &",
@@ -203,7 +69,7 @@
       "badge": {
         "icon": "fa-truck-medical",
         "title": "Chest pain?",
-        "text": "Call +91 90460 05557 — do not drive yourself."
+        "text": "Call +91 94341 88262 — do not drive yourself."
       },
       "procedures": [
         {
@@ -277,9 +143,9 @@
           "text": "Post-bypass follow-up"
         }
       ],
-      "sort_order": 2,
+      "sort_order": 1,
       "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
+      "updated_at": "2026-11-29 10:00:00"
     },
     {
       "primary_cta": null,
@@ -410,16 +276,16 @@
         }
       ],
       "slug": "medicine",
-      "menu_note": "2 Doctors Available",
-      "sort_order": 3,
+      "menu_note": "5 Doctors Available",
+      "sort_order": 2,
       "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
+      "updated_at": "2026-11-29 10:00:00"
     },
     {
       "slug": "orthopedics",
-      "name": "Orthopedics & Spine Surgery",
+      "name": "Orthopaedics",
       "icon": "fa-bone",
-      "menu_note": "3 Doctors Available",
+      "menu_note": "2 Doctors Available",
       "show_in_menu": 1,
       "banner": "https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1600&auto=format&fit=crop",
       "title_lead": "Orthopedic &",
@@ -545,15 +411,15 @@
           "text": "Carpal tunnel syndrome"
         }
       ],
-      "sort_order": 4,
+      "sort_order": 3,
       "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
+      "updated_at": "2026-11-29 10:00:00"
     },
     {
       "slug": "general-surgery",
       "name": "General & Laparoscopic Surgery",
       "icon": "fa-user-doctor",
-      "menu_note": "2 Doctors Available",
+      "menu_note": "4 Doctors Available",
       "show_in_menu": 1,
       "banner": "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?q=80&w=1600&auto=format&fit=crop",
       "title_lead": "General &",
@@ -679,15 +545,15 @@
           "text": "Bowel obstruction"
         }
       ],
-      "sort_order": 5,
+      "sort_order": 4,
       "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
+      "updated_at": "2026-11-29 10:00:00"
     },
     {
       "slug": "gynecology",
       "name": "Gynecology & Obstetrics",
       "icon": "fa-person-pregnant",
-      "menu_note": "1 Doctor Available",
+      "menu_note": "5 Doctors Available",
       "show_in_menu": 1,
       "banner": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?q=80&w=1600&auto=format&fit=crop",
       "title_lead": "Gynecology &",
@@ -813,9 +679,9 @@
           "text": "Postnatal care"
         }
       ],
-      "sort_order": 6,
+      "sort_order": 5,
       "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
+      "updated_at": "2026-11-29 10:00:00"
     },
     {
       "primary_cta": null,
@@ -946,16 +812,16 @@
         }
       ],
       "slug": "urology",
-      "menu_note": "2 Doctors Available",
-      "sort_order": 7,
+      "menu_note": "1 Doctor Available",
+      "sort_order": 6,
       "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
+      "updated_at": "2026-11-29 10:00:00"
     },
     {
       "slug": "nephrology",
       "name": "Nephrology",
       "icon": "fa-droplet",
-      "menu_note": "1 Doctor Available",
+      "menu_note": "2 Doctors Available",
       "show_in_menu": 1,
       "banner": "https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?q=80&w=1600&auto=format&fit=crop",
       "title_lead": "Nephrology &",
@@ -1081,9 +947,9 @@
           "text": "Post-transplant follow-up"
         }
       ],
-      "sort_order": 8,
+      "sort_order": 7,
       "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
+      "updated_at": "2026-11-29 10:00:00"
     },
     {
       "primary_cta": null,
@@ -1214,10 +1080,10 @@
         }
       ],
       "slug": "ent",
-      "menu_note": "2 Doctors Available",
-      "sort_order": 9,
+      "menu_note": "4 Doctors Available",
+      "sort_order": 8,
       "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
+      "updated_at": "2026-11-29 10:00:00"
     },
     {
       "slug": "neurology",
@@ -1349,9 +1215,9 @@
           "text": "Chronic headache"
         }
       ],
-      "sort_order": 10,
+      "sort_order": 9,
       "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
+      "updated_at": "2026-11-29 10:00:00"
     },
     {
       "primary_cta": null,
@@ -1482,278 +1348,10 @@
         }
       ],
       "slug": "gastroenterology",
-      "menu_note": "3 Doctors Available",
-      "sort_order": 11,
-      "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
-    },
-    {
-      "primary_cta": null,
-      "ghost_cta": null,
-      "show_in_menu": 1,
-      "name": "Plastic Surgery",
-      "icon": "fa-hand-sparkles",
-      "banner": "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?q=80&w=1600&auto=format&fit=crop",
-      "title_lead": "Plastic &",
-      "title_strong": "Reconstructive Surgery",
-      "lead": "Burns, trauma reconstruction, hand surgery and microvascular flap work — restoring function first, appearance alongside it.",
-      "chips": [
-        {
-          "text": "Microvascular flap surgery"
-        },
-        {
-          "text": "Burns dressing unit"
-        },
-        {
-          "text": "Hand trauma cover"
-        }
-      ],
-      "intro_title": "Reconstruction is <strong>function before appearance</strong>",
-      "intro_body": [
-        {
-          "paragraph": "A crushed hand, a burn contracture or a wound that will not close is a functional problem before it is a cosmetic one. The plan starts from what the patient needs to be able to do again."
-        },
-        {
-          "paragraph": "Reconstructive work is staged and explained in advance — how many operations, how long between them, and what the result will realistically look like. Cosmetic procedures are offered on the same honest terms."
-        }
-      ],
-      "checks": [
-        {
-          "text": "Microvascular free flap surgery"
-        },
-        {
-          "text": "Burns dressing and contracture release"
-        },
-        {
-          "text": "Hand and peripheral nerve surgery"
-        },
-        {
-          "text": "Skin grafting and local flaps"
-        },
-        {
-          "text": "Cleft lip and palate repair"
-        },
-        {
-          "text": "Post-mastectomy reconstruction"
-        }
-      ],
-      "intro_img": "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?q=80&w=1000&auto=format&fit=crop",
-      "badge": {
-        "icon": "fa-fire",
-        "title": "Fresh burn?",
-        "text": "Cool with running water for 20 minutes, then come straight in."
-      },
-      "procedures": [
-        {
-          "icon": "fa-hand",
-          "title": "Hand Surgery",
-          "text": "Tendon, nerve and bone repair after crush and cut injuries."
-        },
-        {
-          "icon": "fa-fire",
-          "title": "Burns Management",
-          "text": "Acute burn care, grafting and later release of contractures."
-        },
-        {
-          "icon": "fa-bandage",
-          "title": "Wound Reconstruction",
-          "text": "Flap and graft cover for diabetic, pressure and trauma wounds."
-        },
-        {
-          "icon": "fa-face-smile",
-          "title": "Cleft Lip & Palate",
-          "text": "Staged repair for children, with speech follow-up."
-        },
-        {
-          "icon": "fa-ribbon",
-          "title": "Breast Reconstruction",
-          "text": "Implant and flap reconstruction after cancer surgery."
-        },
-        {
-          "icon": "fa-wand-magic-sparkles",
-          "title": "Aesthetic Surgery",
-          "text": "Scar revision, liposuction and rhinoplasty, with realistic counselling first."
-        }
-      ],
-      "conditions_title": "What the plastic surgery team handles",
-      "conditions_lead": "Referred from trauma, oncology and diabetes clinics as often as from the front desk — a wound that has not healed in six weeks needs an opinion.",
-      "conditions": [
-        {
-          "text": "Burns"
-        },
-        {
-          "text": "Burn contractures"
-        },
-        {
-          "text": "Crush injuries to the hand"
-        },
-        {
-          "text": "Non-healing wounds"
-        },
-        {
-          "text": "Diabetic foot ulcers"
-        },
-        {
-          "text": "Pressure sores"
-        },
-        {
-          "text": "Cleft lip & palate"
-        },
-        {
-          "text": "Facial trauma"
-        },
-        {
-          "text": "Post-cancer defects"
-        },
-        {
-          "text": "Keloids & scars"
-        },
-        {
-          "text": "Nerve injuries"
-        },
-        {
-          "text": "Congenital hand differences"
-        }
-      ],
-      "slug": "plastic-surgery",
-      "menu_note": "1 Doctor Available",
-      "sort_order": 12,
-      "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
-    },
-    {
-      "primary_cta": null,
-      "ghost_cta": null,
-      "show_in_menu": 1,
-      "name": "Maxillofacial Surgery",
-      "icon": "fa-tooth",
-      "banner": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=1600&auto=format&fit=crop",
-      "title_lead": "Oral &",
-      "title_strong": "Maxillofacial Surgery",
-      "lead": "Jaw and facial trauma, impacted teeth, cysts and reconstruction — surgery on the part of the face nobody else covers.",
-      "chips": [
-        {
-          "text": "Facial trauma cover"
-        },
-        {
-          "text": "Day-care extractions"
-        },
-        {
-          "text": "Implant surgery"
-        }
-      ],
-      "intro_title": "The jaw is a joint, a bone and a bite <strong>all at once</strong>",
-      "intro_body": [
-        {
-          "paragraph": "A fractured jaw has to be fixed so the teeth still meet. Maxillofacial surgery is where facial trauma is plated, wired or splinted with the bite as the reference, not the X-ray alone."
-        },
-        {
-          "paragraph": "The rest of the list is the work general dentistry refers on: impacted wisdom teeth, jaw cysts, salivary gland stones and implants placed into bone that needs grafting first."
-        }
-      ],
-      "checks": [
-        {
-          "text": "Facial fracture fixation"
-        },
-        {
-          "text": "Impacted third molar surgery"
-        },
-        {
-          "text": "Dental implants with bone grafting"
-        },
-        {
-          "text": "TMJ assessment and management"
-        },
-        {
-          "text": "Cyst and tumour excision"
-        },
-        {
-          "text": "OPG and 3D imaging on site"
-        }
-      ],
-      "intro_img": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=1000&auto=format&fit=crop",
-      "badge": {
-        "icon": "fa-truck-medical",
-        "title": "Facial injury",
-        "text": "Come to Emergency — a jaw fracture is best fixed within the first week."
-      },
-      "procedures": [
-        {
-          "icon": "fa-bone",
-          "title": "Facial Fracture Fixation",
-          "text": "Plating and fixation of jaw, cheekbone and orbital fractures."
-        },
-        {
-          "icon": "fa-tooth",
-          "title": "Impacted Tooth Surgery",
-          "text": "Surgical removal of wisdom and buried teeth under local or general anaesthesia."
-        },
-        {
-          "icon": "fa-screwdriver-wrench",
-          "title": "Dental Implants",
-          "text": "Single and multiple implants, with sinus lift or bone graft where required."
-        },
-        {
-          "icon": "fa-circle-dot",
-          "title": "Cyst & Tumour Excision",
-          "text": "Removal of jaw cysts and benign lesions, with reconstruction."
-        },
-        {
-          "icon": "fa-face-smile",
-          "title": "TMJ Management",
-          "text": "Treatment for a clicking, locking or painful jaw joint."
-        },
-        {
-          "icon": "fa-droplet",
-          "title": "Salivary Gland Surgery",
-          "text": "Stone removal and gland surgery for chronic swelling."
-        }
-      ],
-      "conditions_title": "What the maxillofacial clinic handles",
-      "conditions_lead": "Referred by dentists, by Emergency and by ENT — anything involving the jaws, the face and the mouth below the surface.",
-      "conditions": [
-        {
-          "text": "Jaw fractures"
-        },
-        {
-          "text": "Cheekbone fractures"
-        },
-        {
-          "text": "Impacted wisdom teeth"
-        },
-        {
-          "text": "Jaw cysts"
-        },
-        {
-          "text": "Oral swellings"
-        },
-        {
-          "text": "TMJ pain"
-        },
-        {
-          "text": "Missing teeth"
-        },
-        {
-          "text": "Salivary stones"
-        },
-        {
-          "text": "Oral pre-cancer"
-        },
-        {
-          "text": "Facial lacerations"
-        },
-        {
-          "text": "Bite problems"
-        },
-        {
-          "text": "Mouth ulcers that will not heal"
-        }
-      ],
-      "slug": "maxillofacial-surgery",
       "menu_note": "2 Doctors Available",
-      "sort_order": 13,
+      "sort_order": 10,
       "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
+      "updated_at": "2026-11-29 10:00:00"
     },
     {
       "primary_cta": null,
@@ -1884,16 +1482,16 @@
         }
       ],
       "slug": "radiology",
-      "menu_note": "1 Doctor Available",
-      "sort_order": 14,
+      "menu_note": "USG-4D & Doppler",
+      "sort_order": 11,
       "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
+      "updated_at": "2026-11-29 10:00:00"
     },
     {
       "slug": "pathology",
       "name": "Pathology & Laboratory",
       "icon": "fa-microscope",
-      "menu_note": "Same-day reporting",
+      "menu_note": "Computerised pathology",
       "show_in_menu": 1,
       "banner": "https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=1600&auto=format&fit=crop",
       "title_lead": "Pathology &",
@@ -2019,9 +1617,9 @@
           "text": "Fever panel"
         }
       ],
-      "sort_order": 15,
+      "sort_order": 12,
       "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
+      "updated_at": "2026-11-29 10:00:00"
     },
     {
       "primary_cta": null,
@@ -2152,278 +1750,747 @@
         }
       ],
       "slug": "general-physician",
-      "menu_note": "3 Doctors Available",
-      "sort_order": 16,
+      "menu_note": "2 Doctors Available",
+      "sort_order": 13,
       "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
+      "updated_at": "2026-11-29 10:00:00"
     },
     {
       "primary_cta": null,
       "ghost_cta": null,
       "show_in_menu": 1,
-      "name": "Physiotherapy",
-      "icon": "fa-person-walking",
-      "banner": "https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1600&auto=format&fit=crop",
-      "title_lead": "Physiotherapy &",
-      "title_strong": "Rehabilitation",
-      "lead": "Ward rounds every morning and an outpatient gym every afternoon — rehabilitation that starts the day after surgery, not the week after discharge.",
+      "name": "Dermatology",
+      "icon": "fa-hand-dots",
+      "banner": "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?q=80&w=1600&auto=format&fit=crop",
+      "title_lead": "Skin &",
+      "title_strong": "Venereal Diseases",
+      "lead": "Skin, hair and nail problems, plus confidential care for sexually transmitted infections. Three dermatologists hold clinics at Seba Polyclinic through the week.",
       "chips": [
         {
-          "text": "Day-one post-op mobilisation"
+          "text": "Clinics six days a week"
         },
         {
-          "text": "Outpatient gym"
+          "text": "Confidential STI care"
         },
         {
-          "text": "Home exercise plans"
+          "text": "Hair & nail problems"
         }
       ],
-      "intro_title": "Recovery is a course of treatment, <strong>not a leaflet</strong>",
+      "intro_title": "Most skin problems need a diagnosis, <strong>not another cream</strong>",
       "intro_body": [
         {
-          "paragraph": "Every surgical and stroke inpatient is seen on the ward the morning after. Getting somebody sitting, then standing, then walking is what prevents the chest infections and the clots that follow a long lie-in."
+          "paragraph": "Rashes, itching, acne and pigment changes are easy to treat wrongly with an over-the-counter tube. A dermatologist looks first, tests where needed, and treats the cause."
         },
         {
-          "paragraph": "Outpatient rehabilitation is booked as a course with a defined number of sessions and a measurable goal — range of movement, walking distance, or getting back to work — reviewed at the halfway mark."
+          "paragraph": "Venereal diseases are seen in the same clinic, privately and without judgement."
         }
       ],
       "checks": [
         {
-          "text": "Daily inpatient ward rounds"
+          "text": "Acne and scarring"
         },
         {
-          "text": "Post-operative mobilisation from day one"
+          "text": "Eczema and psoriasis"
         },
         {
-          "text": "Stroke and neuro rehabilitation"
+          "text": "Fungal infections"
         },
         {
-          "text": "Sports injury rehabilitation"
+          "text": "Hair fall and dandruff"
         },
         {
-          "text": "Electrotherapy and manual therapy"
+          "text": "Pigmentation and vitiligo"
         },
         {
-          "text": "Written home exercise programme"
+          "text": "STI testing and treatment"
         }
       ],
-      "intro_img": "https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1000&auto=format&fit=crop",
-      "badge": {
-        "icon": "fa-person-cane",
-        "title": "Free gait assessment",
-        "text": "Walk-in screening every Saturday morning, no appointment."
-      },
+      "intro_img": "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?q=80&w=1000&auto=format&fit=crop",
+      "badge": null,
       "procedures": [
         {
-          "icon": "fa-bed-pulse",
-          "title": "Post-Operative Rehab",
-          "text": "Mobilisation, chest physiotherapy and strengthening after surgery."
+          "icon": "fa-user-doctor",
+          "title": "Skin Consultation",
+          "text": "Diagnosis and treatment of rashes, infections and chronic skin disease."
         },
         {
-          "icon": "fa-brain",
-          "title": "Neuro Rehabilitation",
-          "text": "Stroke, spinal injury and Parkinson rehabilitation on a structured programme."
+          "icon": "fa-scissors",
+          "title": "Hair & Nail Clinic",
+          "text": "Assessment of hair fall, scalp conditions and nail disorders."
         },
         {
-          "icon": "fa-bone",
-          "title": "Musculoskeletal Therapy",
-          "text": "Manual therapy and exercise for back, neck and joint pain."
-        },
-        {
-          "icon": "fa-person-running",
-          "title": "Sports Injury Rehab",
-          "text": "Graded return-to-play programmes after ligament and muscle injury."
-        },
-        {
-          "icon": "fa-bolt",
-          "title": "Electrotherapy",
-          "text": "TENS, ultrasound and IFT used alongside exercise, not instead of it."
-        },
-        {
-          "icon": "fa-house-medical",
-          "title": "Home Exercise Planning",
-          "text": "A written plan you can follow at home, reviewed at each visit."
+          "icon": "fa-shield-heart",
+          "title": "STI Clinic",
+          "text": "Private testing and treatment for sexually transmitted infections."
         }
       ],
-      "conditions_title": "Conditions the physiotherapy team treats",
-      "conditions_lead": "Referred from the wards, from orthopedics and neurology, or booked directly — no referral is required for outpatient assessment.",
+      "conditions_title": "Conditions we see",
+      "conditions_lead": "Bring any creams or tablets you have already tried — it helps the doctor decide what to change.",
       "conditions": [
         {
-          "text": "Post-operative stiffness"
+          "text": "Acne"
         },
         {
-          "text": "Stroke"
+          "text": "Eczema"
         },
         {
-          "text": "Low back pain"
+          "text": "Psoriasis"
         },
         {
-          "text": "Neck pain"
+          "text": "Ringworm"
         },
         {
-          "text": "Frozen shoulder"
+          "text": "Urticaria"
         },
         {
-          "text": "Knee osteoarthritis"
+          "text": "Vitiligo"
         },
         {
-          "text": "Sports injuries"
+          "text": "Hair loss"
         },
         {
-          "text": "Fracture rehabilitation"
+          "text": "Warts"
         },
         {
-          "text": "Cerebral palsy"
-        },
-        {
-          "text": "Parkinson disease"
-        },
-        {
-          "text": "Balance problems in the elderly"
-        },
-        {
-          "text": "Chest physiotherapy"
+          "text": "STIs"
         }
       ],
-      "slug": "physiotherapy",
-      "menu_note": "1 Doctor Available",
-      "sort_order": 17,
+      "slug": "dermatology",
+      "menu_note": "3 Doctors Available",
+      "sort_order": 14,
       "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
+      "updated_at": "2026-11-29 10:00:00"
     },
     {
-      "slug": "dietetics",
-      "name": "Dietetics & Nutrition",
-      "icon": "fa-apple-whole",
-      "menu_note": "1 Doctor Available",
-      "show_in_menu": 1,
-      "banner": "https://images.unsplash.com/photo-1498551172505-8ee7ad69f235?q=80&w=1600&auto=format&fit=crop",
-      "title_lead": "Dietetics &",
-      "title_strong": "Nutrition",
-      "lead": "Clinical dietetics for inpatients and a weight, diabetes and child-growth clinic for everyone else.",
-      "chips": [
-        {
-          "text": "Diet plans in Bengali & English"
-        },
-        {
-          "text": "Ward rounds daily"
-        },
-        {
-          "text": "Child growth clinic"
-        }
-      ],
       "primary_cta": null,
       "ghost_cta": null,
-      "intro_title": "A diet plan you can <strong>actually cook at home</strong>",
-      "intro_body": [
+      "show_in_menu": 1,
+      "name": "Oncology",
+      "icon": "fa-ribbon",
+      "banner": "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?q=80&w=1600&auto=format&fit=crop",
+      "title_lead": "Cancer",
+      "title_strong": "Care",
+      "lead": "Specialist cancer consultations, chemotherapy planning and guidance on radiation treatment, with surgical oncology at Unit-1.",
+      "chips": [
         {
-          "paragraph": "A plan written around foods nobody in the household eats gets abandoned in a week. Ours are built from what is already in your kitchen, priced for your budget and written in the language you read most easily."
+          "text": "Medical oncology"
         },
         {
-          "paragraph": "Inpatients are seen on the ward daily — renal, cardiac, diabetic and post-surgical diets are prepared in the hospital kitchen rather than outsourced."
+          "text": "Chemotherapy"
+        },
+        {
+          "text": "Cancer surgery"
+        }
+      ],
+      "intro_title": "A cancer plan starts with <strong>the right diagnosis</strong>",
+      "intro_body": [
+        {
+          "paragraph": "Every plan begins with confirming the type and stage of the cancer — biopsy, pathology and imaging. The oncologist then explains the options in plain language: surgery, chemotherapy, radiation, or a combination."
+        },
+        {
+          "paragraph": "Where radiation is needed, the team advises on it and arranges the referral."
         }
       ],
       "checks": [
         {
-          "text": "Plans in Bengali and English"
+          "text": "Diagnosis and staging"
         },
         {
-          "text": "Renal and cardiac diets"
+          "text": "Chemotherapy planning"
         },
         {
-          "text": "Child growth monitoring"
+          "text": "Radiation advice and referral"
         },
         {
-          "text": "Pregnancy and lactation nutrition"
+          "text": "Cancer surgery"
         },
         {
-          "text": "Tube-feed planning"
+          "text": "Follow-up and surveillance"
+        }
+      ],
+      "intro_img": "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?q=80&w=1000&auto=format&fit=crop",
+      "badge": null,
+      "procedures": [
+        {
+          "icon": "fa-stethoscope",
+          "title": "Oncology Consultation",
+          "text": "Review of reports, staging and a written treatment plan."
         },
         {
-          "text": "Follow-up by phone"
+          "icon": "fa-syringe",
+          "title": "Chemotherapy",
+          "text": "Planning and supervision of chemotherapy courses."
+        },
+        {
+          "icon": "fa-kit-medical",
+          "title": "Cancer Surgery",
+          "text": "Surgical removal of tumours, including laparoscopic approaches."
+        }
+      ],
+      "conditions_title": "Cancers we treat",
+      "conditions_lead": "Bring every report, biopsy slide and scan you have — the first visit is spent reading them.",
+      "conditions": [
+        {
+          "text": "Breast"
+        },
+        {
+          "text": "Mouth & throat"
+        },
+        {
+          "text": "Stomach & bowel"
+        },
+        {
+          "text": "Lung"
+        },
+        {
+          "text": "Cervix & uterus"
+        },
+        {
+          "text": "Blood cancers"
+        }
+      ],
+      "slug": "oncology",
+      "menu_note": "3 Doctors Available",
+      "sort_order": 15,
+      "status": "published",
+      "updated_at": "2026-11-29 10:00:00"
+    },
+    {
+      "primary_cta": null,
+      "ghost_cta": null,
+      "show_in_menu": 1,
+      "name": "Diabetes & Thyroid",
+      "icon": "fa-droplet",
+      "banner": "https://images.unsplash.com/photo-1498551172505-8ee7ad69f235?q=80&w=1600&auto=format&fit=crop",
+      "title_lead": "Diabetes, Thyroid",
+      "title_strong": "& Hormones",
+      "lead": "Sugar, thyroid and hormone disorders, managed by a visiting endocrinologist and consultant physicians who see diabetes every day.",
+      "chips": [
+        {
+          "text": "Diabetes clinic"
+        },
+        {
+          "text": "Thyroid disorders"
+        },
+        {
+          "text": "Hormone specialist monthly"
+        }
+      ],
+      "intro_title": "Sugar control is <strong>a long game</strong>",
+      "intro_body": [
+        {
+          "paragraph": "Diabetes and thyroid disease rarely need dramatic treatment. They need steady numbers, regular reviews and early checks for complications."
+        },
+        {
+          "paragraph": "Blood tests are done at Seba Polyclinic's computerised pathology lab, so results are ready for your consultation."
+        }
+      ],
+      "checks": [
+        {
+          "text": "Type 1 and Type 2 diabetes"
+        },
+        {
+          "text": "Starting and adjusting insulin"
+        },
+        {
+          "text": "Thyroid disorders"
+        },
+        {
+          "text": "PCOS and hormone imbalance"
+        },
+        {
+          "text": "Weight and metabolic risk"
         }
       ],
       "intro_img": "https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?q=80&w=1000&auto=format&fit=crop",
-      "badge": {
-        "icon": "fa-weight-scale",
-        "title": "Free BMI screening",
-        "text": "Walk in any weekday between 10 AM and 12 noon."
-      },
+      "badge": null,
       "procedures": [
         {
-          "icon": "fa-chart-line",
-          "title": "Weight Management",
-          "text": "Measured, gradual plans with fortnightly review — no crash protocols."
-        },
-        {
           "icon": "fa-droplet",
-          "title": "Diabetes Diet Planning",
-          "text": "Carbohydrate counting matched to your insulin or tablet schedule."
+          "title": "Diabetes Review",
+          "text": "Sugar, HbA1c and medication review with a complication check."
         },
         {
-          "icon": "fa-kidneys",
-          "title": "Renal Nutrition",
-          "text": "Potassium, phosphate and fluid targets coordinated with the dialysis unit."
+          "icon": "fa-vial",
+          "title": "Thyroid Clinic",
+          "text": "Diagnosis and dose adjustment for under- and over-active thyroid."
         },
         {
-          "icon": "fa-child-reaching",
-          "title": "Child Growth Clinic",
-          "text": "Growth-chart tracking, fussy-eating support and anaemia correction."
-        },
-        {
-          "icon": "fa-person-pregnant",
-          "title": "Maternal Nutrition",
-          "text": "Pregnancy and lactation plans built with the maternity team."
-        },
-        {
-          "icon": "fa-hospital-user",
-          "title": "Inpatient Dietetics",
-          "text": "Daily ward rounds and therapeutic meals cooked in the hospital kitchen."
+          "icon": "fa-venus-mars",
+          "title": "Hormone Clinic",
+          "text": "PCOS, growth and other hormone problems — monthly specialist visit."
         }
       ],
-      "conditions_title": "Who the dietetics clinic helps",
-      "conditions_lead": "Referral is not required. If any of the below applies, book directly at the front desk.",
+      "conditions_title": "Conditions we manage",
+      "conditions_lead": "Come fasting if you need a sugar test on the same visit.",
       "conditions": [
         {
-          "text": "Obesity"
+          "text": "Diabetes"
         },
         {
-          "text": "Type 2 diabetes"
+          "text": "Hypothyroidism"
         },
         {
-          "text": "Kidney disease"
+          "text": "Hyperthyroidism"
         },
         {
-          "text": "High cholesterol"
-        },
-        {
-          "text": "Underweight children"
-        },
-        {
-          "text": "Anaemia"
-        },
-        {
-          "text": "Fatty liver"
+          "text": "Goitre"
         },
         {
           "text": "PCOS"
         },
         {
-          "text": "Food allergies"
-        },
-        {
-          "text": "Post-surgical recovery"
-        },
-        {
-          "text": "Pregnancy nutrition"
-        },
-        {
-          "text": "Elderly malnutrition"
+          "text": "Obesity"
         }
       ],
+      "slug": "endocrinology",
+      "menu_note": "3 Doctors Available",
+      "sort_order": 16,
+      "status": "published",
+      "updated_at": "2026-11-29 10:00:00"
+    },
+    {
+      "primary_cta": null,
+      "ghost_cta": null,
+      "show_in_menu": 1,
+      "name": "Chest Medicine",
+      "icon": "fa-lungs",
+      "banner": "https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1600&auto=format&fit=crop",
+      "title_lead": "Chest",
+      "title_strong": "Medicine",
+      "lead": "Asthma, COPD, chest infections and sleep-related breathing problems, with lung-function testing and overnight sleep studies at Seba Polyclinic.",
+      "chips": [
+        {
+          "text": "PFT on site"
+        },
+        {
+          "text": "Sleep study"
+        },
+        {
+          "text": "Critical-care physicians"
+        }
+      ],
+      "intro_title": "Breathlessness has many causes — <strong>find which one</strong>",
+      "intro_body": [
+        {
+          "paragraph": "A cough that will not settle or breath that runs short on the stairs can come from the lungs, the heart or the blood. The chest physician sorts out which, with a lung-function test where needed."
+        },
+        {
+          "paragraph": "Loud snoring with daytime sleepiness is checked with an overnight sleep study."
+        }
+      ],
+      "checks": [
+        {
+          "text": "Asthma and COPD"
+        },
+        {
+          "text": "Chest infections and TB work-up"
+        },
+        {
+          "text": "Persistent cough"
+        },
+        {
+          "text": "Snoring and sleep apnoea"
+        },
+        {
+          "text": "Breathlessness evaluation"
+        }
+      ],
+      "intro_img": "https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1000&auto=format&fit=crop",
+      "badge": null,
+      "procedures": [
+        {
+          "icon": "fa-lungs",
+          "title": "Pulmonary Function Test",
+          "text": "Measures lung capacity and airflow for asthma and COPD."
+        },
+        {
+          "icon": "fa-bed",
+          "title": "Polysomnography",
+          "text": "Overnight sleep study for snoring and sleep apnoea."
+        },
+        {
+          "icon": "fa-heart-pulse",
+          "title": "Critical Care",
+          "text": "Physicians experienced in severe chest infection and respiratory failure."
+        }
+      ],
+      "conditions_title": "Conditions we see",
+      "conditions_lead": "Bring your inhalers to the visit so the technique can be checked.",
+      "conditions": [
+        {
+          "text": "Asthma"
+        },
+        {
+          "text": "COPD"
+        },
+        {
+          "text": "Pneumonia"
+        },
+        {
+          "text": "Tuberculosis"
+        },
+        {
+          "text": "Sleep apnoea"
+        },
+        {
+          "text": "Chronic cough"
+        }
+      ],
+      "slug": "pulmonology",
+      "menu_note": "3 Doctors Available",
+      "sort_order": 17,
+      "status": "published",
+      "updated_at": "2026-11-29 10:00:00"
+    },
+    {
+      "primary_cta": null,
+      "ghost_cta": null,
+      "show_in_menu": 1,
+      "name": "Paediatrics",
+      "icon": "fa-baby",
+      "banner": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?q=80&w=1600&auto=format&fit=crop",
+      "title_lead": "Child &",
+      "title_strong": "Newborn Care",
+      "lead": "Care for newborns and children, from the first check-up to childhood illness, with a paediatric surgeon at Unit-1.",
+      "chips": [
+        {
+          "text": "Newborn care"
+        },
+        {
+          "text": "Child specialist clinic"
+        },
+        {
+          "text": "Paediatric surgery"
+        }
+      ],
+      "intro_title": "Children are not <strong>small adults</strong>",
+      "intro_body": [
+        {
+          "paragraph": "Doses, tests and even normal values differ in a child. The paediatrician sees children only, and knows when a fever can be watched and when it cannot."
+        },
+        {
+          "paragraph": "When a child needs an operation, a paediatric surgeon carries it out — laparoscopically where possible."
+        }
+      ],
+      "checks": [
+        {
+          "text": "Newborn check-ups"
+        },
+        {
+          "text": "Fever and infections"
+        },
+        {
+          "text": "Growth and nutrition"
+        },
+        {
+          "text": "Vaccination advice"
+        },
+        {
+          "text": "Paediatric and laparoscopic surgery"
+        }
+      ],
+      "intro_img": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=1000&auto=format&fit=crop",
+      "badge": null,
+      "procedures": [
+        {
+          "icon": "fa-baby",
+          "title": "Newborn Care",
+          "text": "Examination, feeding support and jaundice checks in the first weeks."
+        },
+        {
+          "icon": "fa-child",
+          "title": "Child Specialist Clinic",
+          "text": "Illness, growth and development reviews."
+        },
+        {
+          "icon": "fa-kit-medical",
+          "title": "Paediatric Surgery",
+          "text": "Hernia, undescended testis and other childhood operations."
+        }
+      ],
+      "conditions_title": "Conditions we see",
+      "conditions_lead": "A child who is drowsy, breathing fast or not feeding is an emergency — come straight in.",
+      "conditions": [
+        {
+          "text": "Fever"
+        },
+        {
+          "text": "Diarrhoea"
+        },
+        {
+          "text": "Cough & cold"
+        },
+        {
+          "text": "Newborn jaundice"
+        },
+        {
+          "text": "Poor weight gain"
+        },
+        {
+          "text": "Hernia"
+        }
+      ],
+      "slug": "paediatrics",
+      "menu_note": "3 Doctors Available",
       "sort_order": 18,
       "status": "published",
-      "updated_at": "2026-08-09 10:00:00"
+      "updated_at": "2026-11-29 10:00:00"
+    },
+    {
+      "primary_cta": null,
+      "ghost_cta": null,
+      "show_in_menu": 1,
+      "name": "Rheumatology",
+      "icon": "fa-bone",
+      "banner": "https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1600&auto=format&fit=crop",
+      "title_lead": "Bone &",
+      "title_strong": "Joint Pain",
+      "lead": "A monthly rheumatology clinic for arthritis and joint pain that has not settled with ordinary treatment.",
+      "chips": [
+        {
+          "text": "Monthly specialist clinic"
+        },
+        {
+          "text": "Arthritis care"
+        },
+        {
+          "text": "Autoimmune disease"
+        }
+      ],
+      "intro_title": "Joint pain that keeps coming back <strong>needs a reason</strong>",
+      "intro_body": [
+        {
+          "paragraph": "Swollen, stiff joints — especially in the morning — are often inflammatory arthritis, which painkillers alone will not control."
+        },
+        {
+          "paragraph": "The rheumatologist confirms the cause with blood tests and starts treatment that protects the joints."
+        }
+      ],
+      "checks": [
+        {
+          "text": "Rheumatoid arthritis"
+        },
+        {
+          "text": "Gout"
+        },
+        {
+          "text": "Ankylosing spondylitis"
+        },
+        {
+          "text": "Lupus and connective-tissue disease"
+        },
+        {
+          "text": "Chronic joint pain"
+        }
+      ],
+      "intro_img": "https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1000&auto=format&fit=crop",
+      "badge": null,
+      "procedures": [
+        {
+          "icon": "fa-bone",
+          "title": "Arthritis Clinic",
+          "text": "Diagnosis and long-term treatment of inflammatory arthritis."
+        },
+        {
+          "icon": "fa-vial",
+          "title": "Autoimmune Work-up",
+          "text": "Blood tests for lupus, RA factor and related conditions."
+        }
+      ],
+      "conditions_title": "Conditions we treat",
+      "conditions_lead": "Clinic days are printed on each doctor's card. Call 96358 86822 between 4 and 6 PM to book a slot.",
+      "conditions": [
+        {
+          "text": "Rheumatoid arthritis"
+        },
+        {
+          "text": "Gout"
+        },
+        {
+          "text": "Spondylitis"
+        },
+        {
+          "text": "Lupus"
+        },
+        {
+          "text": "Osteoarthritis"
+        }
+      ],
+      "slug": "rheumatology",
+      "menu_note": "1 Doctor · monthly",
+      "sort_order": 19,
+      "status": "published",
+      "updated_at": "2026-11-29 10:00:00"
+    },
+    {
+      "primary_cta": null,
+      "ghost_cta": null,
+      "show_in_menu": 1,
+      "name": "Haematology",
+      "icon": "fa-vial",
+      "banner": "https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=1600&auto=format&fit=crop",
+      "title_lead": "Blood",
+      "title_strong": "Disorders",
+      "lead": "Consultation for anaemia, bleeding and clotting problems, and abnormal blood counts.",
+      "chips": [
+        {
+          "text": "Anaemia clinic"
+        },
+        {
+          "text": "Blood count review"
+        },
+        {
+          "text": "Thalassaemia"
+        }
+      ],
+      "intro_title": "An abnormal blood count is <strong>a clue, not a diagnosis</strong>",
+      "intro_body": [
+        {
+          "paragraph": "Low haemoglobin, low platelets or a high white count can have many causes. The haematologist works out which, starting with the computerised pathology report."
+        }
+      ],
+      "checks": [
+        {
+          "text": "Anaemia"
+        },
+        {
+          "text": "Thalassaemia"
+        },
+        {
+          "text": "Low platelets"
+        },
+        {
+          "text": "Bleeding and clotting disorders"
+        },
+        {
+          "text": "Abnormal blood counts"
+        }
+      ],
+      "intro_img": "https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=1000&auto=format&fit=crop",
+      "badge": null,
+      "procedures": [
+        {
+          "icon": "fa-droplet",
+          "title": "Anaemia Clinic",
+          "text": "Finding and treating the cause of low haemoglobin."
+        },
+        {
+          "icon": "fa-vial",
+          "title": "Blood Count Review",
+          "text": "Interpretation of abnormal CBC and further testing."
+        }
+      ],
+      "conditions_title": "Conditions we see",
+      "conditions_lead": "Clinic days are printed on each doctor's card. Call 96358 86822 between 4 and 6 PM to book a slot.",
+      "conditions": [
+        {
+          "text": "Anaemia"
+        },
+        {
+          "text": "Thalassaemia"
+        },
+        {
+          "text": "ITP"
+        },
+        {
+          "text": "Haemophilia"
+        },
+        {
+          "text": "Leukaemia work-up"
+        }
+      ],
+      "slug": "haematology",
+      "menu_note": "1 Doctor Available",
+      "sort_order": 20,
+      "status": "published",
+      "updated_at": "2026-11-29 10:00:00"
+    },
+    {
+      "primary_cta": null,
+      "ghost_cta": null,
+      "show_in_menu": 1,
+      "name": "Neuropsychiatry",
+      "icon": "fa-brain",
+      "banner": "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?q=80&w=1600&auto=format&fit=crop",
+      "title_lead": "Mind &",
+      "title_strong": "Behaviour",
+      "lead": "Clinics three days a week for anxiety, depression, sleep problems, memory concerns and behaviour changes that follow neurological illness.",
+      "chips": [
+        {
+          "text": "Wed · Thu · Sun clinics"
+        },
+        {
+          "text": "Confidential"
+        },
+        {
+          "text": "Memory concerns"
+        }
+      ],
+      "intro_title": "The mind is part of <strong>the same body</strong>",
+      "intro_body": [
+        {
+          "paragraph": "Anxiety, low mood and poor sleep are medical problems with treatments that work. A neuropsychiatrist also sees the behaviour and memory changes that can follow a stroke, epilepsy or dementia."
+        }
+      ],
+      "checks": [
+        {
+          "text": "Anxiety and depression"
+        },
+        {
+          "text": "Sleep disorders"
+        },
+        {
+          "text": "Memory and dementia"
+        },
+        {
+          "text": "Seizure-related behaviour"
+        },
+        {
+          "text": "Addiction"
+        }
+      ],
+      "intro_img": "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?q=80&w=1000&auto=format&fit=crop",
+      "badge": null,
+      "procedures": [
+        {
+          "icon": "fa-comments",
+          "title": "Consultation",
+          "text": "Private assessment and a treatment plan."
+        },
+        {
+          "icon": "fa-brain",
+          "title": "Memory Clinic",
+          "text": "Assessment of forgetfulness and confusion in older adults."
+        }
+      ],
+      "conditions_title": "Conditions we see",
+      "conditions_lead": "Clinic days are printed on each doctor's card. Call 96358 86822 between 4 and 6 PM to book a slot.",
+      "conditions": [
+        {
+          "text": "Anxiety"
+        },
+        {
+          "text": "Depression"
+        },
+        {
+          "text": "Insomnia"
+        },
+        {
+          "text": "Dementia"
+        },
+        {
+          "text": "OCD"
+        },
+        {
+          "text": "Addiction"
+        }
+      ],
+      "slug": "psychiatry",
+      "menu_note": "1 Doctor Available",
+      "sort_order": 21,
+      "status": "published",
+      "updated_at": "2026-11-29 10:00:00"
     }
   ]
 }

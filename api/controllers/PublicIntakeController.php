@@ -103,9 +103,21 @@ class PublicIntakeController extends ApiController
         $department = $this->lookup('departments', 'slug', $body['department'] ?? '');
         $doctor = $this->lookup('doctors', 'slug', $body['doctor'] ?? '');
 
+        $branch = trim((string) ($body['branch'] ?? ''));
+        $branches = array_column(site_branches(), 'name');
+
+        if ($branch !== '' && !in_array($branch, $branches, true)) {
+            $branch = '';
+        }
+
+        if ($source === 'appointment' && $branch === '' && count($branches) > 1) {
+            Api::validationFailed(['branch' => 'Choose which branch you want to visit']);
+        }
+
         if ($subject === '') {
             $subject = $source === 'appointment'
                 ? 'Appointment request' . ($department ? ' — ' . $this->label('departments', $department) : '')
+                    . ($branch !== '' ? ' · ' . $branch : '')
                 : 'Website enquiry';
         }
 
@@ -120,6 +132,7 @@ class PublicIntakeController extends ApiController
             'doctor_id' => $doctor,
             'preferred_date' => $preferredDate === '' ? null : substr($preferredDate, 0, 10),
             'preferred_slot' => $slot === '' ? null : substr($slot, 0, 40),
+            'branch' => $branch ?: null,
             'status' => 'new',
             'priority' => 'normal',
             'replies' => json_encode([]),
@@ -142,6 +155,7 @@ class PublicIntakeController extends ApiController
                     'doctor_id' => $columns['doctor_id'],
                     'preferred_date' => $columns['preferred_date'],
                     'preferred_slot' => $slot === '' ? null : ucfirst(strtolower(substr($slot, 0, 60))),
+                    'branch' => $columns['branch'],
                     'reason' => $columns['message'],
                     'status' => 'pending',
                     'created_at' => $columns['created_at'],
@@ -589,6 +603,7 @@ class PublicIntakeController extends ApiController
             'Email' => $columns['email'],
             'Phone' => $columns['phone'],
             'Source' => $columns['source'],
+            'Branch' => $columns['branch'],
             'Department' => $this->label('departments', $department),
             'Doctor' => $doctor ? $this->label('doctors', $doctor) : '',
             'Preferred date' => $columns['preferred_date'],

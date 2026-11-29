@@ -126,7 +126,7 @@
                         const dep = departments.find((d) => d.id === r.departmentId);
                         return `
                             <span class="cell-main">${doc ? U.esc(doc.name) : '<span class="muted">No doctor named</span>'}</span>
-                            <span class="cell-sub">${dep ? U.esc(dep.name) : 'General'}</span>`;
+                            <span class="cell-sub">${dep ? U.esc(dep.name) : 'General'}${r.branch ? ' · ' + U.esc(r.branch) : ''}</span>`;
                     },
                 },
                 {
@@ -263,6 +263,7 @@
                             <dt>Status</dt><dd>${statusTag(row)}</dd>
                             <dt>Asked for</dt><dd>${U.esc(U.fmtDate(row.preferredDate))} · ${U.esc(row.preferredSlot || '—')}</dd>
                             ${row.confirmedSlot ? `<dt>Confirmed</dt><dd>${U.esc(row.confirmedSlot)}</dd>` : ''}
+                            <dt>Branch</dt><dd>${U.esc(row.branch || '—')}</dd>
                             <dt>Department</dt><dd>${U.esc(dep ? dep.name : 'General')}</dd>
                             <dt>Doctor</dt><dd>${U.esc(doc ? doc.name : 'Not named')}</dd>
                             <dt>Requested</dt><dd>${U.esc(U.ago(row.createdAt))}</dd>

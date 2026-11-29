@@ -526,6 +526,7 @@ return [
             /* What the visitor said would suit them. Not a booking — see
                docs/02-content-model.md §20. */
             'preferredSlot' => ['type' => 'string', 'readonly' => true],
+            'branch' => ['type' => 'string', 'readonly' => true],
             'receivedAt' => ['type' => 'datetime', 'readonly' => true],
             'assignedTo' => ['type' => 'ref', 'target' => 'users'],
             'priority' => ['type' => 'string', 'default' => 'normal'],
@@ -568,6 +569,7 @@ return [
             'doctorId' => ['type' => 'ref', 'target' => 'doctors'],
             'preferredDate' => 'date',
             'preferredSlot' => 'string',
+            'branch' => 'string',
             'reason' => 'text',
             'confirmedSlot' => 'string',
             'cancelReason' => 'string',

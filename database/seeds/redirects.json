@@ -102,6 +102,51 @@
       "hits": 0,
       "active": 1,
       "sort_order": 11
+    },
+    {
+      "public_id": "rdr-012",
+      "from_path": "/cardio-thoracic-vascular-surgery",
+      "to_path": "/departments",
+      "code": 301,
+      "hits": 0,
+      "active": 1,
+      "sort_order": 12
+    },
+    {
+      "public_id": "rdr-013",
+      "from_path": "/plastic-surgery",
+      "to_path": "/departments",
+      "code": 301,
+      "hits": 0,
+      "active": 1,
+      "sort_order": 13
+    },
+    {
+      "public_id": "rdr-014",
+      "from_path": "/maxillofacial-surgery",
+      "to_path": "/departments",
+      "code": 301,
+      "hits": 0,
+      "active": 1,
+      "sort_order": 14
+    },
+    {
+      "public_id": "rdr-015",
+      "from_path": "/physiotherapy",
+      "to_path": "/departments",
+      "code": 301,
+      "hits": 0,
+      "active": 1,
+      "sort_order": 15
+    },
+    {
+      "public_id": "rdr-016",
+      "from_path": "/dietetics",
+      "to_path": "/departments",
+      "code": 301,
+      "hits": 0,
+      "active": 1,
+      "sort_order": 16
     }
   ]
 }

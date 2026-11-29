@@ -103,6 +103,23 @@ $times = $times ?? [
 
 <?= App::component('site/form/field', ['type' => 'email', 'id' => 'ctEmail', 'name' => 'email', 'label' => 'Email', 'autocomplete' => 'email']) ?>
 
+<?php $branches = $branches ?? site_branches(); ?>
+<?php if (($source ?? 'appointment') === 'appointment' && $branches): ?>
+<?= App::component('site/form/field', [
+    'type' => 'select',
+    'id' => 'ctBranch',
+    'name' => 'branch',
+    'label' => 'Branch',
+    'required' => true,
+    'placeholder' => 'Select a branch',
+    'options' => array_map(static fn (array $b): array => [
+        'value' => $b['name'],
+        'label' => $b['name'] . ($b['address'] !== '' ? ' — ' . $b['address'] : ''),
+    ], $branches),
+    'value' => count($branches) === 1 ? $branches[0]['name'] : '',
+]) ?>
+
+<?php endif; ?>
 <?php if ($ask['department']): ?>
 <?= App::component('site/form/field', [
     'type' => 'select',

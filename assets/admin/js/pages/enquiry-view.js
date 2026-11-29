@@ -214,6 +214,7 @@
                        <button type="button" class="btn btn--link" data-copy="${U.esc(row.phone)}">Copy</button>`
                     : '<span class="muted">Not given</span>'}</dd>
                 <dt>Source</dt><dd>${U.esc(row.source || '—')}</dd>
+                ${row.branch ? `<dt>Branch</dt><dd>${U.esc(row.branch)}</dd>` : ''}
                 <dt>Received</dt><dd>${U.esc(U.fmtDateTime(row.receivedAt))}</dd>
             </dl>
         </article>`;

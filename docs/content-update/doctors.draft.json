@@ -1,0 +1,1947 @@
+{
+  "_comment": "DRAFT — not a seed file. Strip the _-prefixed keys before merging into database/seeds/doctors.json.",
+  "table": "doctors",
+  "key": "slug",
+  "refs": {},
+  "json": [
+    "languages",
+    "schedule"
+  ],
+  "rows": [
+    {
+      "slug": "dr-bishwarup-mukherjee",
+      "name": "Dr. Bishwarup Mukherjee",
+      "role": "Cardiologist",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Cardiologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Cardiologist. Consults at The Sun Hospital Unit-1 and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Sat",
+          "from": "",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 1,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1",
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": "Seba Polyclinic: Saturday, once weekly (time not printed).",
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-manikanta-majhi",
+      "name": "Dr. Manikanta Majhi",
+      "role": "Cardiologist",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Cardiologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Cardiologist. Consults at The Sun Hospital Unit-1, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 2,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-tushar-mukherjee",
+      "name": "Dr. Tushar Mukherjee",
+      "role": "Cardiologist",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Cardiologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Cardiologist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Mon",
+          "from": "08:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 3,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-saikat-sahu",
+      "name": "Dr. Saikat Sahu",
+      "role": "Cardiologist",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Cardiologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Cardiologist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Tue",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Thu",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 4,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-atin-haldar",
+      "name": "Dr. Atin Haldar",
+      "role": "Gynaecologist & Obstetrician",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Gynaecologist & Obstetrician",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Gynaecologist & Obstetrician. Consults at The Sun Hospital Unit-1 and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Mon",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Tue",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Wed",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Thu",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Fri",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sat",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sun",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 5,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1",
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-avik-ghosh",
+      "name": "Dr. Avik Ghosh",
+      "role": "Gynaecologist & Obstetrician",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Gynaecologist & Obstetrician",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Gynaecologist & Obstetrician. Consults at The Sun Hospital Unit-1 and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Mon",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Tue",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Wed",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Thu",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Fri",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sat",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sun",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 6,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1",
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-himadri-sekhar-das",
+      "name": "Dr. Himadri Sekhar Das",
+      "role": "Gynaecologist & Obstetrician",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Gynaecologist & Obstetrician",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Gynaecologist & Obstetrician. Consults at The Sun Hospital Unit-1 and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Mon",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Tue",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Wed",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Thu",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Fri",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sat",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sun",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 7,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1",
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-anindita-de-ghosh",
+      "name": "Dr. Anindita De Ghosh",
+      "role": "Gynaecologist & Obstetrician",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Gynaecologist & Obstetrician",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Gynaecologist & Obstetrician. Consults at The Sun Hospital Unit-1 and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Sun",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Mon",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Tue",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Wed",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 8,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1",
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-pushpendu-basak",
+      "name": "Dr. Pushpendu Basak",
+      "role": "Gynaecologist",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Gynaecologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Gynaecologist. Consults at The Sun Hospital Unit-1, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 9,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1"
+      ],
+      "_schedule_note": "Printed under 'other specialities' on the Unit-1 page.",
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-arindam-kumar-das",
+      "name": "Dr. Arindam Kumar Das",
+      "role": "Urologist — Kidney Stone & Prostate",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Urologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Urologist — Kidney Stone & Prostate. Consults at The Sun Hospital Unit-1, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 10,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-amlan-kanti-biswas",
+      "name": "Dr. Amlan Kanti Biswas",
+      "role": "Physician & Kidney Specialist",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Physician & Kidney Specialist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Physician & Kidney Specialist. Consults at The Sun Hospital Unit-1 and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Mon",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 11,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1",
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-asit-kumar-mondal",
+      "name": "Dr. Asit Kumar Mondal",
+      "role": "Nephrologist",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Nephrologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Nephrologist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Wed",
+          "from": "12:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 12,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-golam-abbas",
+      "name": "Dr. Golam Abbas",
+      "role": "Consultant Physician — Diabetes, Thyroid & Critical Care",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Consultant Physician",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Consultant Physician — Diabetes, Thyroid & Critical Care. Consults at The Sun Hospital Unit-1 and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Mon",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Tue",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Fri",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sat",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sun",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 13,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1",
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-souvik-das",
+      "name": "Dr. Souvik Das",
+      "role": "General Physician",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "General Physician",
+      "registration_no": null,
+      "languages": [],
+      "bio": "General Physician. Consults at The Sun Hospital Unit-1, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 14,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-rahimuddin-ahmed",
+      "name": "Dr. Rahimuddin Ahmed",
+      "role": "General Medicine",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "General Medicine",
+      "registration_no": null,
+      "languages": [],
+      "bio": "General Medicine. Consults at The Sun Hospital Unit-1, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 15,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-shubhankar-chatterjee",
+      "name": "Dr. Shubhankar Chatterjee",
+      "role": "Consultant Physician",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Consultant Physician",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Consultant Physician. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Mon",
+          "from": "11:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Tue",
+          "from": "11:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Wed",
+          "from": "11:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Thu",
+          "from": "11:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Fri",
+          "from": "11:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sat",
+          "from": "11:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sun",
+          "from": "11:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 16,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-a-bhattacharya",
+      "name": "Dr. A. Bhattacharya",
+      "role": "General Physician",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "General Physician",
+      "registration_no": null,
+      "languages": [],
+      "bio": "General Physician. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Thu",
+          "from": "",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 17,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": "Thursday evening (time not printed).",
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-soumitra-konar",
+      "name": "Dr. Soumitra Konar",
+      "role": "Physician — Medicine, Chest & Critical Care",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Physician",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Physician — Medicine, Chest & Critical Care. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 18,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": "No consultation time printed.",
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-d-naga",
+      "name": "Dr. D. Naga",
+      "role": "Diabetes & Chest Specialist",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Diabetes & Chest Specialist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Diabetes & Chest Specialist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Mon",
+          "from": "",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Tue",
+          "from": "",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Wed",
+          "from": "",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Thu",
+          "from": "",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Fri",
+          "from": "",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sun",
+          "from": "",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 19,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": "Daily except Saturday (time not printed).",
+      "_verify": "Initial and surname as printed — confirm full name.",
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-arup-saha",
+      "name": "Dr. Arup Saha",
+      "role": "Chest Physician",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Chest Physician",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Chest Physician. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Wed",
+          "from": "08:30",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 20,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-subrata-chakraborty",
+      "name": "Dr. Subrata Chakraborty",
+      "role": "Endocrinologist — Diabetes, Thyroid & Hormone",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Endocrinologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Endocrinologist — Diabetes, Thyroid & Hormone. Consults at The Sun Hospital Unit-1 and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 21,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1",
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": "Seba Polyclinic: once a month — call for the date.",
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-priyaranjan-mondal",
+      "name": "Dr. Priyaranjan Mondal",
+      "role": "Neurosurgeon",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Neurosurgeon",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Neurosurgeon. Consults at The Sun Hospital Unit-1, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 22,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-supriya",
+      "name": "Dr. Supriya (surname unclear)",
+      "role": "Neurosurgeon",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Neurosurgeon",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Neurosurgeon. Consults at The Sun Hospital Unit-1, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 23,
+      "status": "draft",
+      "_branches": [
+        "The Sun Hospital Unit-1"
+      ],
+      "_schedule_note": null,
+      "_verify": "Name obscured by the page fold — keep in draft until confirmed.",
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-shishir-ranjan-mandal",
+      "name": "Dr. Shishir Ranjan Mandal",
+      "role": "Neurosurgeon",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Neurosurgeon",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Neurosurgeon. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Sun",
+          "from": "",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 24,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": "Sunday (time not printed).",
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-bithoti-chatterjee",
+      "name": "Dr. Bithoti Chatterjee",
+      "role": "Neurologist — Brain, Nerve & Spine",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Neurologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Neurologist — Brain, Nerve & Spine. Consults at The Sun Hospital Unit-1 and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 25,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1",
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": "Seba Polyclinic: several sessions a week — exact days not legible.",
+      "_verify": "Spelling: site currently has 'Bitoti'; directory prints 'Bithoti'.",
+      "_replaces_existing": "dr-bitoti-chatterjee"
+    },
+    {
+      "slug": "dr-g-p-mondal",
+      "name": "Prof. Dr. G. P. Mondal",
+      "role": "Neurologist",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Neurologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Neurologist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Sun",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 26,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-debabrata-laha",
+      "name": "Dr. Debabrata Laha",
+      "role": "Neurologist",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Neurologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Neurologist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Thu",
+          "from": "14:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 27,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-kalyan-bhattacharya",
+      "name": "Prof. Dr. Kalyan Bhattacharya",
+      "role": "Neurologist",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Neurologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Neurologist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 28,
+      "status": "draft",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": "Once a month — call for the date.",
+      "_verify": "First name partly illegible ('Kalyan?') — keep in draft until confirmed.",
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-prasenjit-ray",
+      "name": "Dr. Prasenjit Ray",
+      "role": "Neuropsychiatrist",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Neuropsychiatrist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Neuropsychiatrist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Wed",
+          "from": "11:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Thu",
+          "from": "11:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sun",
+          "from": "11:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 29,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-anirban-de",
+      "name": "Dr. Anirban De",
+      "role": "Orthopaedic Surgeon",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Orthopaedic Surgeon",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Orthopaedic Surgeon. Consults at The Sun Hospital Unit-1, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 30,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-arpan-samanta",
+      "name": "Dr. Arpan Samanta",
+      "role": "Orthopaedic Surgeon",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Orthopaedic Surgeon",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Orthopaedic Surgeon. Consults at The Sun Hospital Unit-1, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 31,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-kaushik-basu",
+      "name": "Dr. Kaushik Basu",
+      "role": "Rheumatologist — Bone & Joint Pain",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Rheumatologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Rheumatologist — Bone & Joint Pain. Consults at The Sun Hospital Unit-1 and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 32,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1",
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": "Seba Polyclinic: once a month — call for the date.",
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-shashwati-haldar",
+      "name": "Dr. Shashwati Haldar",
+      "role": "Dermatologist",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Dermatologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Dermatologist. Consults at The Sun Hospital Unit-1 and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Fri",
+          "from": "11:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sun",
+          "from": "11:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 33,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1",
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-subal-naskar",
+      "name": "Dr. Subal Naskar",
+      "role": "Dermatologist",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Dermatologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Dermatologist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Mon",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Tue",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Thu",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Fri",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sat",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sun",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 34,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-b-k-mandal",
+      "name": "Dr. B. K. Mandal",
+      "role": "Dermatologist — Skin & Venereal Diseases",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Dermatologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Dermatologist — Skin & Venereal Diseases. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Mon",
+          "from": "09:30",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Tue",
+          "from": "09:30",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Wed",
+          "from": "09:30",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Fri",
+          "from": "09:30",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sat",
+          "from": "09:30",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 35,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-sourav-sahu",
+      "name": "Dr. Sourav Sahu",
+      "role": "Oncologist — Chemotherapy & Radiation",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Oncologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Oncologist — Chemotherapy & Radiation. Consults at The Sun Hospital Unit-1, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 36,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-bishwamitra-bhattacharya",
+      "name": "Dr. Bishwamitra Bhattacharya",
+      "role": "Oncologist — Chemotherapy & Radiation",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Oncologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Oncologist — Chemotherapy & Radiation. Consults at The Sun Hospital Unit-1 and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 37,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1",
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": "No consultation time printed.",
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-ankan-saha",
+      "name": "Dr. Ankan Saha",
+      "role": "Gastroenterologist — Stomach & Liver",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Gastroenterologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Gastroenterologist — Stomach & Liver. Consults at The Sun Hospital Unit-1 and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Fri",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 38,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1",
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-soumitra-ghosh",
+      "name": "Dr. Soumitra Ghosh",
+      "role": "Gastroenterologist",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Gastroenterologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Gastroenterologist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Sat",
+          "from": "12:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 39,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-soumyajyoti-panja",
+      "name": "Dr. Soumyajyoti Panja",
+      "role": "General, Laparoscopic & Cancer Surgeon",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "General, Laparoscopic & Cancer Surgeon",
+      "registration_no": null,
+      "languages": [],
+      "bio": "General, Laparoscopic & Cancer Surgeon. Consults at The Sun Hospital Unit-1, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 40,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-sourav-khamar",
+      "name": "Dr. Sourav Khamar",
+      "role": "General & Laparoscopic Surgeon",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "General & Laparoscopic Surgeon",
+      "registration_no": null,
+      "languages": [],
+      "bio": "General & Laparoscopic Surgeon. Consults at The Sun Hospital Unit-1, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 41,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1"
+      ],
+      "_schedule_note": null,
+      "_verify": "Site currently has 'Dr. Sourav Khamaru', same speciality — confirm spelling.",
+      "_replaces_existing": "dr-sourav-khamaru"
+    },
+    {
+      "slug": "dr-arnab-mishra",
+      "name": "Dr. Arnab Mishra",
+      "role": "General & Laparoscopic Surgeon",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "General & Laparoscopic Surgeon",
+      "registration_no": null,
+      "languages": [],
+      "bio": "General & Laparoscopic Surgeon. Consults at The Sun Hospital Unit-1, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 42,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-purnendu-dutta",
+      "name": "Dr. Purnendu Dutta",
+      "role": "Paediatric & Laparoscopic Surgeon",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Paediatric & Laparoscopic Surgeon",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Paediatric & Laparoscopic Surgeon. Consults at The Sun Hospital Unit-1, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 43,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-shubhrajyoti-pal",
+      "name": "Dr. Shubhrajyoti Pal",
+      "role": "Paediatrician & Neonatologist",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Paediatrician & Neonatologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Paediatrician & Neonatologist. Consults at The Sun Hospital Unit-1, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 44,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-saikat-pal",
+      "name": "Dr. Saikat Pal",
+      "role": "Paediatrician",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Paediatrician",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Paediatrician. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Wed",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Thu",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Fri",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sat",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sun",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 45,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-shilpa-ray",
+      "name": "Dr. Shilpa Ray",
+      "role": "Haematologist",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "Haematologist",
+      "registration_no": null,
+      "languages": [],
+      "bio": "Haematologist. Consults at The Sun Hospital Unit-1, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 46,
+      "status": "published",
+      "_branches": [
+        "The Sun Hospital Unit-1"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-mrityunjoy-nag",
+      "name": "Dr. Mrityunjoy Nag",
+      "role": "ENT Surgeon",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "ENT Surgeon",
+      "registration_no": null,
+      "languages": [],
+      "bio": "ENT Surgeon. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Mon",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Tue",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Wed",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Thu",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Fri",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sat",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sun",
+          "from": "10:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Mon",
+          "from": "13:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Tue",
+          "from": "13:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Wed",
+          "from": "13:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Thu",
+          "from": "13:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Fri",
+          "from": "13:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sat",
+          "from": "13:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sun",
+          "from": "13:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 47,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-sarituzzaman",
+      "name": "Dr. Sarituzzaman",
+      "role": "ENT Surgeon",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "ENT Surgeon",
+      "registration_no": null,
+      "languages": [],
+      "bio": "ENT Surgeon. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Tue",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Wed",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Thu",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Fri",
+          "from": "09:00",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 48,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": "Single name as printed — confirm spelling.",
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-minakshi-karmakar",
+      "name": "Dr. Minakshi Karmakar",
+      "role": "ENT Surgeon",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "ENT Surgeon",
+      "registration_no": null,
+      "languages": [],
+      "bio": "ENT Surgeon. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Thu",
+          "from": "10:30",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 49,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": null,
+      "_verify": null,
+      "_replaces_existing": null
+    },
+    {
+      "slug": "dr-ganesh-agrawal",
+      "name": "Dr. Ganesh Agrawal",
+      "role": "ENT Surgeon",
+      "qualification": null,
+      "experience_years": null,
+      "photo": null,
+      "speciality": "ENT Surgeon",
+      "registration_no": null,
+      "languages": [],
+      "bio": "ENT Surgeon. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "schedule": [
+        {
+          "day": "Sat",
+          "from": "",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Sun",
+          "from": "",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        },
+        {
+          "day": "Wed",
+          "from": "",
+          "to": "",
+          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+        }
+      ],
+      "consultation_fee": null,
+      "rating": null,
+      "review_count": null,
+      "is_leadership": 0,
+      "appointment_enabled": 1,
+      "sort_order": 50,
+      "status": "published",
+      "_branches": [
+        "Seba Polyclinic"
+      ],
+      "_schedule_note": "Time not printed.",
+      "_verify": null,
+      "_replaces_existing": null
+    }
+  ]
+}

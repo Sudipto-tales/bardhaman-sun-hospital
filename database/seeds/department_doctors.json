@@ -14,184 +14,284 @@
   "json": [],
   "rows": [
     {
-      "department_id": "cardio-thoracic-vascular-surgery",
-      "doctor_id": "dr-saptarshi-roy",
-      "sort_order": 0
-    },
-    {
-      "department_id": "cardio-thoracic-vascular-surgery",
-      "doctor_id": "dr-siddhant-rajendra-vairagar",
-      "sort_order": 1
-    },
-    {
       "department_id": "cardiology",
-      "doctor_id": "dr-ritendranath-talapatra",
+      "doctor_id": "dr-bishwarup-mukherjee",
       "sort_order": 0
     },
     {
       "department_id": "cardiology",
-      "doctor_id": "dr-sandipan-sarkar",
+      "doctor_id": "dr-manikanta-majhi",
       "sort_order": 1
     },
     {
       "department_id": "cardiology",
-      "doctor_id": "dr-chanchal-mahapatra",
+      "doctor_id": "dr-tushar-mukherjee",
       "sort_order": 2
     },
     {
-      "department_id": "medicine",
-      "doctor_id": "dr-arnab-maji",
+      "department_id": "cardiology",
+      "doctor_id": "dr-saikat-sahu",
+      "sort_order": 3
+    },
+    {
+      "department_id": "gynecology",
+      "doctor_id": "dr-atin-haldar",
       "sort_order": 0
     },
     {
-      "department_id": "medicine",
-      "doctor_id": "dr-kaustav-dey",
-      "sort_order": 1
-    },
-    {
-      "department_id": "orthopedics",
-      "doctor_id": "dr-vinay-jain-k",
-      "sort_order": 0
-    },
-    {
-      "department_id": "orthopedics",
-      "doctor_id": "dr-biswajit-biswas",
-      "sort_order": 1
-    },
-    {
-      "department_id": "orthopedics",
-      "doctor_id": "dr-kuldeep-mukherjee",
-      "sort_order": 2
-    },
-    {
-      "department_id": "general-surgery",
-      "doctor_id": "dr-madhusudhan-saha",
-      "sort_order": 0
-    },
-    {
-      "department_id": "general-surgery",
-      "doctor_id": "dr-sourav-khamaru",
+      "department_id": "gynecology",
+      "doctor_id": "dr-avik-ghosh",
       "sort_order": 1
     },
     {
       "department_id": "gynecology",
-      "doctor_id": "dr-balaram-ghosh",
-      "sort_order": 0
+      "doctor_id": "dr-himadri-sekhar-das",
+      "sort_order": 2
+    },
+    {
+      "department_id": "gynecology",
+      "doctor_id": "dr-anindita-de-ghosh",
+      "sort_order": 3
+    },
+    {
+      "department_id": "gynecology",
+      "doctor_id": "dr-pushpendu-basak",
+      "sort_order": 4
     },
     {
       "department_id": "urology",
-      "doctor_id": "dr-sushanta-kumar-das",
+      "doctor_id": "dr-arindam-kumar-das",
       "sort_order": 0
-    },
-    {
-      "department_id": "urology",
-      "doctor_id": "dr-souvik-maity",
-      "sort_order": 1
     },
     {
       "department_id": "nephrology",
-      "doctor_id": "dr-manas-goswami",
+      "doctor_id": "dr-amlan-kanti-biswas",
       "sort_order": 0
     },
     {
-      "department_id": "ent",
-      "doctor_id": "dr-saswata-sarkar",
+      "department_id": "medicine",
+      "doctor_id": "dr-amlan-kanti-biswas",
       "sort_order": 0
     },
     {
-      "department_id": "ent",
-      "doctor_id": "dr-jyotirmoy-roy",
+      "department_id": "nephrology",
+      "doctor_id": "dr-asit-kumar-mondal",
       "sort_order": 1
     },
     {
-      "department_id": "neurology",
-      "doctor_id": "dr-bitoti-chatterjee",
-      "sort_order": 0
-    },
-    {
-      "department_id": "neurology",
-      "doctor_id": "dr-chowdhury-sirajul-islam",
+      "department_id": "medicine",
+      "doctor_id": "dr-golam-abbas",
       "sort_order": 1
     },
     {
-      "department_id": "neurology",
-      "doctor_id": "dr-snigdhendu-ghosh",
+      "department_id": "endocrinology",
+      "doctor_id": "dr-golam-abbas",
+      "sort_order": 0
+    },
+    {
+      "department_id": "general-physician",
+      "doctor_id": "dr-souvik-das",
+      "sort_order": 0
+    },
+    {
+      "department_id": "medicine",
+      "doctor_id": "dr-rahimuddin-ahmed",
+      "sort_order": 2
+    },
+    {
+      "department_id": "medicine",
+      "doctor_id": "dr-shubhankar-chatterjee",
+      "sort_order": 3
+    },
+    {
+      "department_id": "general-physician",
+      "doctor_id": "dr-a-bhattacharya",
+      "sort_order": 1
+    },
+    {
+      "department_id": "medicine",
+      "doctor_id": "dr-soumitra-konar",
+      "sort_order": 4
+    },
+    {
+      "department_id": "pulmonology",
+      "doctor_id": "dr-soumitra-konar",
+      "sort_order": 0
+    },
+    {
+      "department_id": "pulmonology",
+      "doctor_id": "dr-d-naga",
+      "sort_order": 1
+    },
+    {
+      "department_id": "endocrinology",
+      "doctor_id": "dr-d-naga",
+      "sort_order": 1
+    },
+    {
+      "department_id": "pulmonology",
+      "doctor_id": "dr-arup-saha",
+      "sort_order": 2
+    },
+    {
+      "department_id": "endocrinology",
+      "doctor_id": "dr-subrata-chakraborty",
       "sort_order": 2
     },
     {
       "department_id": "neurology",
-      "doctor_id": "dr-kartikueyan-r",
+      "doctor_id": "dr-priyaranjan-mondal",
+      "sort_order": 0
+    },
+    {
+      "department_id": "neurology",
+      "doctor_id": "dr-supriya",
+      "sort_order": 1
+    },
+    {
+      "department_id": "neurology",
+      "doctor_id": "dr-shishir-ranjan-mandal",
+      "sort_order": 2
+    },
+    {
+      "department_id": "neurology",
+      "doctor_id": "dr-bithoti-chatterjee",
       "sort_order": 3
     },
     {
       "department_id": "neurology",
-      "doctor_id": "dr-parmita-mukherjee",
+      "doctor_id": "dr-g-p-mondal",
       "sort_order": 4
     },
     {
-      "department_id": "gastroenterology",
-      "doctor_id": "dr-jaydeep-sarkar",
+      "department_id": "neurology",
+      "doctor_id": "dr-debabrata-laha",
+      "sort_order": 5
+    },
+    {
+      "department_id": "neurology",
+      "doctor_id": "dr-kalyan-bhattacharya",
+      "sort_order": 6
+    },
+    {
+      "department_id": "psychiatry",
+      "doctor_id": "dr-prasenjit-ray",
       "sort_order": 0
     },
     {
-      "department_id": "gastroenterology",
-      "doctor_id": "dr-saptarshi-bishnu",
+      "department_id": "orthopedics",
+      "doctor_id": "dr-anirban-de",
+      "sort_order": 0
+    },
+    {
+      "department_id": "orthopedics",
+      "doctor_id": "dr-arpan-samanta",
       "sort_order": 1
     },
     {
-      "department_id": "gastroenterology",
-      "doctor_id": "dr-vitor-roy",
+      "department_id": "rheumatology",
+      "doctor_id": "dr-kaushik-basu",
+      "sort_order": 0
+    },
+    {
+      "department_id": "dermatology",
+      "doctor_id": "dr-shashwati-haldar",
+      "sort_order": 0
+    },
+    {
+      "department_id": "dermatology",
+      "doctor_id": "dr-subal-naskar",
+      "sort_order": 1
+    },
+    {
+      "department_id": "dermatology",
+      "doctor_id": "dr-b-k-mandal",
       "sort_order": 2
     },
     {
-      "department_id": "plastic-surgery",
-      "doctor_id": "dr-kushal-priya-anand",
+      "department_id": "oncology",
+      "doctor_id": "dr-sourav-sahu",
       "sort_order": 0
     },
     {
-      "department_id": "maxillofacial-surgery",
-      "doctor_id": "dr-lalita-ghosh",
-      "sort_order": 0
-    },
-    {
-      "department_id": "maxillofacial-surgery",
-      "doctor_id": "dr-deep-chakrabortty",
+      "department_id": "oncology",
+      "doctor_id": "dr-bishwamitra-bhattacharya",
       "sort_order": 1
     },
     {
-      "department_id": "radiology",
-      "doctor_id": "dr-anusha-b-k",
+      "department_id": "gastroenterology",
+      "doctor_id": "dr-ankan-saha",
       "sort_order": 0
     },
     {
-      "department_id": "pathology",
-      "doctor_id": "dr-shreyashi-roy",
-      "sort_order": 0
-    },
-    {
-      "department_id": "general-physician",
-      "doctor_id": "dr-ambarish-biswas",
-      "sort_order": 0
-    },
-    {
-      "department_id": "general-physician",
-      "doctor_id": "dr-ahijit-biswas",
+      "department_id": "gastroenterology",
+      "doctor_id": "dr-soumitra-ghosh",
       "sort_order": 1
     },
     {
-      "department_id": "general-physician",
-      "doctor_id": "dr-niloy-kundu",
+      "department_id": "general-surgery",
+      "doctor_id": "dr-soumyajyoti-panja",
+      "sort_order": 0
+    },
+    {
+      "department_id": "oncology",
+      "doctor_id": "dr-soumyajyoti-panja",
       "sort_order": 2
     },
     {
-      "department_id": "physiotherapy",
-      "doctor_id": "dr-madhuri-roy",
+      "department_id": "general-surgery",
+      "doctor_id": "dr-sourav-khamar",
+      "sort_order": 1
+    },
+    {
+      "department_id": "general-surgery",
+      "doctor_id": "dr-arnab-mishra",
+      "sort_order": 2
+    },
+    {
+      "department_id": "paediatrics",
+      "doctor_id": "dr-purnendu-dutta",
       "sort_order": 0
     },
     {
-      "department_id": "dietetics",
-      "doctor_id": "dr-sanjukta-roy",
+      "department_id": "general-surgery",
+      "doctor_id": "dr-purnendu-dutta",
+      "sort_order": 3
+    },
+    {
+      "department_id": "paediatrics",
+      "doctor_id": "dr-shubhrajyoti-pal",
+      "sort_order": 1
+    },
+    {
+      "department_id": "paediatrics",
+      "doctor_id": "dr-saikat-pal",
+      "sort_order": 2
+    },
+    {
+      "department_id": "haematology",
+      "doctor_id": "dr-shilpa-ray",
       "sort_order": 0
+    },
+    {
+      "department_id": "ent",
+      "doctor_id": "dr-mrityunjoy-nag",
+      "sort_order": 0
+    },
+    {
+      "department_id": "ent",
+      "doctor_id": "dr-sarituzzaman",
+      "sort_order": 1
+    },
+    {
+      "department_id": "ent",
+      "doctor_id": "dr-minakshi-karmakar",
+      "sort_order": 2
+    },
+    {
+      "department_id": "ent",
+      "doctor_id": "dr-ganesh-agrawal",
+      "sort_order": 3
     }
   ]
 }

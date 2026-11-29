@@ -62,17 +62,17 @@
         {
             "group_name": "general",
             "setting_key": "maintenanceMessage",
-            "value": "\"The website is briefly down for maintenance. Emergency services are unaffected \\u2014 call +91 90460 05557.\""
+            "value": "\"The website is briefly down for maintenance. Emergency services are unaffected \\u2014 call +91 94341 88262.\""
         },
         {
             "group_name": "contact",
             "setting_key": "phones",
-            "value": "[{\"label\":\"Reception\",\"number\":\"+91 90460 05557\",\"isPrimary\":true,\"showInHeader\":true,\"showInDock\":true},{\"label\":\"Emergency\",\"number\":\"+91 90460 05557\",\"isPrimary\":false,\"showInHeader\":false,\"showInDock\":true}]"
+            "value": "[{\"label\": \"Reception (Unit-1)\", \"number\": \"+91 62973 93583\", \"isPrimary\": true, \"showInHeader\": true, \"showInDock\": false}, {\"label\": \"Emergency\", \"number\": \"+91 94341 88262\", \"isPrimary\": false, \"showInHeader\": false, \"showInDock\": true}, {\"label\": \"Emergency (alternate)\", \"number\": \"+91 83730 95419\", \"isPrimary\": false, \"showInHeader\": false, \"showInDock\": false}, {\"label\": \"Seba Polyclinic\", \"number\": \"+91 93323 24714\", \"isPrimary\": false, \"showInHeader\": false, \"showInDock\": false}, {\"label\": \"Seba Polyclinic (appointments)\", \"number\": \"+91 96358 86822\", \"isPrimary\": false, \"showInHeader\": false, \"showInDock\": false}]"
         },
         {
             "group_name": "contact",
             "setting_key": "emergencyNumber",
-            "value": "\"+91 90460 05557\""
+            "value": "\"+91 94341 88262\""
         },
         {
             "group_name": "contact",
@@ -82,7 +82,7 @@
         {
             "group_name": "contact",
             "setting_key": "whatsapp",
-            "value": "\"+91 90460 05557\""
+            "value": "\"+91 62973 93583\""
         },
         {
             "group_name": "contact",
@@ -92,7 +92,7 @@
         {
             "group_name": "contact",
             "setting_key": "addressLines",
-            "value": "[{\"line\":\"The Sun Hospital\"},{\"line\":\"GT Road, Nabapally\"}]"
+            "value": "[{\"line\": \"The Sun Hospital (Unit-1)\"}, {\"line\": \"43/1 Ramkrishna Road, Khoshbagan\"}]"
         },
         {
             "group_name": "contact",
@@ -127,12 +127,12 @@
         {
             "group_name": "contact",
             "setting_key": "directions",
-            "value": "\"Opposite the Nabapally bus stand, five minutes from Bardhaman station by toto.\""
+            "value": "\"On Ramkrishna Road, Khoshbagan, near Bhutikhana More. Seba Polyclinic is next door at No. 43.\""
         },
         {
             "group_name": "contact",
             "setting_key": "departmentLines",
-            "value": "[{\"department\":\"Emergency\",\"number\":\"+91 90460 05557\"},{\"department\":\"Cardiology\",\"number\":\"+91 90460 05557\"},{\"department\":\"Maternity\",\"number\":\"+91 90460 05557\"},{\"department\":\"Laboratory\",\"number\":\"+91 90460 05557\"}]"
+            "value": "[{\"department\": \"Emergency\", \"number\": \"+91 94341 88262\"}, {\"department\": \"Hospital (Unit-1)\", \"number\": \"+91 62973 93583\"}, {\"department\": \"Diagnostics & Pathology\", \"number\": \"+91 93323 24714\"}, {\"department\": \"Doctor appointments (4\\u20136 PM)\", \"number\": \"+91 96358 86822\"}]"
         },
         {
             "group_name": "social",

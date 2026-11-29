@@ -203,3 +203,27 @@ function site_address_lines(): array
 
     return $lines;
 }
+
+/**
+ * The hospital's branches, for the appointment forms. `contact.branches`
+ * ({name, address} rows) overrides the two below.
+ *
+ * @return array<int, array{name: string, address: string}>
+ */
+function site_branches(): array
+{
+    $rows = [];
+
+    foreach ((array) setting('contact', 'branches', []) as $row) {
+        $name = trim((string) (is_array($row) ? ($row['name'] ?? '') : $row));
+
+        if ($name !== '') {
+            $rows[] = ['name' => $name, 'address' => trim((string) ($row['address'] ?? ''))];
+        }
+    }
+
+    return $rows ?: [
+        ['name' => 'The Sun Hospital Unit-1', 'address' => '43/1 Ramkrishna Road, Khoshbagan'],
+        ['name' => 'Seba Polyclinic', 'address' => '43 Ramkrishna Road, Khoshbagan'],
+    ];
+}
