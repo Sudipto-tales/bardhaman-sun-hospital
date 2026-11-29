@@ -28,7 +28,7 @@ $siteName = $siteName ?? 'The Sun Hospital';
    (tshdesign layer) so the design sheet wins every shared-class conflict while
    the PHP-only components keep their legacy styles. pages.css stays unlayered
    and so still wins for the inner-page `pg-*` blocks. */
-$styles = $styles ?? ['assets/website-layers.css', 'assets/pages.css'];
+$styles = $styles ?? ['assets/bento.css', 'assets/bento-pages.css'];
 
 /* The escaped <title> and the raw string og:title needs are the same text; the
    dash is an entity in one and a character in the other. `titleFull` is printed

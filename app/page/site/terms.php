@@ -133,10 +133,3 @@ App::render('site/bento/banner', [
         ],
     ],
 ]); ?>
-
-<?php App::render('site/block/cta', [
-    'title' => 'Still need a person, not a page?',
-    'text' => 'The front desk answers around the clock, and can put you through to the department you actually need.',
-    'primary' => ['href' => base_url('contact') . '#book', 'label' => 'Book an Appointment', 'icon' => 'fa-calendar-check'],
-    'secondary' => $callAction ?? [],
-]); ?>

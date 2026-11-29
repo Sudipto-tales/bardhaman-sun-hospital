@@ -147,10 +147,3 @@ App::render('site/bento/banner', [
         ],
     ],
 ]); ?>
-
-<?php App::render('site/block/cta', [
-    'title' => 'Want something corrected or removed?',
-    'text' => 'Tell the front desk what you want changed and we will deal with it — no form to hunt for.',
-    'primary' => ['href' => base_url('contact'), 'label' => 'Contact the Hospital', 'icon' => 'fa-envelope'],
-    'secondary' => $callAction ?? [],
-]); ?>
