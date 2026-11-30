@@ -205,7 +205,7 @@ $jsonLd = Schema::graph((array) ($schema ?? []));
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 
 <?php foreach ($styles as $style): ?>
-    <link rel="stylesheet" href="<?= e(base_url($style)) ?>">
+    <link rel="stylesheet" href="<?= e(asset_url($style)) ?>">
 <?php endforeach; ?>
 <?php if ($jsonLd !== ''): ?>
 

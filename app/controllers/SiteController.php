@@ -51,7 +51,7 @@ abstract class SiteController extends BaseController
             'action' => $action,
         ]);
         echo '<script>window.TSH_DATA = ' . bento_json($this->bentoData($departments)) . ";</script>\n";
-        echo '<script src="' . e(base_url('assets/bento.js')) . "\"></script>\n</body>\n</html>\n";
+        echo '<script src="' . e(asset_url('assets/bento.js')) . "\"></script>\n</body>\n</html>\n";
     }
 
     protected function departments(): array

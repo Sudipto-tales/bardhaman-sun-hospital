@@ -55,6 +55,14 @@ function base_url($path = '')
     return $path === '' ? $root : $root . '/' . ltrim($path, '/');
 }
 
+/** base_url() for a static file, stamped with its mtime so a deploy is never masked by a cached copy. */
+function asset_url(string $path): string
+{
+    $file = dirname(__DIR__) . '/' . ltrim($path, '/');
+
+    return base_url($path) . (is_file($file) ? '?v=' . filemtime($file) : '');
+}
+
 /** Escape for HTML. Short name because views are full of it. */
 function e($value): string
 {

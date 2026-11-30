@@ -170,7 +170,13 @@
     if (menu && menu.contains(b)) setMenu(false);
     switchLang(b.dataset.lang);
   }));
-  addEventListener('pageshow', (e) => { if (e.persisted) root.classList.remove('tr-leave', 'tr-busy'); });
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    root.classList.remove('tr-leave', 'tr-busy');
+    busy = false;
+    if ((root.dataset.lang || 'en') !== currentLang()) location.reload();
+    else markLang(currentLang());
+  });
   if (currentLang() !== 'en') {
     $$('a[href^="tel:"], a[href^="mailto:"]').forEach((a) => a.setAttribute('translate', 'no'));
     if (window.tshTranslateFailed) reveal();
