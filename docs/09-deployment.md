@@ -1,18 +1,23 @@
 # Deployment
 
-Hostinger shared hosting, SQLite, deployed by GitHub Actions over SSH.
+Hostinger shared hosting, SQLite, deployed by GitHub Actions over SSH. Everything
+— code, database, uploads — lives inside `public_html`.
 
 ```
 git push origin main
     ↓
 .github/workflows/deploy.yml
     composer install --no-dev → php -l → back up the live database
-    → rsync the tree into the site folder → php vayu migrate
+    → rsync the tree into public_html → php vayu migrate
 ```
 
 A push to `main` is a deploy. Work happens on feature branches and reaches
 `main` when it is ready to go live. The workflow can also be started by hand
 from the Actions tab (*Deploy → Run workflow*).
+
+Composer runs in the workflow, so `vendor/` is not committed, and migrations
+run after every upload, so a schema change needs no manual step. hPanel's own
+Git deploy does neither — leave it disconnected.
 
 ### What it never touches
 
@@ -23,192 +28,82 @@ from the Actions tab (*Deploy → Run workflow*).
 
 Before every upload the live database is copied to
 `database/backups/<timestamp>.sqlite` (the ten newest are kept). `.htaccess`
-refuses `database/`, so the backups are not reachable over HTTP. Migrations run
-after the upload, which closes the "schema change needs a shell" gap described
-further down.
+refuses `database/` and every `*.sqlite*` path, so neither the database nor the
+backups are reachable over HTTP.
 
-### One-time setup
+## One-time setup
 
-1. **SSH.** hPanel → Advanced → SSH Access: enable it, note host, port (usually
-   `65002`) and username. Generate a key pair locally:
-   `ssh-keygen -t ed25519 -f tsh_deploy -N ""`, and add `tsh_deploy.pub` under
-   *SSH keys* in the same screen.
+1. **SSH.** hPanel → Advanced → SSH Access: enable it. Generate a key pair
+   locally and add the public half under *SSH keys* on the same screen:
+
+   ```bash
+   ssh-keygen -t ed25519 -f ~/.ssh/tsh_deploy -N "" -C "tsh-github-deploy"
+   cat ~/.ssh/tsh_deploy.pub
+   ```
+
 2. **Repository secrets** (GitHub → Settings → Secrets and variables →
-   Actions):
+   Actions, or `gh secret set`):
 
    | Secret | Value |
    |---|---|
-   | `SSH_HOST` | the SSH IP/host from hPanel |
-   | `SSH_PORT` | `65002` (default if unset) |
-   | `SSH_USER` | `u123456789` |
-   | `SSH_KEY` | contents of the private key `tsh_deploy` |
-   | `DEPLOY_PATH` | `/home/u123456789/domains/thesunhospital.com/public_html` |
+   | `SSH_HOST` | `46.202.161.33` |
+   | `SSH_PORT` | `65002` |
+   | `SSH_USER` | `u402700136` |
+   | `SSH_KEY` | contents of the private key `~/.ssh/tsh_deploy` |
+   | `DEPLOY_PATH` | `/home/u402700136/domains/thesunhospital.com/public_html` |
 
-   Optional variable `PHP_BIN` if the CLI `php` is not the version the site
-   runs (for example `/opt/alt/php82/usr/bin/php`).
-3. **`.env` and the database** go on the server once, by hand — see *First
-   deploy* below. No deploy overwrites either.
-4. If the site was connected through hPanel → Git before, disconnect it there
-   so two mechanisms do not write to the same folder.
+   Optional variable `PHP_BIN` if the CLI `php` is not 8.2+ (for example
+   `/opt/alt/php82/usr/bin/php`).
 
-## Manual deploy (hPanel, no SSH)
+3. **`.env`** — upload once to `public_html/.env` with the File Manager. Copy
+   `.env.example` and change:
 
-The older route, kept for reference. hPanel's Deploy button is `git fetch`
-followed by a reset onto the selected branch. It does not run Composer or
-migrations.
+   ```ini
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_URL=https://thesunhospital.com
+   DB_TYPE=sqlite
+   DB_DATABASE=
+   APP_KEY=<php -r "echo bin2hex(random_bytes(32)), PHP_EOL;">
+   JWT_SECRET=<run it again — a different value>
+   ```
 
-### Why vendor/ is committed
+   plus the `MAIL_*` keys for help@thesunhospital.com. Quote any value
+   containing `#`.
 
-`.gitignore` un-ignores it, which is not the usual answer and is the right one
-here. Three libraries, 1.4 MB, pinned by `composer.lock`. Since nothing runs
-`composer install` on the server, an ignored `vendor/` means the deployed tree
-has no PhpMailer, no Dotenv and no JWT, and every request fatals on the first
-`require`.
+4. **The database** — upload your local `database/database.sqlite` to
+   `public_html/database/database.sqlite`. It already holds the schema and the
+   content. `DB_DATABASE` empty points there.
 
-Update a dependency with `composer update` locally, then commit the result like
-any other change. If `composer.lock` moves and `vendor/` does not, the deployed
-code is running libraries the lock file does not describe — put both in the
-same commit.
+5. Run the workflow once from the Actions tab.
 
-## First deploy
+### `APP_URL`
 
-**1. Merge onto `main` and push.** `main` is the branch hPanel deploys from;
-`development` is where the work happens.
+`base_url()` is built from it and every stylesheet, script and link is an
+absolute URL built by `base_url()` — an `APP_URL` naming a domain that is not
+serving the page gives unstyled HTML. Scheme included, no trailing slash.
 
-**2. Connect the repository.** hPanel → the site's Dashboard → Advanced → Git →
-*Continue with GitHub*, authorise the Hostinger app against this repository:
+`APP_DEBUG=false` matters: with it on, a fatal prints server paths and the
+failing query to whoever loaded the page.
 
-- Branch: `main`
-- Install path: `public_html`
+### `seed`
 
-Leave Auto Deployment alone. The repository row's **Deploy** button is the
-whole mechanism.
-
-**3. Paste `.env` into `public_html`** — through the File Manager, next to
-`index.php`. It is not in git and never will be, so no deploy can overwrite it:
-paste it once and it stays put.
-
-Copy `.env.example` and change the keys that differ in production:
-
-```ini
-APP_ENV=production
-APP_DEBUG=false
-APP_URL=<the URL you actually type in the browser>
-
-DB_TYPE=sqlite
-DB_DATABASE=
-
-APP_KEY=<php -r "echo bin2hex(random_bytes(32));">
-JWT_SECRET=<a different one>
-```
-
-Generate the two secrets on your own machine and paste the results in.
-
-`APP_URL` is not decoration. `base_url()` is built from it and every stylesheet,
-script and link on the site is an absolute URL built by `base_url()` — so an
-`APP_URL` naming a domain that is not serving the page produces markup that
-loads its CSS from somewhere else entirely, and the site renders as unstyled
-HTML. While the site is on a temporary `*.hostingersite.com` address, that
-address is the value; **change this line when the real domain is attached**, or
-the assets break again the same way. Include the scheme, and no trailing slash.
-
-Left empty it is derived from the `Host` header, which is right often enough to
-be tempting and guesses the scheme from `$_SERVER['HTTPS']` — on a host that
-terminates TLS upstream without setting it, that guess is `http://` on an
-`https://` page and the browser blocks every asset as mixed content. Set it.
-
-`APP_DEBUG=false` matters: with it on, a fatal prints the absolute server paths
-and the failing query to whoever loaded the page.
-
-`DB_DATABASE` empty is deliberate here — see the next step.
-
-**4. Upload the database.** Leaving `DB_DATABASE` empty puts it at the default
-path, inside the project:
-
-```
-<public_html>/database/database.sqlite
-```
-
-Upload your local `database/database.sqlite` there with the File Manager. It
-already holds the schema and the seeded content, so there is nothing to migrate
-and nothing to seed.
-
-Inside the document root is not where a database would ideally live, and it is
-the right answer on a plan with no shell — the alternatives all need one. Three
-things make it safe enough:
-
-- `.htaccess` refuses it twice over, by the `database/` rule and by the
-  `*.sqlite` rule that also covers the `-wal`, `-shm` and `-journal` siblings.
-  Both were checked under Apache with `AllowOverride All`: the path answers 403.
-- It is gitignored, so no deploy can overwrite it. That is also why the
-  database is **not** committed — a tracked database would be reset to the
-  repository's copy on every Deploy, discarding every enquiry and every panel
-  edit made since the last one.
-- `database/` is writable by PHP, being a deployed directory owned by the
-  account.
-
-If your plan does have SSH, put it outside the document root instead — set
-`DB_DATABASE=/home/uNNNNNNNNN/data/database.sqlite` against a directory you
-made with `mkdir -p ~/data && chmod 750 ~/data`, and build it in place with:
-
-```bash
-cd <public_html> && php vayu migrate && php vayu seed
-```
-
-**Run `seed` exactly once, on an empty database.** It empties every seeded
-table before it loads `database/seeds/*.json`. Against a database with real
-content in it, it deletes that content, and the `redirects.hits` counters with
-it.
-
-Whichever path you choose, the **directory** has to be writable by PHP, not
-just the file — SQLite writes `-wal` and `-shm` files alongside the database,
-and a read-only directory fails every write with "attempt to write a readonly
-database" even when the database file itself is plainly writable.
+**Run `php vayu seed` exactly once, on an empty database, if ever.** It empties
+every seeded table before it loads `database/seeds/*.json`. Against a live
+database it deletes real content, and the `redirects.hits` counters with it.
+The deploy never runs it.
 
 ### When the path is wrong
 
-Worth knowing what this looks like, because SQLite hides it. `new PDO('sqlite:'
-. $path)` on a path that does not exist **creates** the file and connects to
-it. No error, no warning — an empty database that answers every query with "no
-such table: pages", which reads like a broken migration and is really a typo in
-`DB_DATABASE`.
+`new PDO('sqlite:' . $path)` on a path that does not exist **creates** the file
+and connects to it — an empty database that answers every query with "no such
+table: pages". `config/db.php` refuses that over HTTP: a missing file is a hard
+error naming the path it looked for. If you see it, the database was not
+uploaded to `public_html/database/database.sqlite`.
 
-`config/db.php` refuses that now: over HTTP a missing file is a hard error
-naming the path it looked for. The CLI is exempt, because creating the file is
-what `php vayu migrate` is *for*.
-
-If you hit it before the guard existed, look for a 0-byte `database.sqlite` —
-at the `DB_DATABASE` path, or in `public_html/database/` when `DB_DATABASE` was
-empty. That is the file being read. Delete it and put the real one where `.env`
-says.
-
-## Every deploy after that
-
-Push to `main`, press Deploy. Done — as long as the push added no migration.
-
-**A push that adds a file to `database/migrations/` needs a step nothing on the
-server performs.** New code will query a table that does not exist yet, and the
-page fatals.
-
-With SSH, that step is `cd <public_html> && php vayu migrate` after pressing
-Deploy.
-
-**Without SSH there is no way to apply a migration to the live database.** This
-is the standing limitation of the no-shell setup, not an oversight: do not push
-a schema change to `main` until there is a way to run it. Something has to fill
-that gap before the next one — a token-guarded migrate route is the usual
-answer, and the alternative is exporting the content, rebuilding the database
-locally and uploading it, which loses everything written in between.
-
-*Content* is no longer part of that gap — see Content packs below, which is the
-token-guarded route built for rows and files. Schema still is. The two are
-deliberately separate: a pack writes rows to tables that already exist and can
-be replayed, and a migration rewrites the shape of a live database and cannot.
-
-Re-uploading `database.sqlite` from your machine is **not** a substitute once
-the site is live. It replaces real content — enquiries, appointments, anything
-edited in the panel — with whatever your local copy holds. That trick is for
-the first deploy only.
+Re-uploading `database.sqlite` from your machine once the site is live replaces
+real content — enquiries, appointments, panel edits — with your local copy. It
+is for the first deploy only.
 
 ## Content packs
 
@@ -333,45 +228,18 @@ Two things worth getting right when generating the rows:
 Packs are cheap to keep and worth keeping: the pack is the record of what was
 imported and when, and re-running it repairs a file somebody deleted.
 
-## What a deploy does not touch
-
-The reset is a git operation, so anything untracked or ignored survives it:
-
-- `.env` — ignored, never committed, pasted onto the server once
-- `database/database.sqlite` — ignored, uploaded once
-- `storage/uploads/`, `storage/cv/`, `assets/uploads/` — ignored
-- `storage/cache/` — ignored, rebuilt on demand
-
-Nothing in that list is in git, so nothing in that list can be overwritten by a
-deploy. That is why those paths are ignored, not a side effect of it.
-
 ## Backups
 
-Nothing above backs anything up. A deploy cannot destroy the database, but a
-bad `seed`, a bad migration or a mistaken overwrite can, and the host's own
-snapshots are not a content backup.
-
-**Without a shell**, this is a recurring manual job: download
-`<public_html>/database/database.sqlite` and the contents of `storage/cv/`
-through the File Manager, on a schedule you actually keep. Put a reminder
-somewhere. It is the weakest part of this setup and the one most likely to
-matter.
-
-Download the `-wal` file alongside the database if one is present, or the copy
-may be missing the most recent writes — WAL keeps committed data in that file
-until a checkpoint folds it back in.
-
-**With a shell**, a cron does it properly:
+Each deploy snapshots the database into `database/backups/`, but deploys are
+not a schedule. Add a daily cron in hPanel → Advanced → Cron Jobs:
 
 ```bash
-# crontab -e, daily
-0 3 * * * sqlite3 <db path> ".backup '/home/uNNNNNNNNN/backups/db-$(date +\%F).sqlite'"
+sqlite3 /home/u402700136/domains/thesunhospital.com/public_html/database/database.sqlite ".backup '/home/u402700136/backups/db-$(date +\%F).sqlite'"
 ```
 
 `.backup` rather than `cp`: copying a live SQLite file mid-write gives a
-corrupt one, and it reads a consistent snapshot without the WAL caveat above.
-`storage/cv/` needs the same treatment either way — a CV is not in git, and it
-is not regenerable.
+corrupt one. `storage/cv/` needs backing up too — a CV is not in git and is not
+regenerable.
 
 ## Why SQLite here, and where it stops
 

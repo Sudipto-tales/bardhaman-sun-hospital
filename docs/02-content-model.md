@@ -28,10 +28,10 @@ One record. Splitting is a UI concern only — the API returns one object.
 
 | Field | Type | Notes |
 |---|---|---|
-| `name` **req** | text | "Teresa Memorial Hospital" |
+| `name` **req** | text | "The Sun Hospital" |
 | `shortName` | text | Used in the browser tab and mobile header |
 | `tagline` | text | "We care ··· He cures" |
-| `logo` | media | Header logo — currently `assets/logo-teresa.png` |
+| `logo` | media | Header logo — currently `assets/logo-tsh.png` |
 | `logoDark` | media | Dark-theme variant |
 | `favicon` | media | |
 | `establishedYear` | number | 2019 — drives the "since" line and milestones |

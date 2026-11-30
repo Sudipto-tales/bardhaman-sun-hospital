@@ -1,7 +1,8 @@
-# Teresa Memorial Hospital
+# The Sun Hospital
 
-Website and admin panel for Teresa Memorial Hospital, Bardhaman. A PHP
-application on the Vayu micro-framework, with a SQLite or MySQL database.
+Website and admin panel for The Sun Hospital, Bardhaman
+(https://thesunhospital.com). A PHP application on the Vayu micro-framework,
+with a SQLite database.
 
 ## Layout
 
@@ -25,7 +26,7 @@ vayu             the CLI
 |---|---|
 | `main` | production — a push here deploys to the live site |
 | `design/html` | the frozen, signed-off design set — the HTML/CSS/JS prototype and its generators |
-| `development` | the PHP application |
+| `feat/*` | work in progress, merged into `main` to go live |
 
 The prototype used to sit in `html/` on this branch as something to diff
 against. Phase 9 finished, so it was deleted — it lives on `design/html`, along
@@ -47,15 +48,13 @@ destroys that content, and the `redirects.hits` counters with it. A deploy is
 
 ## Deploying
 
-Push to `main`, then press Deploy in hPanel → Advanced → Git. That is the whole
-deploy: it copies the branch into `public_html` and runs nothing afterwards,
-which is why `vendor/` is committed and why a push that adds a migration still
-needs `php vayu migrate` run over SSH. The database is SQLite and lives outside
-the document root; `.env` is pasted onto the server once and no deploy touches
-it.
+Push to `main`. GitHub Actions (`.github/workflows/deploy.yml`) installs
+Composer dependencies, backs up the live SQLite database, rsyncs the code into
+`public_html` over SSH and runs `php vayu migrate`. `.env`, the database,
+uploads and `storage/` are never overwritten.
 
-[`docs/09-deployment.md`](docs/09-deployment.md) is the procedure — the server
-`.env`, where the database goes, and the backup cron that is not optional.
+[`docs/09-deployment.md`](docs/09-deployment.md) has the one-time setup — the
+GitHub secrets, the server `.env`, and the first database upload.
 
 ## URLs
 

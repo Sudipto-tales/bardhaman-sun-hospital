@@ -1,4 +1,4 @@
-# Teresa Memorial Hospital — Admin Panel
+# The Sun Hospital — Admin Panel
 
 ## Why this exists
 
