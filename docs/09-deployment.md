@@ -1,27 +1,61 @@
 # Deployment
 
-Hostinger shared hosting, SQLite, deployed by hand from hPanel.
-
-There is no build step, no MySQL, and nothing automatic. Push to `main`, press
-Deploy in hPanel, and that is the deploy.
-
-## The flow
+Hostinger shared hosting, SQLite, deployed by GitHub Actions over SSH.
 
 ```
 git push origin main
     ↓
-hPanel → site Dashboard → Advanced → Git → Deploy
-    ↓
-files in the site's public_html are now what main says
+.github/workflows/deploy.yml
+    composer install --no-dev → php -l → back up the live database
+    → rsync the tree into the site folder → php vayu migrate
 ```
 
-That is all it does. hPanel's Deploy button is `git fetch` followed by a reset
-onto the selected branch — a file copy with a git shape. It does not run
-Composer, it does not run the CLI, and it does not know what a migration is.
+A push to `main` is a deploy. Work happens on feature branches and reaches
+`main` when it is ready to go live. The workflow can also be started by hand
+from the Actions tab (*Deploy → Run workflow*).
 
-Auto-deployment via webhook is deliberately **off**. Deploying is a decision,
-and a push to `main` while something is half-finished should not become a live
-site on its own.
+### What it never touches
+
+`rsync --delete` makes the server match the repository, with these protected:
+`.env`, `database/*.sqlite*` (and its `-wal`/`-shm`), `database/backups/`,
+`assets/uploads/**`, `storage/**`, `.well-known/`. `html/` and
+`design-preview/` are not uploaded.
+
+Before every upload the live database is copied to
+`database/backups/<timestamp>.sqlite` (the ten newest are kept). `.htaccess`
+refuses `database/`, so the backups are not reachable over HTTP. Migrations run
+after the upload, which closes the "schema change needs a shell" gap described
+further down.
+
+### One-time setup
+
+1. **SSH.** hPanel → Advanced → SSH Access: enable it, note host, port (usually
+   `65002`) and username. Generate a key pair locally:
+   `ssh-keygen -t ed25519 -f tsh_deploy -N ""`, and add `tsh_deploy.pub` under
+   *SSH keys* in the same screen.
+2. **Repository secrets** (GitHub → Settings → Secrets and variables →
+   Actions):
+
+   | Secret | Value |
+   |---|---|
+   | `SSH_HOST` | the SSH IP/host from hPanel |
+   | `SSH_PORT` | `65002` (default if unset) |
+   | `SSH_USER` | `u123456789` |
+   | `SSH_KEY` | contents of the private key `tsh_deploy` |
+   | `DEPLOY_PATH` | `/home/u123456789/domains/thesunhospital.com/public_html` |
+
+   Optional variable `PHP_BIN` if the CLI `php` is not the version the site
+   runs (for example `/opt/alt/php82/usr/bin/php`).
+3. **`.env` and the database** go on the server once, by hand — see *First
+   deploy* below. No deploy overwrites either.
+4. If the site was connected through hPanel → Git before, disconnect it there
+   so two mechanisms do not write to the same folder.
+
+## Manual deploy (hPanel, no SSH)
+
+The older route, kept for reference. hPanel's Deploy button is `git fetch`
+followed by a reset onto the selected branch. It does not run Composer or
+migrations.
 
 ### Why vendor/ is committed
 

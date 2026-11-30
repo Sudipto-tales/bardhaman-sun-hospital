@@ -1,0 +1,107 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_PORT: ${{ secrets.SSH_PORT || '65002' }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+      PHP_BIN: ${{ vars.PHP_BIN || 'php' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer:v2
+          coverage: none
+
+      - name: Install PHP dependencies
+        run: composer install --no-dev --prefer-dist --no-interaction --no-progress --optimize-autoloader
+
+      - name: Lint PHP
+        run: |
+          git ls-files '*.php' vayu | grep -v '^html/\|^design-preview/' | xargs -n1 -P4 php -l > /dev/null
+
+      - name: Check secrets
+        run: |
+          for v in SSH_HOST SSH_USER DEPLOY_PATH; do
+            [ -n "${!v}" ] || { echo "::error::Repository secret $v is not set"; exit 1; }
+          done
+          [ -n "${{ secrets.SSH_KEY }}" ] || { echo "::error::Repository secret SSH_KEY is not set"; exit 1; }
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          cat > ~/.ssh/config <<EOF
+          Host deploy
+            HostName $SSH_HOST
+            Port $SSH_PORT
+            User $SSH_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            ServerAliveInterval 30
+          EOF
+
+      - name: Back up the live database
+        run: |
+          ssh deploy "DEPLOY_PATH='$DEPLOY_PATH' bash -s" <<'EOF'
+          set -e
+          cd "$DEPLOY_PATH"
+          db=$(grep -E '^DB_DATABASE=' .env 2>/dev/null | cut -d= -f2- | tr -d '"' | tr -d "'")
+          [ -n "$db" ] || db="database/database.sqlite"
+          if [ -f "$db" ]; then
+            mkdir -p database/backups
+            stamp=$(date +%Y%m%d-%H%M%S)
+            if command -v sqlite3 >/dev/null; then
+              sqlite3 "$db" ".backup 'database/backups/$stamp.sqlite'"
+            else
+              cp "$db" "database/backups/$stamp.sqlite"
+            fi
+            ls -1t database/backups/*.sqlite | tail -n +11 | xargs -r rm --
+            echo "Backed up $db to database/backups/$stamp.sqlite"
+          else
+            echo "No database at $db yet; skipping backup"
+          fi
+          EOF
+
+      - name: Upload files
+        run: |
+          rsync -az --delete --itemize-changes \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='html/' \
+            --exclude='design-preview/' \
+            --exclude='.env' \
+            --filter='P .env' \
+            --filter='P .git/' \
+            --filter='P database/*.sqlite*' \
+            --filter='P database/backups/' \
+            --filter='P assets/uploads/**' \
+            --filter='P storage/**' \
+            --filter='P .well-known/' \
+            ./ "deploy:$DEPLOY_PATH/" | tail -n 200
+
+      - name: Run migrations
+        run: |
+          ssh deploy "cd '$DEPLOY_PATH' && $PHP_BIN vayu migrate"
+
+      - name: Clean up
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
