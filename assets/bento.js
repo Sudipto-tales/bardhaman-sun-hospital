@@ -48,12 +48,46 @@
     document.cookie = `tsh_lang=${lang};path=/${year}`;
     const v = lang === 'en' ? '' : `/en/${lang}`;
     const exp = lang === 'en' ? ';expires=Thu, 01 Jan 1970 00:00:01 GMT' : '';
-    document.cookie = `googtrans=${v};path=/${exp}`;
-    document.cookie = `googtrans=${v};path=/;domain=${location.hostname}${exp}`;
-    document.cookie = `googtrans=${v};path=/;domain=.${location.hostname}${exp}`;
+    /* Google may have left its own googtrans on a parent domain; a stale one there
+       outranks ours, so clear every level before writing */
+    const parts = location.hostname.split('.');
+    const domains = parts.map((_, i) => parts.slice(i).join('.')).filter((d) => d.includes('.'));
+    const dead = ';expires=Thu, 01 Jan 1970 00:00:01 GMT';
+    document.cookie = `googtrans=;path=/${dead}`;
+    domains.forEach((d) => { document.cookie = `googtrans=;path=/;domain=${d}${dead}`; document.cookie = `googtrans=;path=/;domain=.${d}${dead}`; });
+    if (lang !== 'en') {
+      document.cookie = `googtrans=${v};path=/${exp}`;
+      document.cookie = `googtrans=${v};path=/;domain=${location.hostname}${exp}`;
+    }
   };
   const root = document.documentElement;
-  const markLang = (lang) => $$('button[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  const LABEL = { bn: 'বাংলা', en: 'English', as: 'অসমীয়া' };
+  const markLang = (lang) => {
+    $$('button[data-lang]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+      if (b.getAttribute('role') === 'menuitemradio') b.setAttribute('aria-checked', String(b.dataset.lang === lang));
+    });
+    $$('.langdd__cur').forEach((c) => { c.textContent = LABEL[lang]; });
+  };
+  const dd = $('.langdd');
+  if (dd) {
+    const btn = $('.langdd__btn', dd), list = $('.langdd__list', dd), items = $$('button', list);
+    const setOpen = (open) => {
+      dd.classList.toggle('open', open); list.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+      if (open) (items.find((i) => i.dataset.lang === currentLang()) || items[0]).focus();
+    };
+    btn.addEventListener('click', () => setOpen(list.hidden));
+    document.addEventListener('click', (e) => { if (!dd.contains(e.target)) setOpen(false); });
+    dd.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !list.hidden) { setOpen(false); btn.focus(); }
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !list.hidden) {
+        e.preventDefault();
+        const i = items.indexOf(document.activeElement);
+        items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus();
+      }
+    });
+    items.forEach((i) => i.addEventListener('click', () => setOpen(false)));
+  }
   let revealed = !root.classList.contains('tr-wait');
   const onReveal = [];
   const reveal = () => {
@@ -76,6 +110,7 @@
     if (lang === from) return;
     writeLang(lang);
     markLang(lang);
+    root.dataset.trLabel = (window.tshLangLabel || {})[lang] || '';
     root.classList.add('tr-leave');
     const combo = $('.goog-te-combo');
     setTimeout(() => {

@@ -30,8 +30,13 @@ $street = $site['address'][1] ?? ($site['address'][0] ?? '');
       <a href="<?= e($item['href']) ?>"<?= $item['active'] ? ' aria-current="page"' : '' ?><?= $item['external'] ? ' target="_blank" rel="noopener"' : '' ?>><?= e($item['label']) ?></a>
 <?php endforeach; ?>
     </nav>
-    <div class="lang" role="group" aria-label="Language" translate="no">
-      <button type="button" data-lang="bn" title="বাংলা">বাং</button><button type="button" data-lang="en" title="English">EN</button><button type="button" data-lang="as" title="অসমীয়া">অস</button>
+    <div class="langdd" translate="no">
+      <button class="langdd__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language"><i class="fa-solid fa-globe"></i><span class="langdd__cur">বাংলা</span><i class="fa-solid fa-chevron-down langdd__chev"></i></button>
+      <div class="langdd__list" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-lang="bn"><b>বাংলা</b><small>Bengali</small></button>
+        <button type="button" role="menuitemradio" data-lang="en"><b>English</b><small>English</small></button>
+        <button type="button" role="menuitemradio" data-lang="as"><b>অসমীয়া</b><small>Assamese</small></button>
+      </div>
     </div>
     <button class="btn btn--grad" data-open="dlg-book"><i class="fa-solid fa-calendar-check"></i><span>Book appointment</span></button>
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i class="fa-solid fa-bars"></i></button>

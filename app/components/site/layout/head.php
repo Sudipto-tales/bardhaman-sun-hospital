@@ -70,8 +70,14 @@ $jsonLd = Schema::graph((array) ($schema ?? []));
             if (lang !== 'en' && !new RegExp('(^|;\\s*)googtrans=/en/' + lang + '(;|$)').test(document.cookie)) {
                 document.cookie = 'googtrans=/en/' + lang + ';path=/';
             }
+            window.tshLangLabel = {
+                bn: 'বাংলা লোড হচ্ছে…\nLoading Bengali',
+                as: 'অসমীয়া ল’ড হৈ আছে…\nLoading Assamese',
+                en: 'Switching to English…'
+            };
             if (lang !== 'en') {
                 var el = document.documentElement;
+                el.dataset.trLabel = window.tshLangLabel[lang];
                 el.lang = lang;
                 el.dataset.lang = lang;
 
@@ -107,8 +113,10 @@ $jsonLd = Schema::graph((array) ($schema ?? []));
         body { transition: opacity .35s ease; }
         html.tr-wait, html.tr-leave { background: #F3F2F9; }
         html.tr-wait body, html.tr-leave body { opacity: 0; transition-duration: .2s; }
-        html.tr-wait::after, html.tr-leave::after { content: ""; position: fixed; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 3px solid rgba(34, 34, 107, .15); border-top-color: #22226B; animation: tr-spin .7s linear infinite; z-index: 9999; }
+        html.tr-wait::before, html.tr-leave::before { content: attr(data-tr-label); position: fixed; left: 16px; right: 16px; top: calc(50% + 34px); text-align: center; white-space: pre-line; font: 600 15px/1.6 "Noto Sans Bengali", system-ui, sans-serif; color: #22226B; z-index: 9999; animation: tr-fade .4s ease both; }
+        html.tr-wait::after, html.tr-leave::after { content: ""; position: fixed; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 3px solid rgba(34, 34, 107, .15); border-top-color: #22226B; animation: tr-spin .7s linear infinite; z-index: 9999; }
         @keyframes tr-spin { to { transform: rotate(360deg); } }
+        @keyframes tr-fade { from { opacity: 0; transform: translateY(6px); } }
         @media (prefers-reduced-motion: reduce) { body { transition: none; } html.tr-wait::after, html.tr-leave::after { animation-duration: 2s; } }
     </style>
 
