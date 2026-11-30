@@ -633,6 +633,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .fab { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: grid; gap: 10px; }
 .fab a { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 1.45rem; text-decoration: none; box-shadow: 0 12px 26px -10px rgba(0,0,0,.5); }
 .fab .wa { background: #25D366; } .fab .call { background: var(--c2); }
+.fab a { position: relative; isolation: isolate; --sig: 37, 211, 102; }
+.fab a::before, .fab a::after { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: -1; pointer-events: none; border: 2px solid rgba(var(--sig), .75); opacity: 0; animation: fabSignal 4s ease-out infinite; }
+.fab .call::before, .fab .call::after { border-color: color-mix(in srgb, var(--c2) 75%, transparent); }
+.fab a::after { animation-delay: .35s; }
+.fab .call::before { animation-delay: 2s; } .fab .call::after { animation-delay: 2.35s; }
+.fab a i { animation: fabRing 4s ease-in-out infinite; }
+.fab .call i { animation-delay: 2s; }
+@keyframes fabSignal { 0% { transform: scale(1); opacity: .9; } 25% { transform: scale(1.9); opacity: 0; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes fabRing { 0%, 20%, 100% { transform: rotate(0); } 4% { transform: rotate(-14deg); } 8% { transform: rotate(12deg); } 12% { transform: rotate(-8deg); } 16% { transform: rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) { .fab a::before, .fab a::after, .fab a i { animation: none; } }
 
 dialog { border: 0; padding: 0; border-radius: var(--r-xl); max-width: min(560px, calc(100% - 32px)); width: 100%; color: var(--ink); background: #fff; box-shadow: 0 40px 80px -20px rgba(0,0,0,.5); }
 dialog::backdrop { background: color-mix(in srgb, var(--deep) 60%, transparent); backdrop-filter: blur(4px); }
