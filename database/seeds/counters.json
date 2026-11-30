@@ -50,9 +50,9 @@
       "counter_key": "years",
       "icon": "fa-calendar",
       "label": "Years of service",
-      "value": "32",
+      "value": "11",
       "suffix": null,
-      "note": "Since 2019",
+      "note": "Since 2015",
       "scope": "global",
       "department_id": null,
       "sort_order": 4

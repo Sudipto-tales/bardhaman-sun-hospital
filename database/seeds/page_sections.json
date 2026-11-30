@@ -229,7 +229,7 @@
             "sort_order": 1,
             "data": {
                 "title": "Forty beds, one promise",
-                "body": "<p>The hospital opened in 1994 with forty beds and a promise that nobody would be turned away at the door for want of a deposit. Thirty-two years later the promise has not changed; the building has.</p>",
+                "body": "<p>The hospital opened in 2015 with forty beds and a promise that nobody would be turned away at the door for want of a deposit. Eleven years later the promise has not changed; the building has.</p>",
                 "image": "https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1000&auto=format&fit=crop"
             }
         },
@@ -308,38 +308,38 @@
             "enabled": 1,
             "sort_order": 4,
             "data": {
-                "title": "Thirty-two years, one building at a time",
+                "title": "Eleven years, one building at a time",
                 "milestones": [
                     {
-                        "year": "1994",
+                        "year": "2015",
                         "text": "Doors open with 40 beds"
                     },
                     {
-                        "year": "2001",
+                        "year": "2016",
                         "text": "First operating theatre"
                     },
                     {
-                        "year": "2006",
+                        "year": "2017",
                         "text": "Intensive care unit added"
                     },
                     {
-                        "year": "2011",
+                        "year": "2018",
                         "text": "Cath lab commissioned"
                     },
                     {
-                        "year": "2014",
+                        "year": "2019",
                         "text": "Dialysis unit opens"
                     },
                     {
-                        "year": "2017",
+                        "year": "2020",
                         "text": "Maternity block completed"
                     },
                     {
-                        "year": "2019",
+                        "year": "2021",
                         "text": "NABL-standard laboratory"
                     },
                     {
-                        "year": "2021",
+                        "year": "2022",
                         "text": "Neonatal nursery upgraded"
                     },
                     {

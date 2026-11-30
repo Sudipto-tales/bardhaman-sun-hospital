@@ -379,3 +379,8 @@
 .gal__item.img-broken figcaption { opacity: 1; translate: 0 0; }
 .gal__item:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
 @media (max-width: 620px) { .gal { grid-template-columns: 1fr 1fr; gap: 10px; } .gal__item:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; } }
+#goog-gt-tt, .goog-te-balloon-frame, .goog-te-banner-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf { display: none !important; }
+.goog-text-highlight, font[style] { background: none !important; box-shadow: none !important; }
+html[data-lang="bn"] body, html[data-lang="as"] body { font-family: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif; }
+.is-translated .phero h1 { animation: rise .9s var(--ease) .2s both; }
+html[data-lang="bn"] h1, html[data-lang="bn"] h2, html[data-lang="bn"] h3, html[data-lang="as"] h1, html[data-lang="as"] h2, html[data-lang="as"] h3 { font-family: "Bricolage Grotesque", "Noto Sans Bengali", system-ui, sans-serif; letter-spacing: 0; line-height: 1.2; }

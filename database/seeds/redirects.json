@@ -61,7 +61,7 @@
     {
       "public_id": "rdr-007",
       "from_path": "/dental-care",
-      "to_path": "/maxillofacial-surgery",
+      "to_path": "/departments",
       "code": 301,
       "hits": 0,
       "active": 1,
@@ -79,7 +79,7 @@
     {
       "public_id": "rdr-009",
       "from_path": "/nutrition",
-      "to_path": "/dietetics",
+      "to_path": "/departments",
       "code": 301,
       "hits": 0,
       "active": 1,

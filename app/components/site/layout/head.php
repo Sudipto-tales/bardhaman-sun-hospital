@@ -65,16 +65,15 @@ $jsonLd = Schema::graph((array) ($schema ?? []));
                     || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
             } catch (e) { /* private mode — stay on the light default */ }
 
-            /* Language rides on the googtrans cookie because that is what the
-               Google Translate widget reads at init — see initLang() in
-               assets/website.js. Resolving it here rather than in that file
-               matters for one reason: Inter and Sora carry no Bengali glyphs,
-               so the font has to be requested before first paint or the
-               translated page renders in whatever the OS falls back to. */
-            if (/(^|;\s*)googtrans=[^;]*\/bn/.test(document.cookie)) {
+            var m = /(?:^|;\s*)tsh_lang=(en|bn|as)/.exec(document.cookie);
+            var lang = m ? m[1] : 'bn';
+            if (lang !== 'en' && !new RegExp('(^|;\\s*)googtrans=/en/' + lang + '(;|$)').test(document.cookie)) {
+                document.cookie = 'googtrans=/en/' + lang + ';path=/';
+            }
+            if (lang !== 'en') {
                 var el = document.documentElement;
-                el.lang = 'bn';
-                el.dataset.lang = 'bn';
+                el.lang = lang;
+                el.dataset.lang = lang;
 
                 var link = document.createElement('link');
                 link.rel = 'stylesheet';

@@ -34,7 +34,7 @@ function counters_for_scope(string|array $scope, int $limit = 0): array
         $scopes
     );
 
-    return model_rows($raws, 'counters');
+    return counters_live(model_rows($raws, 'counters'));
 }
 
 /** The stat strip on one department page. */
@@ -49,5 +49,25 @@ function counters_for_department(string $slug, int $limit = 0): array
         [$slug]
     );
 
-    return model_rows($raws, 'counters');
+    return counters_live(model_rows($raws, 'counters'));
+}
+
+function counters_live(array $rows): array
+{
+    $since = (int) setting('general', 'establishedYear', 0);
+    $doctors = null;
+
+    return array_map(static function (array $row) use ($since, &$doctors): array {
+        if (($row['key'] ?? '') === 'doctors') {
+            $doctors ??= (int) db_scalar("SELECT COUNT(*) FROM doctors WHERE deleted_at IS NULL AND status = 'published'");
+            if ($doctors > 0) {
+                $row['value'] = (string) $doctors;
+            }
+        }
+        if (($row['key'] ?? '') === 'years' && $since > 1900) {
+            $row['value'] = (string) max(1, (int) date('Y') - $since);
+            $row['note'] = 'Since ' . $since;
+        }
+        return $row;
+    }, $rows);
 }

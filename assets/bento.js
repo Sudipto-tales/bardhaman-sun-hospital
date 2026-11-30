@@ -40,25 +40,29 @@
   const header = $('.header');
   if (header) addEventListener('scroll', () => header.classList.toggle('is-scrolled', scrollY > 40), { passive: true });
 
-  const currentLang = () => (/(^|;\s*)googtrans=[^;]*\/bn/.test(document.cookie) ? 'bn' : 'en');
+  const LANGS = ['en', 'bn', 'as'];
+  const currentLang = () => (/(?:^|;\s*)tsh_lang=(en|bn|as)/.exec(document.cookie) || [0, 'bn'])[1];
   const writeLang = (lang) => {
-    const v = lang === 'bn' ? '/en/bn' : '';
-    const exp = lang === 'bn' ? '' : ';expires=Thu, 01 Jan 1970 00:00:01 GMT';
+    if (!LANGS.includes(lang)) lang = 'en';
+    const year = ';max-age=31536000';
+    document.cookie = `tsh_lang=${lang};path=/${year}`;
+    const v = lang === 'en' ? '' : `/en/${lang}`;
+    const exp = lang === 'en' ? ';expires=Thu, 01 Jan 1970 00:00:01 GMT' : '';
     document.cookie = `googtrans=${v};path=/${exp}`;
     document.cookie = `googtrans=${v};path=/;domain=${location.hostname}${exp}`;
     document.cookie = `googtrans=${v};path=/;domain=.${location.hostname}${exp}`;
   };
-  $$('[data-lang]').forEach((b) => {
+  $$('button[data-lang]').forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.lang === currentLang()));
     b.addEventListener('click', () => { if (b.dataset.lang !== currentLang()) { writeLang(b.dataset.lang); location.reload(); } });
   });
-  if (currentLang() === 'bn') {
+  if (currentLang() !== 'en') {
     $$('a[href^="tel:"], a[href^="mailto:"]').forEach((a) => a.setAttribute('translate', 'no'));
     const mount = document.createElement('div'); mount.id = 'google_translate_element'; document.body.appendChild(mount);
-    window.tshTranslateInit = () => new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'bn', autoDisplay: false }, 'google_translate_element');
+    window.tshTranslateInit = () => new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'bn,as', autoDisplay: false }, 'google_translate_element');
     const s = document.createElement('script');
     s.src = 'https://translate.google.com/translate_a/element.js?cb=tshTranslateInit';
-    s.onerror = () => { writeLang('en'); $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === 'en'))); };
+    s.onerror = () => { writeLang('en'); $$('button[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === 'en'))); };
     document.body.appendChild(s);
   }
 
@@ -112,7 +116,9 @@
     });
   }
 
-  $$('.phero h1').forEach((h) => {
+  const translating = currentLang() !== 'en';
+  document.documentElement.classList.toggle('is-translated', translating);
+  if (!translating) $$('.phero h1').forEach((h) => {
     if (!h.hasAttribute('aria-label')) h.setAttribute('aria-label', h.textContent.trim().replace(/\s+/g, ' '));
     splitChars(h);
   });

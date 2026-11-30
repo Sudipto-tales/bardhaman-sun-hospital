@@ -31,7 +31,7 @@ $street = $site['address'][1] ?? ($site['address'][0] ?? '');
 <?php endforeach; ?>
     </nav>
     <div class="lang" role="group" aria-label="Language" translate="no">
-      <button type="button" data-lang="en">EN</button><button type="button" data-lang="bn">বাং</button>
+      <button type="button" data-lang="bn" title="বাংলা">বাং</button><button type="button" data-lang="en" title="English">EN</button><button type="button" data-lang="as" title="অসমীয়া">অস</button>
     </div>
     <button class="btn btn--grad" data-open="dlg-book"><i class="fa-solid fa-calendar-check"></i><span>Book appointment</span></button>
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i class="fa-solid fa-bars"></i></button>
@@ -46,7 +46,7 @@ $street = $site['address'][1] ?? ($site['address'][0] ?? '');
   <div class="menu__foot">
     <a class="btn btn--grad" href="tel:<?= e($site['emergency']['digits']) ?>" translate="no"><i class="fa-solid fa-truck-medical"></i> <?= e($site['emergency']['number']) ?></a>
     <div class="lang" role="group" aria-label="Language" translate="no">
-      <button type="button" data-lang="en">English</button><button type="button" data-lang="bn">বাংলা</button>
+      <button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="en">English</button><button type="button" data-lang="as">অসমীয়া</button>
     </div>
   </div>
 </nav>
