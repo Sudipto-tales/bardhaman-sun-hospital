@@ -52,18 +52,48 @@
     document.cookie = `googtrans=${v};path=/;domain=${location.hostname}${exp}`;
     document.cookie = `googtrans=${v};path=/;domain=.${location.hostname}${exp}`;
   };
-  $$('button[data-lang]').forEach((b) => {
-    b.setAttribute('aria-pressed', String(b.dataset.lang === currentLang()));
-    b.addEventListener('click', () => { if (b.dataset.lang !== currentLang()) { writeLang(b.dataset.lang); location.reload(); } });
-  });
+  const root = document.documentElement;
+  const markLang = (lang) => $$('button[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  let revealed = !root.classList.contains('tr-wait');
+  const onReveal = [];
+  const reveal = () => {
+    root.classList.remove('tr-wait', 'tr-leave');
+    if (!revealed) { revealed = true; onReveal.splice(0).forEach((fn) => fn()); }
+  };
+  const afterReveal = (fn) => (revealed ? fn() : onReveal.push(fn));
+  const navIsTranslated = () => { const n = $('.header nav'); return !n || /[\u0980-\u09FF]/.test(n.textContent); };
+  const whenTranslated = (cb, awaitChange) => {
+    let done = false, quiet;
+    const check = () => { if (root.classList.contains('translated-ltr') && navIsTranslated()) finish(); };
+    const mo = new MutationObserver(() => { clearTimeout(quiet); quiet = setTimeout(check, 250); });
+    const cap = setTimeout(() => finish(), 4000);
+    function finish() { if (done) return; done = true; mo.disconnect(); clearTimeout(quiet); clearTimeout(cap); cb(); }
+    mo.observe(document.body, { childList: true, characterData: true, subtree: true });
+    if (!awaitChange) quiet = setTimeout(check, 250);
+  };
+  const switchLang = (lang) => {
+    const from = currentLang();
+    if (lang === from) return;
+    writeLang(lang);
+    markLang(lang);
+    root.classList.add('tr-leave');
+    const combo = $('.goog-te-combo');
+    setTimeout(() => {
+      if (from === 'en' || lang === 'en' || !combo || window.tshTranslateFailed) { location.reload(); return; }
+      root.lang = lang; root.dataset.lang = lang;
+      combo.value = lang;
+      combo.dispatchEvent(new Event('change'));
+      whenTranslated(reveal, true);
+    }, 220);
+  };
+  markLang(currentLang());
+  $$('button[data-lang]').forEach((b) => b.addEventListener('click', () => switchLang(b.dataset.lang)));
+  addEventListener('pageshow', (e) => { if (e.persisted) root.classList.remove('tr-leave'); });
   if (currentLang() !== 'en') {
     $$('a[href^="tel:"], a[href^="mailto:"]').forEach((a) => a.setAttribute('translate', 'no'));
-    const mount = document.createElement('div'); mount.id = 'google_translate_element'; document.body.appendChild(mount);
-    window.tshTranslateInit = () => new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'bn,as', autoDisplay: false }, 'google_translate_element');
-    const s = document.createElement('script');
-    s.src = 'https://translate.google.com/translate_a/element.js?cb=tshTranslateInit';
-    s.onerror = () => { writeLang('en'); $$('button[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === 'en'))); };
-    document.body.appendChild(s);
+    if (window.tshTranslateFailed) reveal();
+    else whenTranslated(reveal);
+    setTimeout(reveal, 4000);
   }
 
   const splitChars = (root, start = 0) => {
@@ -102,11 +132,13 @@
       const go = () => { hero.classList.add('is-open'); video.play().catch(() => {}); };
       reduced ? go() : setTimeout(go, 700);
     };
-    if (video.readyState >= 2) playIntro();
-    else {
-      video.addEventListener('loadeddata', playIntro, { once: true });
-      setTimeout(() => { if (!hero.classList.contains('is-open')) playIntro(); }, 2500);
-    }
+    afterReveal(() => {
+      if (video.readyState >= 2) playIntro();
+      else {
+        video.addEventListener('loadeddata', playIntro, { once: true });
+        setTimeout(() => { if (!hero.classList.contains('is-open')) playIntro(); }, 2500);
+      }
+    });
     $('#replay').addEventListener('click', playIntro);
     $('#pause').addEventListener('click', (e) => {
       const b = e.currentTarget, paused = video.paused;

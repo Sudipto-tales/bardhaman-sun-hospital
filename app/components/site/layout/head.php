@@ -79,9 +79,38 @@ $jsonLd = Schema::graph((array) ($schema ?? []));
                 link.rel = 'stylesheet';
                 link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap';
                 document.head.appendChild(link);
+
+                el.classList.add('tr-wait');
+                var show = function () { el.classList.remove('tr-wait'); };
+                setTimeout(show, 4000);
+                window.tshTranslateInit = function () {
+                    var go = function () {
+                        var mount = document.getElementById('google_translate_element');
+                        if (!mount) {
+                            mount = document.createElement('div');
+                            mount.id = 'google_translate_element';
+                            document.body.appendChild(mount);
+                        }
+                        new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'bn,as', autoDisplay: false }, 'google_translate_element');
+                    };
+                    document.body ? go() : document.addEventListener('DOMContentLoaded', go);
+                };
+                var gt = document.createElement('script');
+                gt.async = true;
+                gt.src = 'https://translate.google.com/translate_a/element.js?cb=tshTranslateInit';
+                gt.onerror = function () { window.tshTranslateFailed = true; show(); };
+                document.head.appendChild(gt);
             }
         })();
     </script>
+    <style>
+        body { transition: opacity .35s ease; }
+        html.tr-wait, html.tr-leave { background: #F3F2F9; }
+        html.tr-wait body, html.tr-leave body { opacity: 0; transition-duration: .2s; }
+        html.tr-wait::after, html.tr-leave::after { content: ""; position: fixed; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 3px solid rgba(34, 34, 107, .15); border-top-color: #22226B; animation: tr-spin .7s linear infinite; z-index: 9999; }
+        @keyframes tr-spin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { body { transition: none; } html.tr-wait::after, html.tr-leave::after { animation-duration: 2s; } }
+    </style>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 

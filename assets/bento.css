@@ -614,3 +614,4 @@ body { top: 0 !important; }
 .form__err { color: var(--c2); font-weight: 600; font-size: .9rem; }
 .av img, .av-lg img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .spec__panel .dlg__row { margin-top: 4px; }
+.fa-stomach::before { content: ""; display: inline-block; width: 1em; height: 1em; vertical-align: -.125em; background: currentColor; -webkit-mask: var(--fa-stomach) center / contain no-repeat; mask: var(--fa-stomach) center / contain no-repeat; --fa-stomach: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M168 0h64v76c34-30 90-44 150-36 78 12 120 86 112 184-10 140-110 248-246 256-60 4-104-20-130-56H48C22 424 0 404 0 380s22-44 48-44h112c40 0 92-26 116-70 22-40 8-94-34-104-22-6-38-4-52-12-14-8-22-24-22-42V0z'/%3E%3C/svg%3E"); }
