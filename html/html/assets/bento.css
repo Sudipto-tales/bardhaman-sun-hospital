@@ -640,6 +640,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .fab .call::before { animation-delay: 2s; } .fab .call::after { animation-delay: 2.35s; }
 .fab a i { animation: fabRing 4s ease-in-out infinite; }
 .fab .call i { animation-delay: 2s; }
+.fab a:hover::before, .fab a:focus-visible::before, .fab a:hover::after, .fab a:focus-visible::after { animation: fabSignalLoop 1.2s ease-out infinite; }
+.fab a:hover::after, .fab a:focus-visible::after { animation-delay: .6s; }
+.fab a:hover i, .fab a:focus-visible i { animation: fabRing 1.2s ease-in-out infinite; }
+@keyframes fabSignalLoop { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
 @keyframes fabSignal { 0% { transform: scale(1); opacity: .9; } 25% { transform: scale(1.9); opacity: 0; } 100% { transform: scale(1.9); opacity: 0; } }
 @keyframes fabRing { 0%, 20%, 100% { transform: rotate(0); } 4% { transform: rotate(-14deg); } 8% { transform: rotate(12deg); } 12% { transform: rotate(-8deg); } 16% { transform: rotate(5deg); } }
 @media (prefers-reduced-motion: reduce) { .fab a::before, .fab a::after, .fab a i { animation: none; } }
