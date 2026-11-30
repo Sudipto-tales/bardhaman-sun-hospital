@@ -75,37 +75,52 @@ $jsonLd = Schema::graph((array) ($schema ?? []));
                 as: 'অসমীয়া ল’ড হৈ আছে…\nLoading Assamese',
                 en: 'Switching to English…'
             };
+            var el = document.documentElement;
+            var loading = null;
+            window.tshLoadTranslate = function () {
+                if (loading) return loading;
+                if (!document.querySelector('link[href*="Noto+Sans+Bengali"]')) {
+                    var link = document.createElement('link');
+                    link.rel = 'stylesheet';
+                    link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap';
+                    document.head.appendChild(link);
+                }
+                loading = new Promise(function (resolve, reject) {
+                    window.tshTranslateInit = function () {
+                        var go = function () {
+                            var mount = document.getElementById('google_translate_element');
+                            if (!mount) {
+                                mount = document.createElement('div');
+                                mount.id = 'google_translate_element';
+                                document.body.appendChild(mount);
+                            }
+                            new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'bn,as', autoDisplay: false }, 'google_translate_element');
+                            var tries = 0;
+                            (function wait() {
+                                var combo = document.querySelector('.goog-te-combo');
+                                if (combo) resolve(combo);
+                                else if (++tries > 100) reject(new Error('no combo'));
+                                else setTimeout(wait, 50);
+                            })();
+                        };
+                        document.body ? go() : document.addEventListener('DOMContentLoaded', go);
+                    };
+                    var gt = document.createElement('script');
+                    gt.async = true;
+                    gt.src = 'https://translate.google.com/translate_a/element.js?cb=tshTranslateInit';
+                    gt.onerror = function () { window.tshTranslateFailed = true; reject(new Error('blocked')); };
+                    document.head.appendChild(gt);
+                });
+                return loading;
+            };
             if (lang !== 'en') {
-                var el = document.documentElement;
                 el.dataset.trLabel = window.tshLangLabel[lang];
                 el.lang = lang;
                 el.dataset.lang = lang;
-
-                var link = document.createElement('link');
-                link.rel = 'stylesheet';
-                link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap';
-                document.head.appendChild(link);
-
                 el.classList.add('tr-wait');
                 var show = function () { el.classList.remove('tr-wait'); };
                 setTimeout(show, 4000);
-                window.tshTranslateInit = function () {
-                    var go = function () {
-                        var mount = document.getElementById('google_translate_element');
-                        if (!mount) {
-                            mount = document.createElement('div');
-                            mount.id = 'google_translate_element';
-                            document.body.appendChild(mount);
-                        }
-                        new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'bn,as', autoDisplay: false }, 'google_translate_element');
-                    };
-                    document.body ? go() : document.addEventListener('DOMContentLoaded', go);
-                };
-                var gt = document.createElement('script');
-                gt.async = true;
-                gt.src = 'https://translate.google.com/translate_a/element.js?cb=tshTranslateInit';
-                gt.onerror = function () { window.tshTranslateFailed = true; show(); };
-                document.head.appendChild(gt);
+                window.tshLoadTranslate().catch(show);
             }
         })();
     </script>

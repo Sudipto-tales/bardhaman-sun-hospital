@@ -70,13 +70,23 @@
     $$('.langdd__cur').forEach((c) => { c.textContent = LABEL[lang]; });
   };
   const dd = $('.langdd');
+  let closeDd = () => {};
   if (dd) {
     const btn = $('.langdd__btn', dd), list = $('.langdd__list', dd), items = $$('button', list);
     const setOpen = (open) => {
-      dd.classList.toggle('open', open); list.hidden = !open; btn.setAttribute('aria-expanded', String(open));
-      if (open) (items.find((i) => i.dataset.lang === currentLang()) || items[0]).focus();
+      if (open === !list.hidden && !list.classList.contains('is-closing')) return;
+      dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        list.classList.remove('is-closing'); list.hidden = false;
+        (items.find((i) => i.dataset.lang === currentLang()) || items[0]).focus();
+      } else if (reduced) list.hidden = true;
+      else {
+        list.classList.add('is-closing');
+        list.addEventListener('animationend', () => { if (list.classList.contains('is-closing')) { list.classList.remove('is-closing'); list.hidden = true; } }, { once: true });
+      }
     };
-    btn.addEventListener('click', () => setOpen(list.hidden));
+    closeDd = () => setOpen(false);
+    btn.addEventListener('click', () => setOpen(list.hidden || list.classList.contains('is-closing')));
     document.addEventListener('click', (e) => { if (!dd.contains(e.target)) setOpen(false); });
     dd.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !list.hidden) { setOpen(false); btn.focus(); }
@@ -86,7 +96,6 @@
         items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus();
       }
     });
-    items.forEach((i) => i.addEventListener('click', () => setOpen(false)));
   }
   let revealed = !root.classList.contains('tr-wait');
   const onReveal = [];
@@ -95,39 +104,77 @@
     if (!revealed) { revealed = true; onReveal.splice(0).forEach((fn) => fn()); }
   };
   const afterReveal = (fn) => (revealed ? fn() : onReveal.push(fn));
-  const navIsTranslated = () => { const n = $('.header nav'); return !n || /[\u0980-\u09FF]/.test(n.textContent); };
-  const whenTranslated = (cb, awaitChange) => {
-    let done = false, quiet;
-    const check = () => { if (root.classList.contains('translated-ltr') && navIsTranslated()) finish(); };
+  const navIsTranslated = () => { const n = $('.header nav'); return !n || /[ঀ-৿]/.test(n.textContent); };
+  const whenSettled = (done, cb, awaitChange, cap = 4000) => {
+    let over = false, quiet;
+    const check = () => { if (done()) finish(); };
     const mo = new MutationObserver(() => { clearTimeout(quiet); quiet = setTimeout(check, 250); });
-    const cap = setTimeout(() => finish(), 4000);
-    function finish() { if (done) return; done = true; mo.disconnect(); clearTimeout(quiet); clearTimeout(cap); cb(); }
+    const t = setTimeout(() => finish(), cap);
+    function finish() { if (over) return; over = true; mo.disconnect(); clearTimeout(quiet); clearTimeout(t); cb(); }
     mo.observe(document.body, { childList: true, characterData: true, subtree: true });
     if (!awaitChange) quiet = setTimeout(check, 250);
   };
-  const switchLang = (lang) => {
+  const isTranslated = () => root.classList.contains('translated-ltr') && navIsTranslated();
+  const isOriginal = () => !root.classList.contains('translated-ltr') && !navIsTranslated();
+  const restoreButton = () => {
+    for (const f of $$('iframe.skiptranslate')) {
+      try { const b = f.contentDocument && f.contentDocument.querySelector('[id$=".restore"]'); if (b) return b; } catch { /* cross-origin */ }
+    }
+    return null;
+  };
+  const unsplit = () => $$('.phero h1[data-orig]').forEach((h) => {
+    h.innerHTML = h.dataset.orig; delete h.dataset.orig;
+    if (h.dataset.autoLabel) { h.removeAttribute('aria-label'); delete h.dataset.autoLabel; }
+  });
+  let busy = false;
+  const hardSwitch = (lang) => {
+    root.dataset.trLabel = (window.tshLangLabel || {})[lang] || '';
+    root.classList.remove('tr-busy');
+    root.classList.add('tr-leave');
+    setTimeout(() => location.reload(), 220);
+  };
+  const switchLang = async (lang) => {
     const from = currentLang();
-    if (lang === from) return;
+    if (lang === from || busy) return;
+    busy = true;
     writeLang(lang);
     markLang(lang);
-    root.dataset.trLabel = (window.tshLangLabel || {})[lang] || '';
-    root.classList.add('tr-leave');
-    const combo = $('.goog-te-combo');
-    setTimeout(() => {
-      if (from === 'en' || lang === 'en' || !combo || window.tshTranslateFailed) { location.reload(); return; }
-      root.lang = lang; root.dataset.lang = lang;
-      combo.value = lang;
-      combo.dispatchEvent(new Event('change'));
-      whenTranslated(reveal, true);
-    }, 220);
+    root.classList.add('tr-busy');
+    try {
+      if (lang === 'en') {
+        const restore = restoreButton();
+        if (!restore) throw new Error('no restore');
+        restore.click();
+        await new Promise((r) => whenSettled(isOriginal, r, true));
+        root.lang = 'en'; delete root.dataset.lang;
+      } else {
+        const combo = await window.tshLoadTranslate();
+        unsplit();
+        $$('a[href^="tel:"], a[href^="mailto:"]').forEach((a) => a.setAttribute('translate', 'no'));
+        root.lang = lang; root.dataset.lang = lang;
+        combo.value = lang;
+        combo.dispatchEvent(new Event('change'));
+        await new Promise((r) => whenSettled(isTranslated, r, true, 6000));
+      }
+      writeLang(lang);
+      root.classList.toggle('is-translated', lang !== 'en');
+      root.classList.remove('tr-busy');
+      busy = false;
+    } catch {
+      hardSwitch(lang);
+    }
   };
   markLang(currentLang());
-  $$('button[data-lang]').forEach((b) => b.addEventListener('click', () => switchLang(b.dataset.lang)));
-  addEventListener('pageshow', (e) => { if (e.persisted) root.classList.remove('tr-leave'); });
+  $$('button[data-lang]').forEach((b) => b.addEventListener('click', () => {
+    closeDd();
+    if (menu && menu.contains(b)) setMenu(false);
+    switchLang(b.dataset.lang);
+  }));
+  addEventListener('pageshow', (e) => { if (e.persisted) root.classList.remove('tr-leave', 'tr-busy'); });
   if (currentLang() !== 'en') {
     $$('a[href^="tel:"], a[href^="mailto:"]').forEach((a) => a.setAttribute('translate', 'no'));
     if (window.tshTranslateFailed) reveal();
-    else whenTranslated(reveal);
+    else whenSettled(isTranslated, reveal);
     setTimeout(reveal, 4000);
   }
 
@@ -186,7 +233,8 @@
   const translating = currentLang() !== 'en';
   document.documentElement.classList.toggle('is-translated', translating);
   if (!translating) $$('.phero h1').forEach((h) => {
-    if (!h.hasAttribute('aria-label')) h.setAttribute('aria-label', h.textContent.trim().replace(/\s+/g, ' '));
+    if (!h.hasAttribute('aria-label')) { h.setAttribute('aria-label', h.textContent.trim().replace(/\s+/g, ' ')); h.dataset.autoLabel = '1'; }
+    h.dataset.orig = h.innerHTML;
     splitChars(h);
   });
   requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('is-ready')));
