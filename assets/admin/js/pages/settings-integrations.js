@@ -50,7 +50,7 @@
                         F.repeater({
                             name: 'notifyEnquiryTo', label: 'Notify these addresses of a new enquiry',
                             cols: 1, addLabel: 'Add an address',
-                            fields: [{ key: 'email', placeholder: 'tmh.bdn@gmail.com' }],
+                            fields: [{ key: 'email', placeholder: 'help@thesunhospital.com' }],
                         }),
                     ],
                 })}

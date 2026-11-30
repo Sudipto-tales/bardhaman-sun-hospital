@@ -71,7 +71,7 @@
                                 name: 'emails', cols: 3, min: 1, addLabel: 'Add an address',
                                 fields: [
                                     { key: 'label', label: 'Label', placeholder: 'General' },
-                                    { key: 'address', label: 'Address', placeholder: 'tmh.bdn@gmail.com' },
+                                    { key: 'address', label: 'Address', placeholder: 'help@thesunhospital.com' },
                                     { key: 'showInHeader', type: 'checkbox', label: 'Show in header' },
                                 ],
                             }),

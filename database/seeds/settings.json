@@ -77,7 +77,7 @@
         {
             "group_name": "contact",
             "setting_key": "emails",
-            "value": "[{\"label\":\"General\",\"address\":\"tmh.bdn@gmail.com\",\"showInHeader\":true},{\"label\":\"HR\",\"address\":\"headhrtmh@gmail.com\",\"showInHeader\":false},{\"label\":\"HR (alternate)\",\"address\":\"hr.tmh002@gmail.com\",\"showInHeader\":false}]"
+            "value": "[{\"label\":\"General\",\"address\":\"help@thesunhospital.com\",\"showInHeader\":true}]"
         },
         {
             "group_name": "contact",
@@ -177,17 +177,17 @@
         {
             "group_name": "integrations",
             "setting_key": "smtpHost",
-            "value": "\"smtp.gmail.com\""
+            "value": "\"smtp.hostinger.com\""
         },
         {
             "group_name": "integrations",
             "setting_key": "smtpPort",
-            "value": "587"
+            "value": "465"
         },
         {
             "group_name": "integrations",
             "setting_key": "smtpUser",
-            "value": "\"\""
+            "value": "\"help@thesunhospital.com\""
         },
         {
             "group_name": "integrations",
@@ -202,17 +202,17 @@
         {
             "group_name": "integrations",
             "setting_key": "smtpFromEmail",
-            "value": "\"tmh.bdn@gmail.com\""
+            "value": "\"help@thesunhospital.com\""
         },
         {
             "group_name": "integrations",
             "setting_key": "smtpSecure",
-            "value": "\"tls\""
+            "value": "\"ssl\""
         },
         {
             "group_name": "integrations",
             "setting_key": "notifyEnquiryTo",
-            "value": "[{\"email\":\"tmh.bdn@gmail.com\"}]"
+            "value": "[{\"email\":\"help@thesunhospital.com\"}]"
         },
         {
             "group_name": "integrations",
