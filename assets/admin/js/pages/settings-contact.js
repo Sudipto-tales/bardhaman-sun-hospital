@@ -98,6 +98,23 @@
                     ${F.divider()}
 
                     ${F.section({
+                        title: 'Branches', icon: 'fa-hospital',
+                        sub: 'Listed in the appointment forms and on the contact page. The first branch is selected by default.',
+                        fields: [
+                            F.repeater({
+                                name: 'branches', cols: 3, addLabel: 'Add a branch',
+                                fields: [
+                                    { key: 'name', label: 'Name', placeholder: 'The Sun Hospital (Unit II)' },
+                                    { key: 'address', label: 'Address', placeholder: '43/1 Ramkrishna Road, Khoshbagan' },
+                                    { key: 'map', label: 'Google Maps link', placeholder: 'https://maps.app.goo.gl/…' },
+                                ],
+                            }),
+                        ],
+                    })}
+
+                    ${F.divider()}
+
+                    ${F.section({
                         title: 'Map', icon: 'fa-map',
                         fields: [
                             F.textarea({ name: 'mapEmbed', label: 'Google Maps embed URL', rows: 2,

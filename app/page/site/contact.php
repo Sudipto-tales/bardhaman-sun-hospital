@@ -161,7 +161,7 @@ case 'location': ?>
           <span class="tile__ico"<?= $i === 0 ? '' : ' style="background:var(--c1);color:#fff"' ?>><i class="fa-solid fa-<?= $i === 0 ? 'hospital' : 'house-medical' ?>"></i></span>
           <h3><?= e($b['name']) ?></h3>
           <p<?= $i === 0 ? ' style="opacity:.85"' : ' class="muted"' ?>><?= e($b['address']) ?></p>
-          <a class="btn <?= $i === 0 ? 'btn--white' : 'btn--deep' ?>" href="https://www.google.com/maps/dir/?api=1&amp;destination=<?= e(rawurlencode($b['name'] . ', ' . $b['address'] . ', Bardhaman')) ?>" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Directions</a>
+          <a class="btn <?= $i === 0 ? 'btn--white' : 'btn--deep' ?>" href="<?= e(($b['map'] ?? '') ?: 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($b['name'] . ', ' . $b['address'])) ?>" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Directions</a>
         </article>
 <?php endforeach; ?>
 <?php if ($site['directions'] !== ''): ?>
