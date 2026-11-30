@@ -206,10 +206,11 @@ function site_address_lines(): array
 
 /**
  * The hospital's branches, for the appointment forms and branch cards.
- * `contact.branches` ({name, address, map} rows) overrides the three below;
- * the first one is pre-selected in the forms.
+ * `contact.branches` ({name, address, map, lat, lng} rows) overrides the two
+ * below; the first one is pre-selected in the forms. Branches with a pin
+ * share one map.
  *
- * @return array<int, array{name: string, address: string, map: string}>
+ * @return array<int, array{name: string, address: string, map: string, lat: float, lng: float}>
  */
 function site_branches(): array
 {
@@ -223,13 +224,14 @@ function site_branches(): array
                 'name' => $name,
                 'address' => trim((string) ($row['address'] ?? '')),
                 'map' => trim((string) ($row['map'] ?? '')),
+                'lat' => (float) ($row['lat'] ?? 0),
+                'lng' => (float) ($row['lng'] ?? 0),
             ];
         }
     }
 
     return $rows ?: [
-        ['name' => 'The Sun Hospital (Unit II)', 'address' => '43/1 Ramkrishna Road, Khoshbagan, Bardhaman 713101', 'map' => ''],
-        ['name' => 'The Sun Hospital (Unit I)', 'address' => 'Badshai Road Crossing, 874 G.T. Road, Rupnarayanpur, Bardhaman 713104', 'map' => 'https://maps.app.goo.gl/9Kzx7G35LEHcKH2x5'],
-        ['name' => 'Seba Polyclinic', 'address' => '43 Ramkrishna Road, Khoshbagan, Bardhaman 713101', 'map' => ''],
+        ['name' => 'The Sun Hospital (Unit II)', 'address' => '43/1 Ramkrishna Road, Khoshbagan, Bardhaman 713101', 'map' => '', 'lat' => 23.2448677, 'lng' => 87.8616173],
+        ['name' => 'The Sun Hospital (Unit I)', 'address' => 'Badshai Road Crossing, 874 G.T. Road, Bardhaman 713104', 'map' => 'https://maps.app.goo.gl/9Kzx7G35LEHcKH2x5', 'lat' => 0.0, 'lng' => 0.0],
     ];
 }

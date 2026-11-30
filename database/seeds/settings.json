@@ -67,7 +67,7 @@
         {
             "group_name": "contact",
             "setting_key": "phones",
-            "value": "[{\"label\":\"Reception (Unit II)\",\"number\":\"+91 62973 93583\",\"isPrimary\":true,\"showInHeader\":true,\"showInDock\":false},{\"label\":\"Reception (Unit I)\",\"number\":\"+91 83730 95422\",\"isPrimary\":false,\"showInHeader\":false,\"showInDock\":false},{\"label\":\"Emergency\",\"number\":\"+91 94341 88262\",\"isPrimary\":false,\"showInHeader\":false,\"showInDock\":true},{\"label\":\"Emergency (alternate)\",\"number\":\"+91 83730 95419\",\"isPrimary\":false,\"showInHeader\":false,\"showInDock\":false},{\"label\":\"Seba Polyclinic\",\"number\":\"+91 93323 24714\",\"isPrimary\":false,\"showInHeader\":false,\"showInDock\":false},{\"label\":\"Seba Polyclinic (appointments)\",\"number\":\"+91 96358 86822\",\"isPrimary\":false,\"showInHeader\":false,\"showInDock\":false}]"
+            "value": "[{\"label\":\"Reception (Unit II)\",\"number\":\"+91 62973 93583\",\"isPrimary\":true,\"showInHeader\":true,\"showInDock\":false},{\"label\":\"Reception (Unit I)\",\"number\":\"+91 83730 95422\",\"isPrimary\":false,\"showInHeader\":false,\"showInDock\":false},{\"label\":\"Emergency\",\"number\":\"+91 94341 88262\",\"isPrimary\":false,\"showInHeader\":false,\"showInDock\":true},{\"label\":\"Emergency (alternate)\",\"number\":\"+91 83730 95419\",\"isPrimary\":false,\"showInHeader\":false,\"showInDock\":false},{\"label\":\"Diagnostics & Pathology (Unit II)\",\"number\":\"+91 93323 24714\",\"isPrimary\":false,\"showInHeader\":false,\"showInDock\":false},{\"label\":\"Doctor appointments (Unit II)\",\"number\":\"+91 96358 86822\",\"isPrimary\":false,\"showInHeader\":false,\"showInDock\":false}]"
         },
         {
             "group_name": "contact",
@@ -117,22 +117,22 @@
         {
             "group_name": "contact",
             "setting_key": "mapLat",
-            "value": "23.2599"
+            "value": "23.2448677"
         },
         {
             "group_name": "contact",
             "setting_key": "mapLng",
-            "value": "87.8615"
+            "value": "87.8616173"
         },
         {
             "group_name": "contact",
             "setting_key": "directions",
-            "value": "\"Unit II is on Ramkrishna Road, Khoshbagan, near Bhutikhana More, with Seba Polyclinic next door at No. 43. Unit I is at Badshai Road Crossing on G.T. Road, Rupnarayanpur.\""
+            "value": "\"Unit II is on Ramkrishna Road, Khoshbagan, near Bhutikhana More. Unit I is at Badshai Road Crossing on G.T. Road.\""
         },
         {
             "group_name": "contact",
             "setting_key": "branches",
-            "value": "[{\"name\":\"The Sun Hospital (Unit II)\",\"address\":\"43/1 Ramkrishna Road, Khoshbagan, Bardhaman 713101\",\"map\":\"\"},{\"name\":\"The Sun Hospital (Unit I)\",\"address\":\"Badshai Road Crossing, 874 G.T. Road, Rupnarayanpur, Bardhaman 713104\",\"map\":\"https://maps.app.goo.gl/9Kzx7G35LEHcKH2x5\"},{\"name\":\"Seba Polyclinic\",\"address\":\"43 Ramkrishna Road, Khoshbagan, Bardhaman 713101\",\"map\":\"\"}]"
+            "value": "[{\"name\":\"The Sun Hospital (Unit II)\",\"address\":\"43/1 Ramkrishna Road, Khoshbagan, Bardhaman 713101\",\"map\":\"\",\"lat\":23.2448677,\"lng\":87.8616173},{\"name\":\"The Sun Hospital (Unit I)\",\"address\":\"Badshai Road Crossing, 874 G.T. Road, Bardhaman 713104\",\"map\":\"https://maps.app.goo.gl/9Kzx7G35LEHcKH2x5\",\"lat\":\"\",\"lng\":\"\"}]"
         },
         {
             "group_name": "contact",

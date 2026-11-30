@@ -725,4 +725,32 @@
       .catch(() => fail(`Could not reach the server — please call ${DATA.reception}.`))
       .finally(() => { btn.disabled = false; });
   }));
+
+  const LEAFLET = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/';
+  const loadLeaflet = () => loadLeaflet.p || (loadLeaflet.p = new Promise((ok, no) => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = `${LEAFLET}leaflet.min.css`;
+    document.head.append(css);
+    const js = document.createElement('script');
+    js.src = `${LEAFLET}leaflet.min.js`; js.onload = () => ok(window.L); js.onerror = no;
+    document.head.append(js);
+  }));
+  const drawMap = (el) => loadLeaflet().then((L) => {
+    const pins = JSON.parse(el.dataset.branchMap);
+    const map = L.map(el, { scrollWheelZoom: false, attributionControl: true });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
+    const markers = pins.map((p, i) => L.marker([p.lat, p.lng], {
+      title: p.name,
+      icon: L.divIcon({ className: '', html: `<span class="bmap__pin${i ? ' bmap__pin--alt' : ''}"><i class="fa-solid fa-hospital"></i></span>`, iconSize: [38, 38], iconAnchor: [19, 38], popupAnchor: [0, -34] }),
+    }).addTo(map).bindTooltip(esc(p.name.replace(/^The Sun Hospital\s*/, '').replace(/[()]/g, '') || p.name), { permanent: true, direction: 'top', offset: [0, -36], className: 'bmap__tag' })
+      .bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.address)}<br><a href="${esc(p.href)}" target="_blank" rel="noopener">Directions</a>`));
+    map.fitBounds(L.featureGroup(markers).getBounds(), { padding: [48, 48], maxZoom: 16 });
+  }).catch(() => { el.innerHTML = `<p class="bmap__err">Map could not load.</p>`; });
+  const maps = $$('[data-branch-map]');
+  if (maps.length) {
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); drawMap(e.target); } }), { rootMargin: '300px' });
+      maps.forEach((m) => io.observe(m));
+    } else maps.forEach(drawMap);
+  }
 })();

@@ -514,7 +514,14 @@ html.tr-busy body::before { content: ""; position: fixed; top: 0; left: 0; heigh
 .emg__steps span { opacity: .95; font-size: .93rem; }
 .emg__call { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .emg__map { border-radius: var(--r-lg); overflow: hidden; background: #fff; color: var(--ink); display: flex; flex-direction: column; min-height: 380px; position: relative; }
-.emg__map iframe { width: 100%; flex: 1; border: 0; min-height: 280px; }
+.emg__map iframe, .emg__map .bmap { width: 100%; flex: 1; border: 0; min-height: 280px; }
+.bmap { position: relative; z-index: 0; background: var(--bg-2, #eef2f6); }
+.map-tile .bmap { position: absolute; inset: 0; }
+.bmap__pin { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--c1); border: 3px solid #fff; box-shadow: 0 6px 16px -4px rgba(0,0,0,.45); }
+.bmap__pin i { transform: rotate(45deg); color: #fff; font-size: 15px; }
+.bmap__pin--alt { background: var(--c2); }
+.bmap__tag { font-weight: 700; font-size: .8rem; border-radius: 8px; padding: 2px 8px; }
+.bmap__err { padding: 24px; color: var(--ink-2); }
 .emg__map p { padding: 16px 18px; font-size: .93rem; display: flex; gap: 10px; }
 .emg__map p i { color: var(--c2); margin-top: 4px; }
 

@@ -99,14 +99,16 @@
 
                     ${F.section({
                         title: 'Branches', icon: 'fa-hospital',
-                        sub: 'Listed in the appointment forms and on the contact page. The first branch is selected by default.',
+                        sub: 'Listed in the appointment forms and on the contact page. The first branch is selected by default. Branches with latitude and longitude appear together on the map — in Google Maps, right-click the building and click the numbers to copy them.',
                         fields: [
                             F.repeater({
-                                name: 'branches', cols: 3, addLabel: 'Add a branch',
+                                name: 'branches', cols: 5, addLabel: 'Add a branch',
                                 fields: [
                                     { key: 'name', label: 'Name', placeholder: 'The Sun Hospital (Unit II)' },
                                     { key: 'address', label: 'Address', placeholder: '43/1 Ramkrishna Road, Khoshbagan' },
                                     { key: 'map', label: 'Google Maps link', placeholder: 'https://maps.app.goo.gl/…' },
+                                    { key: 'lat', type: 'number', step: 'any', label: 'Latitude', placeholder: '23.2448' },
+                                    { key: 'lng', type: 'number', step: 'any', label: 'Longitude', placeholder: '87.8616' },
                                 ],
                             }),
                         ],

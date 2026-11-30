@@ -433,7 +433,7 @@ $formHidden = static function () use ($csrf): void { ?>
         </div>
       </div>
       <div class="emg__map">
-        <iframe title="Map to <?= e($site['name']) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=<?= e(rawurlencode($mapQuery)) ?>&amp;z=16&amp;output=embed"></iframe>
+<?php App::render('site/bento/branch-map', ['branches' => $branches, 'mapQuery' => $mapQuery, 'title' => 'Map to ' . $site['name']]); ?>
         <p><i class="fa-solid fa-location-dot"></i><span><?= e(implode(', ', array_slice($site['address'], 1)) ?: implode(', ', $site['address'])) ?><?= $site['directions'] !== '' ? '. ' . e($site['directions']) : '' ?></span></p>
       </div>
     </div>

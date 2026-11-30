@@ -17,13 +17,13 @@
       "speciality": "Cardiologist",
       "registration_no": null,
       "languages": [],
-      "bio": "Cardiologist. Consults at The Sun Hospital Unit II and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman. Seba Polyclinic: Saturday, once weekly (time not printed).",
+      "bio": "Cardiologist. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman. Unit II: Saturday, once weekly (time not printed).",
       "schedule": [
         {
           "day": "Sat",
           "from": "",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -66,13 +66,13 @@
       "speciality": "Cardiologist",
       "registration_no": null,
       "languages": [],
-      "bio": "Cardiologist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Cardiologist. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Mon",
           "from": "08:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -94,19 +94,19 @@
       "speciality": "Cardiologist",
       "registration_no": null,
       "languages": [],
-      "bio": "Cardiologist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Cardiologist. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Tue",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Thu",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -128,49 +128,49 @@
       "speciality": "Gynaecologist & Obstetrician",
       "registration_no": null,
       "languages": [],
-      "bio": "Gynaecologist & Obstetrician. Consults at The Sun Hospital Unit II and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Gynaecologist & Obstetrician. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Mon",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Tue",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Wed",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Thu",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Fri",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sat",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sun",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -192,49 +192,49 @@
       "speciality": "Gynaecologist & Obstetrician",
       "registration_no": null,
       "languages": [],
-      "bio": "Gynaecologist & Obstetrician. Consults at The Sun Hospital Unit II and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Gynaecologist & Obstetrician. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Mon",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Tue",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Wed",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Thu",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Fri",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sat",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sun",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -256,49 +256,49 @@
       "speciality": "Gynaecologist & Obstetrician",
       "registration_no": null,
       "languages": [],
-      "bio": "Gynaecologist & Obstetrician. Consults at The Sun Hospital Unit II and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Gynaecologist & Obstetrician. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Mon",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Tue",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Wed",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Thu",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Fri",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sat",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sun",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -320,31 +320,31 @@
       "speciality": "Gynaecologist & Obstetrician",
       "registration_no": null,
       "languages": [],
-      "bio": "Gynaecologist & Obstetrician. Consults at The Sun Hospital Unit II and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Gynaecologist & Obstetrician. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Sun",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Mon",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Tue",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Wed",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -408,13 +408,13 @@
       "speciality": "Physician & Kidney Specialist",
       "registration_no": null,
       "languages": [],
-      "bio": "Physician & Kidney Specialist. Consults at The Sun Hospital Unit II and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Physician & Kidney Specialist. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Mon",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -436,13 +436,13 @@
       "speciality": "Nephrologist",
       "registration_no": null,
       "languages": [],
-      "bio": "Nephrologist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Nephrologist. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Wed",
           "from": "12:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -464,37 +464,37 @@
       "speciality": "Consultant Physician",
       "registration_no": null,
       "languages": [],
-      "bio": "Consultant Physician — Diabetes, Thyroid & Critical Care. Consults at The Sun Hospital Unit II and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Consultant Physician — Diabetes, Thyroid & Critical Care. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Mon",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Tue",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Fri",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sat",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sun",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -558,49 +558,49 @@
       "speciality": "Consultant Physician",
       "registration_no": null,
       "languages": [],
-      "bio": "Consultant Physician. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Consultant Physician. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Mon",
           "from": "11:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Tue",
           "from": "11:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Wed",
           "from": "11:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Thu",
           "from": "11:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Fri",
           "from": "11:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sat",
           "from": "11:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sun",
           "from": "11:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -622,13 +622,13 @@
       "speciality": "General Physician",
       "registration_no": null,
       "languages": [],
-      "bio": "General Physician. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman. Thursday evening (time not printed).",
+      "bio": "General Physician. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman. Thursday evening (time not printed).",
       "schedule": [
         {
           "day": "Thu",
           "from": "",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -650,7 +650,7 @@
       "speciality": "Physician",
       "registration_no": null,
       "languages": [],
-      "bio": "Physician — Medicine, Chest & Critical Care. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman. No consultation time printed.",
+      "bio": "Physician — Medicine, Chest & Critical Care. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman. No consultation time printed.",
       "schedule": [],
       "consultation_fee": null,
       "rating": null,
@@ -671,43 +671,43 @@
       "speciality": "Diabetes & Chest Specialist",
       "registration_no": null,
       "languages": [],
-      "bio": "Diabetes & Chest Specialist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman. Daily except Saturday (time not printed).",
+      "bio": "Diabetes & Chest Specialist. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman. Daily except Saturday (time not printed).",
       "schedule": [
         {
           "day": "Mon",
           "from": "",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Tue",
           "from": "",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Wed",
           "from": "",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Thu",
           "from": "",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Fri",
           "from": "",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sun",
           "from": "",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -729,13 +729,13 @@
       "speciality": "Chest Physician",
       "registration_no": null,
       "languages": [],
-      "bio": "Chest Physician. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Chest Physician. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Wed",
           "from": "08:30",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -757,7 +757,7 @@
       "speciality": "Endocrinologist",
       "registration_no": null,
       "languages": [],
-      "bio": "Endocrinologist — Diabetes, Thyroid & Hormone. Consults at The Sun Hospital Unit II and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman. Seba Polyclinic: once a month — call 96358 86822 for the date.",
+      "bio": "Endocrinologist — Diabetes, Thyroid & Hormone. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman. Unit II: once a month — call 96358 86822 for the date.",
       "schedule": [],
       "consultation_fee": null,
       "rating": null,
@@ -820,13 +820,13 @@
       "speciality": "Neurosurgeon",
       "registration_no": null,
       "languages": [],
-      "bio": "Neurosurgeon. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman. Sunday (time not printed).",
+      "bio": "Neurosurgeon. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman. Sunday (time not printed).",
       "schedule": [
         {
           "day": "Sun",
           "from": "",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -848,7 +848,7 @@
       "speciality": "Neurologist",
       "registration_no": null,
       "languages": [],
-      "bio": "Neurologist — Brain, Nerve & Spine. Consults at The Sun Hospital Unit II and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman. Seba Polyclinic: several sessions a week — exact days not legible.",
+      "bio": "Neurologist — Brain, Nerve & Spine. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman. Unit II: several sessions a week — exact days not legible.",
       "schedule": [],
       "consultation_fee": null,
       "rating": null,
@@ -869,13 +869,13 @@
       "speciality": "Neurologist",
       "registration_no": null,
       "languages": [],
-      "bio": "Neurologist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Neurologist. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Sun",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -897,13 +897,13 @@
       "speciality": "Neurologist",
       "registration_no": null,
       "languages": [],
-      "bio": "Neurologist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Neurologist. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Thu",
           "from": "14:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -925,7 +925,7 @@
       "speciality": "Neurologist",
       "registration_no": null,
       "languages": [],
-      "bio": "Neurologist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman. Once a month — call 96358 86822 for the date.",
+      "bio": "Neurologist. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman. Once a month — call 96358 86822 for the date.",
       "schedule": [],
       "consultation_fee": null,
       "rating": null,
@@ -946,25 +946,25 @@
       "speciality": "Neuropsychiatrist",
       "registration_no": null,
       "languages": [],
-      "bio": "Neuropsychiatrist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Neuropsychiatrist. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Wed",
           "from": "11:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Thu",
           "from": "11:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sun",
           "from": "11:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -1028,7 +1028,7 @@
       "speciality": "Rheumatologist",
       "registration_no": null,
       "languages": [],
-      "bio": "Rheumatologist — Bone & Joint Pain. Consults at The Sun Hospital Unit II and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman. Seba Polyclinic: once a month — call 96358 86822 for the date.",
+      "bio": "Rheumatologist — Bone & Joint Pain. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman. Unit II: once a month — call 96358 86822 for the date.",
       "schedule": [],
       "consultation_fee": null,
       "rating": null,
@@ -1049,19 +1049,19 @@
       "speciality": "Dermatologist",
       "registration_no": null,
       "languages": [],
-      "bio": "Dermatologist. Consults at The Sun Hospital Unit II and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Dermatologist. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Fri",
           "from": "11:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sun",
           "from": "11:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -1083,43 +1083,43 @@
       "speciality": "Dermatologist",
       "registration_no": null,
       "languages": [],
-      "bio": "Dermatologist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Dermatologist. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Mon",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Tue",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Thu",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Fri",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sat",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sun",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -1141,37 +1141,37 @@
       "speciality": "Dermatologist",
       "registration_no": null,
       "languages": [],
-      "bio": "Dermatologist — Skin & Venereal Diseases. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Dermatologist — Skin & Venereal Diseases. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Mon",
           "from": "09:30",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Tue",
           "from": "09:30",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Wed",
           "from": "09:30",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Fri",
           "from": "09:30",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sat",
           "from": "09:30",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -1214,7 +1214,7 @@
       "speciality": "Oncologist",
       "registration_no": null,
       "languages": [],
-      "bio": "Oncologist — Chemotherapy & Radiation. Consults at The Sun Hospital Unit II and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman. No consultation time printed.",
+      "bio": "Oncologist — Chemotherapy & Radiation. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman. No consultation time printed.",
       "schedule": [],
       "consultation_fee": null,
       "rating": null,
@@ -1235,13 +1235,13 @@
       "speciality": "Gastroenterologist",
       "registration_no": null,
       "languages": [],
-      "bio": "Gastroenterologist — Stomach & Liver. Consults at The Sun Hospital Unit II and Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Gastroenterologist — Stomach & Liver. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Fri",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -1263,13 +1263,13 @@
       "speciality": "Gastroenterologist",
       "registration_no": null,
       "languages": [],
-      "bio": "Gastroenterologist. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Gastroenterologist. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Sat",
           "from": "12:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -1396,37 +1396,37 @@
       "speciality": "Paediatrician",
       "registration_no": null,
       "languages": [],
-      "bio": "Paediatrician. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "Paediatrician. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Wed",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Thu",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Fri",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sat",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sun",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -1469,91 +1469,91 @@
       "speciality": "ENT Surgeon",
       "registration_no": null,
       "languages": [],
-      "bio": "ENT Surgeon. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "ENT Surgeon. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Mon",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Tue",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Wed",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Thu",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Fri",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sat",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sun",
           "from": "10:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Mon",
           "from": "13:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Tue",
           "from": "13:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Wed",
           "from": "13:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Thu",
           "from": "13:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Fri",
           "from": "13:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sat",
           "from": "13:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sun",
           "from": "13:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -1575,31 +1575,31 @@
       "speciality": "ENT Surgeon",
       "registration_no": null,
       "languages": [],
-      "bio": "ENT Surgeon. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "ENT Surgeon. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Tue",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Wed",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Thu",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Fri",
           "from": "09:00",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -1621,13 +1621,13 @@
       "speciality": "ENT Surgeon",
       "registration_no": null,
       "languages": [],
-      "bio": "ENT Surgeon. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman.",
+      "bio": "ENT Surgeon. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman.",
       "schedule": [
         {
           "day": "Thu",
           "from": "10:30",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
@@ -1649,25 +1649,25 @@
       "speciality": "ENT Surgeon",
       "registration_no": null,
       "languages": [],
-      "bio": "ENT Surgeon. Consults at Seba Polyclinic, Ramkrishna Road, Khoshbagan, Bardhaman. Time not printed.",
+      "bio": "ENT Surgeon. Consults at The Sun Hospital Unit II, Ramkrishna Road, Khoshbagan, Bardhaman. Time not printed.",
       "schedule": [
         {
           "day": "Sat",
           "from": "",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Sun",
           "from": "",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         },
         {
           "day": "Wed",
           "from": "",
           "to": "",
-          "location": "Seba Polyclinic · 43 Ramkrishna Road"
+          "location": "The Sun Hospital Unit II · 43/1 Ramkrishna Road"
         }
       ],
       "consultation_fee": null,
