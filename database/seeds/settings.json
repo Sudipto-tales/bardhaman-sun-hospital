@@ -147,12 +147,12 @@
         {
             "group_name": "social",
             "setting_key": "languages",
-            "value": "[{\"code\":\"en\",\"label\":\"English\",\"enabled\":true},{\"code\":\"bn\",\"label\":\"বাংলা\",\"enabled\":true},{\"code\":\"hi\",\"label\":\"हिन्दी\",\"enabled\":false}]"
+            "value": "[{\"code\": \"en\", \"label\": \"English\", \"enabled\": true}, {\"code\": \"bn\", \"label\": \"বাংলা\", \"enabled\": true}, {\"code\": \"hi\", \"label\": \"हिन्दी\", \"enabled\": false}, {\"code\": \"as\", \"label\": \"অসমীয়া\", \"enabled\": true}]"
         },
         {
             "group_name": "social",
             "setting_key": "defaultLanguage",
-            "value": "\"en\""
+            "value": "\"bn\""
         },
         {
             "group_name": "integrations",

@@ -494,7 +494,7 @@ final class Schema
                 'telephone' => $number,
                 'contactType' => trim((string) (is_array($row) ? ($row['label'] ?? '') : '')) ?: 'reception',
                 'areaServed' => 'IN',
-                'availableLanguage' => ['English', 'Bengali', 'Hindi'],
+                'availableLanguage' => ['English', 'Bengali', 'Hindi', 'Assamese'],
             ]);
         }
 
