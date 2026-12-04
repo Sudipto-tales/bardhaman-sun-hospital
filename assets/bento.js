@@ -308,6 +308,16 @@
     });
   }
 
+  const org = $('#org-chart');
+  if (org && !reduced && 'IntersectionObserver' in window) {
+    org.classList.add('is-armed');
+    const orgIO = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); orgIO.unobserve(e.target);
+    }), { rootMargin: '0px 0px -10% 0px' });
+    org.querySelectorAll('[data-org]').forEach((el) => orgIO.observe(el));
+  }
+
   const grid = $('#spec-grid'), panel = $('#spec-panel');
   if (grid && panel) {
     grid.innerHTML = DATA.departments.map((d, i) => {

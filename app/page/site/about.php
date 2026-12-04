@@ -3,6 +3,7 @@ $heading = static fn (array $section, string $fallback): string => trim((string)
 $url = static fn (string $path = ''): string => e(base_url($path));
 $tones = ['tile--grad', 'tile--deep', 'tile--c3', 'tile--c4', 'tile--c2', 'tile--c1'];
 $since = $site['since'];
+$orgShown = false;
 
 App::render('site/bento/banner', [
     'crumb' => [['label' => 'About us']],
@@ -153,6 +154,8 @@ case 'in-practice': ?>
 <?php break;
 
 case 'careers-cta':
+    App::render('site/bento/org-chart');
+    $orgShown = true;
     App::render('site/bento/cta', [
         'id' => 'careers',
         'eyebrow' => 'Careers',
@@ -168,6 +171,10 @@ case 'careers-cta':
     break;
 endswitch;
 endforeach;
+
+if (!$orgShown) {
+    App::render('site/bento/org-chart');
+}
 
 if ($facilities): ?>
 <section class="sec" id="inside">
