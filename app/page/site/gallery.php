@@ -12,10 +12,10 @@ foreach ($items as $it) {
 App::render('site/bento/banner', [
     'crumb' => [['label' => 'Gallery']],
     'eyebrow' => 'Photos & video',
-    'title' => 'Inside <strong>The Sun</strong>',
+    'title' => 'Inside <strong>Sun Hospital</strong>',
     'lead' => 'The wards, theatres and laboratory as they really look — photographed and filmed on site, not from a stock library.',
     'image' => $cover ?: $bannerImage,
-    'imageAlt' => 'Inside The Sun Hospital',
+    'imageAlt' => 'Inside Sun Hospital',
     'actions' => array_filter([
         ['href' => '#gallery', 'label' => 'Browse the gallery', 'icon' => 'fa-images'],
         $channel !== '' ? ['href' => $channel, 'label' => 'YouTube channel', 'icon' => 'fa-play'] : null,

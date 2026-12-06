@@ -13,7 +13,7 @@ class ContactController extends SiteController
         $this->page('contact', [
             'head' => $this->seoHead('page', 'contact', [
                 'title' => 'Contact & Appointments, Bardhaman',
-                'description' => 'Book an appointment, ask a question, or come straight in to The Sun '
+                'description' => 'Book an appointment, ask a question, or come straight in to Sun '
                     . 'Hospital, Bardhaman (Burdwan). Emergency and ambulance lines staffed 24/7.',
                 'schema' => [$this->crumbs(['Contact' => 'contact'])],
             ]),

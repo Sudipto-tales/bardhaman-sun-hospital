@@ -48,8 +48,8 @@ $formHidden = static function () use ($csrf): void { ?>
   </div>
   <div class="wrap hero__inner">
     <p class="hero__welcome"><?= $T('hero', 'welcome') ?></p>
-    <h1 class="hero__name" aria-label="<?= e($site['name']) ?>" translate="no">
-      <span class="w" data-split>The</span> <span class="w sun" data-split>Sun</span><br><span class="w" data-split>Hospital</span>
+    <h1 class="hero__name" aria-label="<?= e($site['label']) ?>" translate="no">
+      <span class="w sun" data-split>Sun</span><br><span class="w" data-split>Hospital</span>
     </h1>
     <p class="hero__place"><?= e(strtr((string) $S('hero', 'lead'), ['{beds}' => $stat('beds', '204'), '{doctors}' => $doctorCount])) ?></p>
     <div class="hero__actions">
@@ -433,7 +433,7 @@ $formHidden = static function () use ($csrf): void { ?>
         </div>
       </div>
       <div class="emg__map">
-<?php App::render('site/bento/branch-map', ['branches' => $branches, 'mapQuery' => $mapQuery, 'title' => 'Map to ' . $site['name']]); ?>
+<?php App::render('site/bento/branch-map', ['branches' => $branches, 'mapQuery' => $mapQuery, 'title' => 'Map to ' . $site['label']]); ?>
         <p><i class="fa-solid fa-location-dot"></i><span><?= e(implode(', ', array_slice($site['address'], 1)) ?: implode(', ', $site['address'])) ?><?= $site['directions'] !== '' ? '. ' . e($site['directions']) : '' ?></span></p>
       </div>
     </div>

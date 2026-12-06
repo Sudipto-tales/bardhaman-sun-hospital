@@ -11,7 +11,7 @@ App::render('site/bento/banner', [
     'title' => 'Everything you need, <strong>on one campus</strong>',
     'lead' => 'Emergency, theatre, intensive care, laboratory, imaging and pharmacy inside the same building — so a patient never leaves the premises to get what they need.',
     'image' => $bannerImage,
-    'imageAlt' => 'The Sun Hospital building',
+    'imageAlt' => 'Sun Hospital building',
     'badge' => ['value' => '24×7', 'label' => 'emergency & pharmacy'],
     'actions' => [
         ['href' => base_url('contact') . '#book', 'label' => 'Plan your visit', 'icon' => 'fa-calendar-check'],

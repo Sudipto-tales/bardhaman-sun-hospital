@@ -13,7 +13,7 @@ class AboutController extends SiteController
         $this->page('about', [
             'head' => $this->seoHead('page', 'about', [
                 'title' => 'About Us',
-                'description' => 'The Sun Hospital — beds, specialities and decades of care '
+                'description' => 'Sun Hospital — beds, specialities and decades of care '
                     . 'for Bardhaman (Burdwan) and the districts around it.',
                 'schema' => [$this->crumbs(['About Us' => 'about'])],
             ]),

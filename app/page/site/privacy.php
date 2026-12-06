@@ -10,7 +10,7 @@
  */
 ?>
 <?php
-$who = '<strong>' . e($site['name']) . '</strong>, ' . e(implode(', ', array_slice($site['address'], 1) ?: $site['address']));
+$who = '<strong>' . e($site['label']) . '</strong>, ' . e(implode(', ', array_slice($site['address'], 1) ?: $site['address']));
 App::render('site/bento/banner', [
     'crumb' => [['label' => 'Privacy policy']],
     'eyebrow' => 'Your data',

@@ -258,7 +258,7 @@
 
                     <!-- ---- SEO ---- -->
                     <div class="tab-panel" id="tab-seo" role="tabpanel" hidden>
-                        ${F.seo({ titlePlaceholder: 'Cardiology & Heart Care — The Sun Hospital' })}
+                        ${F.seo({ titlePlaceholder: 'Cardiology & Heart Care — Sun Hospital' })}
                     </div>
 
                     ${F.bar()}

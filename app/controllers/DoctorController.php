@@ -13,7 +13,7 @@ class DoctorController extends SiteController
         $this->page('doctors', [
             'head' => $this->seoHead('page', 'doctors', [
                 'title' => 'Our Doctors — Consultants in Bardhaman',
-                'description' => 'Find a consultant at The Sun Hospital, Bardhaman (Burdwan) — search by speciality '
+                'description' => 'Find a consultant at Sun Hospital, Bardhaman (Burdwan) — search by speciality '
                     . 'or OPD day and request an appointment online.',
                 'schema' => [$this->crumbs(['Doctors' => 'doctors'])],
             ]),

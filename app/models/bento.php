@@ -162,12 +162,12 @@ function bento_home_sections(): array
             'ghostLabel' => 'Find a doctor',
         ]],
         'today' => ['Today at the hospital', [
-            'title' => 'Today at The Sun',
+            'title' => 'Today at Sun Hospital',
             'lead' => 'What’s open right now, and what to expect if you come in today.',
         ]],
         'about' => ['About & mission', [
             'title' => 'A big hospital that still feels local',
-            'body' => 'The Sun Hospital brings specialist care to Bardhaman, so families don’t have to travel to Kolkata for heart surgery, a spine operation or a high-risk delivery.',
+            'body' => 'Sun Hospital brings specialist care to Bardhaman, so families don’t have to travel to Kolkata for heart surgery, a spine operation or a high-risk delivery.',
             'mission' => [
                 ['text' => 'To provide hope, care & cure.'],
                 ['text' => 'To provide high quality, cost-effective healthcare to all.'],

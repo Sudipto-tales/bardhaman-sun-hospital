@@ -37,8 +37,8 @@ class GalleryPageController extends SiteController
 
         $this->page('gallery', [
             'head' => $this->seoHead('page', 'gallery', [
-                'title' => 'Gallery — Photos & Video from The Sun Hospital',
-                'description' => 'Inside the wards, theatres and laboratory at The Sun Hospital, '
+                'title' => 'Gallery — Photos & Video from Sun Hospital',
+                'description' => 'Inside the wards, theatres and laboratory at Sun Hospital, '
                     . 'Bardhaman (Burdwan) — photographs, video and talks from our consultants.',
                 'schema' => [$this->crumbs(['Gallery' => 'gallery'])],
             ]),

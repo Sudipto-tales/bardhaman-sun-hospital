@@ -6,7 +6,7 @@
  * Props
  *   title        string  Page title; the site name is appended.
  *   titleFull    string  Overrides the above outright (the home page has no
- *                        "— The Sun Hospital" suffix, it *is* the name).
+ *                        "— Sun Hospital" suffix, it *is* the name).
  *   description  string
  *   keywords     string
  *   siteName     string
@@ -23,7 +23,7 @@
  *   theme        string  Server default when the visitor has no stored choice.
  */
 
-$siteName = $siteName ?? 'The Sun Hospital';
+$siteName = $siteName ?? site_label();
 /* website-layers.css imports website.css (legacy layer) then website-design.css
    (tshdesign layer) so the design sheet wins every shared-class conflict while
    the PHP-only components keep their legacy styles. pages.css stays unlayered

@@ -11,7 +11,7 @@ App::render('site/bento/banner', [
     'title' => 'Build your career <strong>close to home</strong>',
     'lead' => 'Consultant, nursing, technician and support roles — with funded training, rosters published a month ahead and promotion from inside first.',
     'image' => $bannerImage,
-    'imageAlt' => 'The team at The Sun Hospital',
+    'imageAlt' => 'The team at Sun Hospital',
     'actions' => array_filter([
         ['href' => '#openings', 'label' => 'See open roles', 'icon' => 'fa-briefcase'],
         $careersEmail !== '' ? ['href' => 'mailto:' . $careersEmail, 'label' => 'Email HR', 'icon' => 'fa-envelope'] : null,
@@ -34,7 +34,7 @@ case 'why-us':
 <?php endif; ?>
       </article>
       <div class="intro__side">
-        <figure class="tile t-photo" style="margin:0;min-height:260px"><img src="<?= e($introImage) ?>" alt="A consultation at The Sun Hospital" loading="lazy"></figure>
+        <figure class="tile t-photo" style="margin:0;min-height:260px"><img src="<?= e($introImage) ?>" alt="A consultation at Sun Hospital" loading="lazy"></figure>
         <article class="tile tile--c3"><span class="tile__big" data-count="<?= count($jobs) ?>"><?= count($jobs) ?></span><span class="tile__label">roles open right now</span></article>
       </div>
     </div>

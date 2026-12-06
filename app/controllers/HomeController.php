@@ -12,9 +12,9 @@ class HomeController extends SiteController
 
         $this->page('home', [
             'head' => $this->seoHead('page', 'home', [
-                'titleFull' => e((string) setting('general', 'name', 'The Sun Hospital'))
+                'titleFull' => e(site_label())
                     . ' &mdash; Multispeciality Hospital in Bardhaman',
-                'description' => 'The Sun Hospital, Bardhaman — 24×7 emergency, intensive care, '
+                'description' => 'Sun Hospital, Bardhaman — 24×7 emergency, intensive care, '
                     . count($departments) . ' specialities and same-day lab reports.',
                 'schema' => [Schema::faqPage($faqs, Schema::siteUrl())],
             ]),

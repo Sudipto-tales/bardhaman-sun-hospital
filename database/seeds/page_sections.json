@@ -31,7 +31,7 @@
             "enabled": 1,
             "sort_order": 2,
             "data": {
-                "title": "Today at The Sun",
+                "title": "Today at Sun Hospital",
                 "lead": "What’s open right now, and what to expect if you come in today."
             }
         },
@@ -43,7 +43,7 @@
             "sort_order": 3,
             "data": {
                 "title": "A big hospital that still feels local",
-                "body": "The Sun Hospital brings specialist care to Bardhaman, so families don’t have to travel to Kolkata for heart surgery, a spine operation or a high-risk delivery.",
+                "body": "Sun Hospital brings specialist care to Bardhaman, so families don’t have to travel to Kolkata for heart surgery, a spine operation or a high-risk delivery.",
                 "mission": [
                     {
                         "text": "To provide hope, care & cure."

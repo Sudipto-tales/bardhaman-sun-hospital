@@ -27,7 +27,7 @@ class CareersController extends SiteController
                 'title' => 'Careers',
                 'schema' => [$this->crumbs(['Careers' => 'careers'])],
                 'description' => 'Consultant, nursing, technician and administrative roles at '
-                    . 'The Sun Hospital — funded training, honest rosters, internal-first promotion.',
+                    . 'Sun Hospital — funded training, honest rosters, internal-first promotion.',
             ]),
 
             'sections' => $sections,

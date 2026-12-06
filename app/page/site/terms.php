@@ -10,7 +10,7 @@
  */
 ?>
 <?php
-$who = '<strong>' . e($site['name']) . '</strong>, ' . e(implode(', ', array_slice($site['address'], 1) ?: $site['address']));
+$who = '<strong>' . e($site['label']) . '</strong>, ' . e(implode(', ', array_slice($site['address'], 1) ?: $site['address']));
 App::render('site/bento/banner', [
     'crumb' => [['label' => 'Terms & conditions']],
     'eyebrow' => 'The small print',
@@ -89,7 +89,7 @@ App::render('site/bento/banner', [
             'id' => 'content',
             'title' => 'Content and trademarks',
             'body' => [
-                'The text, photographs, layout and the hospital\'s name and logo belong to The Sun Hospital or to the people who licensed them to us.',
+                'The text, photographs, layout and the hospital\'s name and logo belong to Sun Hospital or to the people who licensed them to us.',
                 'You may read, print and share pages for your own non-commercial use, with the source named. You may not republish, sell, or use our name or logo to suggest an association that does not exist.',
             ],
         ],

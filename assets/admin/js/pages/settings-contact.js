@@ -104,7 +104,7 @@
                             F.repeater({
                                 name: 'branches', cols: 5, addLabel: 'Add a branch',
                                 fields: [
-                                    { key: 'name', label: 'Name', placeholder: 'The Sun Hospital (Unit II)' },
+                                    { key: 'name', label: 'Name', placeholder: 'Sun Hospital (Unit II)' },
                                     { key: 'address', label: 'Address', placeholder: '43/1 Ramkrishna Road, Khoshbagan' },
                                     { key: 'map', label: 'Google Maps link', placeholder: 'https://maps.app.goo.gl/…' },
                                     { key: 'lat', type: 'number', step: 'any', label: 'Latitude', placeholder: '23.2448' },

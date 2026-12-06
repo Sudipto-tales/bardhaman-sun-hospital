@@ -752,7 +752,7 @@
     const markers = pins.map((p, i) => L.marker([p.lat, p.lng], {
       title: p.name,
       icon: L.divIcon({ className: '', html: `<span class="bmap__pin${i ? ' bmap__pin--alt' : ''}"><i class="fa-solid fa-hospital"></i></span>`, iconSize: [38, 38], iconAnchor: [19, 38], popupAnchor: [0, -34] }),
-    }).addTo(map).bindTooltip(esc(p.name.replace(/^The Sun Hospital\s*/, '').replace(/[()]/g, '') || p.name), { permanent: true, direction: 'top', offset: [0, -36], className: 'bmap__tag' })
+    }).addTo(map).bindTooltip(esc(p.name.replace(/^(The )?Sun Hospital\s*/, '').replace(/[()]/g, '') || p.name), { permanent: true, direction: 'top', offset: [0, -36], className: 'bmap__tag' })
       .bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.address)}<br><a href="${esc(p.href)}" target="_blank" rel="noopener">Directions</a>`));
     map.fitBounds(L.featureGroup(markers).getBounds(), { padding: [48, 48], maxZoom: 16 });
   }).catch(() => { el.innerHTML = `<p class="bmap__err">Map could not load.</p>`; });

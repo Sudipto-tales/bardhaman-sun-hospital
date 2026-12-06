@@ -7,11 +7,11 @@ $orgShown = false;
 
 App::render('site/bento/banner', [
     'crumb' => [['label' => 'About us']],
-    'eyebrow' => 'About The Sun',
+    'eyebrow' => 'About Sun Hospital',
     'title' => 'Specialist care, <strong>close to home</strong>',
     'lead' => 'A multispeciality hospital in Bardhaman, so families don’t have to travel to Kolkata for heart surgery, a spine operation or a high-risk delivery.',
     'image' => $bannerImage,
-    'imageAlt' => 'Inside The Sun Hospital',
+    'imageAlt' => 'Inside Sun Hospital',
     'badge' => $since !== '' ? ['value' => 'Since ' . $since, 'label' => 'caring for Bardhaman'] : null,
     'actions' => [
         ['href' => base_url('departments'), 'label' => 'Explore departments', 'icon' => 'fa-stethoscope'],
@@ -37,7 +37,7 @@ case 'story': ?>
           <a class="btn btn--line" href="<?= $url('contact') ?>">Visit us</a>
         </div>
       </article>
-      <figure class="tile t-photo intro__img"><img src="<?= e($storyImage) ?>" alt="The Sun Hospital building" loading="lazy"><figcaption><i class="fa-solid fa-location-dot"></i> <?= e(implode(', ', array_slice($site['address'], 1)) ?: implode(', ', $site['address'])) ?></figcaption></figure>
+      <figure class="tile t-photo intro__img"><img src="<?= e($storyImage) ?>" alt="Sun Hospital building" loading="lazy"><figcaption><i class="fa-solid fa-location-dot"></i> <?= e(implode(', ', array_slice($site['address'], 1)) ?: implode(', ', $site['address'])) ?></figcaption></figure>
     </div>
     <div class="bento" style="margin-top:var(--gap);grid-auto-rows:auto">
       <div class="tile tile--sun s3 m-half"><span class="tile__big" data-count="<?= (int) $deptCount ?>"><?= (int) $deptCount ?></span><span class="tile__label">Specialities under one roof</span></div>
@@ -121,7 +121,7 @@ case 'in-practice': ?>
     <div class="sec-head"><div><span class="eyebrow">In practice</span><h2><?= e($heading($section, 'What families tell us')) ?></h2></div><a class="btn btn--line" href="<?= $url('contact') ?>">Share your experience</a></div>
     <div class="bento" style="grid-auto-rows:minmax(150px,auto)">
 <?php if (!empty($practice['photoA'])): ?>
-      <figure class="tile t-photo s4 r2" style="margin:0"><img src="<?= e(site_url((string) $practice['photoA'])) ?>" alt="A consultation at The Sun Hospital" loading="lazy"></figure>
+      <figure class="tile t-photo s4 r2" style="margin:0"><img src="<?= e(site_url((string) $practice['photoA'])) ?>" alt="A consultation at Sun Hospital" loading="lazy"></figure>
 <?php endif; ?>
 <?php $score = $reviews['score'] ?? ($practice['rating'] ?? ''); if ($score !== ''): ?>
       <div class="gsum s4 r2" style="grid-column:span 4">

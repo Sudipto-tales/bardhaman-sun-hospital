@@ -14,14 +14,14 @@ class FacilityController extends SiteController
             'head' => $this->seoHead('page', 'facilities', [
                 'title' => 'Facilities — ICU, Theatres & Lab in Bardhaman',
                 'description' => 'Emergency, intensive care, modular theatres, laboratory, imaging, pharmacy '
-                    . 'and ambulance services at The Sun Hospital, Bardhaman (Burdwan).',
+                    . 'and ambulance services at Sun Hospital, Bardhaman (Burdwan).',
                 'schema' => [$this->crumbs(['Facilities' => 'facilities'])],
             ]),
             'facilities' => facilities_published(),
             'counters' => counters_for_scope('global', 4) ?: counters_for_scope('home', 4),
             'bannerImage' => media_url('teresa-hospital-1.png', $this->defaultImage()),
             'introImage' => media_url('theatre.jpg', $this->defaultImage()),
-            'introImageAlt' => media_alt('theatre.jpg', 'A modular operating theatre at The Sun Hospital'),
+            'introImageAlt' => media_alt('theatre.jpg', 'A modular operating theatre at Sun Hospital'),
             'labDiagnostics' => department_by_slug('pathology') !== null,
         ]);
     }

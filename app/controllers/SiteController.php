@@ -70,6 +70,7 @@ abstract class SiteController extends BaseController
 
         return $this->site = [
             'name' => (string) setting('general', 'name', 'The Sun Hospital'),
+            'label' => site_label(),
             'logo' => site_url((string) setting('general', 'logo', ''), base_url('assets/logo-tsh.png')),
             'since' => (string) setting('general', 'establishedYear', ''),
             'regNo' => (string) setting('general', 'registrationNo', ''),
@@ -208,7 +209,7 @@ abstract class SiteController extends BaseController
         $seo = settings_group('seo');
 
         $head = array_merge([
-            'siteName' => (string) setting('general', 'name', 'The Sun Hospital'),
+            'siteName' => site_label(),
             'description' => (string) ($seo['defaultDescription'] ?? ''),
             'keywords' => (string) ($seo['defaultKeywords'] ?? ''),
             'ogImage' => (string) ($seo['defaultOgImage'] ?? ''),

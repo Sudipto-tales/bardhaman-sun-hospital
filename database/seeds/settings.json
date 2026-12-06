@@ -92,7 +92,7 @@
         {
             "group_name": "contact",
             "setting_key": "addressLines",
-            "value": "[{\"line\":\"The Sun Hospital (Unit II)\"},{\"line\":\"43/1 Ramkrishna Road, Khoshbagan\"}]"
+            "value": "[{\"line\":\"Sun Hospital (Unit II)\"},{\"line\":\"43/1 Ramkrishna Road, Khoshbagan\"}]"
         },
         {
             "group_name": "contact",
@@ -132,7 +132,7 @@
         {
             "group_name": "contact",
             "setting_key": "branches",
-            "value": "[{\"name\":\"The Sun Hospital (Unit II)\",\"address\":\"43/1 Ramkrishna Road, Khoshbagan, Bardhaman 713101\",\"map\":\"\",\"lat\":23.2448677,\"lng\":87.8616173},{\"name\":\"The Sun Hospital (Unit I)\",\"address\":\"Badshai Road Crossing, 874 G.T. Road, Bardhaman 713104\",\"map\":\"https://maps.app.goo.gl/9Kzx7G35LEHcKH2x5\",\"lat\":\"\",\"lng\":\"\"}]"
+            "value": "[{\"name\":\"Sun Hospital (Unit II)\",\"address\":\"43/1 Ramkrishna Road, Khoshbagan, Bardhaman 713101\",\"map\":\"\",\"lat\":23.2448677,\"lng\":87.8616173},{\"name\":\"Sun Hospital (Unit I)\",\"address\":\"Badshai Road Crossing, 874 G.T. Road, Bardhaman 713104\",\"map\":\"https://maps.app.goo.gl/9Kzx7G35LEHcKH2x5\",\"lat\":\"\",\"lng\":\"\"}]"
         },
         {
             "group_name": "contact",
@@ -397,12 +397,12 @@
         {
             "group_name": "seo",
             "setting_key": "titlePattern",
-            "value": "\"%page% — The Sun Hospital\""
+            "value": "\"%page% — Sun Hospital\""
         },
         {
             "group_name": "seo",
             "setting_key": "defaultDescription",
-            "value": "\"The Sun Hospital \\u2014 a multispeciality hospital and nursing home in Bardhaman (Burdwan), West Bengal. Expert doctors, 24/7 emergency and a same-day laboratory.\""
+            "value": "\"Sun Hospital \\u2014 a multispeciality hospital and nursing home in Bardhaman (Burdwan), West Bengal. Expert doctors, 24/7 emergency and a same-day laboratory.\""
         },
         {
             "group_name": "seo",
@@ -432,7 +432,7 @@
         {
             "group_name": "seo",
             "setting_key": "defaultKeywords",
-            "value": "\"best hospital in Bardhaman, best nursing home in Bardhaman, hospital in Burdwan, nursing home in Burdwan, multispeciality hospital Bardhaman, 24x7 emergency hospital Bardhaman, best doctors in Bardhaman, ICU and critical care Bardhaman, maternity hospital Burdwan, cardiology hospital Bardhaman, pathology lab Bardhaman, The Sun Hospital\""
+            "value": "\"best hospital in Bardhaman, best nursing home in Bardhaman, hospital in Burdwan, nursing home in Burdwan, multispeciality hospital Bardhaman, 24x7 emergency hospital Bardhaman, best doctors in Bardhaman, ICU and critical care Bardhaman, maternity hospital Burdwan, cardiology hospital Bardhaman, pathology lab Bardhaman, Sun Hospital\""
         },
         {
             "group_name": "seo",

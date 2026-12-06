@@ -152,8 +152,8 @@ case 'location': ?>
     <div class="sec-head"><div><span class="eyebrow">Location</span><h2><?= e($heading($section, 'Find us')) ?></h2></div><a class="btn btn--grad" href="https://www.google.com/maps/dir/?api=1&amp;destination=<?= e(rawurlencode($mapQuery)) ?>" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Get directions</a></div>
     <div class="bento" style="grid-auto-rows:auto">
       <div class="tile map-tile s8">
-<?php App::render('site/bento/branch-map', ['branches' => $site['branches'], 'mapQuery' => $mapQuery, 'title' => 'Map to ' . $site['name']]); ?>
-        <div class="map-tile__card"><b><i class="fa-solid fa-location-dot" style="color:var(--c2)"></i> <?= e($site['address'][0] ?? $site['name']) ?></b><p><?= e(implode(', ', array_slice($site['address'], 1))) ?></p></div>
+<?php App::render('site/bento/branch-map', ['branches' => $site['branches'], 'mapQuery' => $mapQuery, 'title' => 'Map to ' . $site['label']]); ?>
+        <div class="map-tile__card"><b><i class="fa-solid fa-location-dot" style="color:var(--c2)"></i> <?= e($site['address'][0] ?? $site['label']) ?></b><p><?= e(implode(', ', array_slice($site['address'], 1))) ?></p></div>
       </div>
       <div class="s4" style="display:grid;gap:var(--gap)">
 <?php foreach ($site['branches'] ?: [['name' => $site['name'], 'address' => implode(', ', $site['address'])]] as $i => $b): ?>

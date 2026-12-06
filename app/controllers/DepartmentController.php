@@ -17,7 +17,7 @@ class DepartmentController extends SiteController
         $this->page('departments', [
             'head' => $this->seoHead('page', 'departments', [
                 'title' => 'Departments — Multispeciality Care in Bardhaman',
-                'description' => 'Every speciality at The Sun Hospital, Bardhaman (Burdwan) — '
+                'description' => 'Every speciality at Sun Hospital, Bardhaman (Burdwan) — '
                     . 'and the consultants behind each one.',
                 'schema' => [$this->crumbs(['Departments' => 'departments'])],
             ]),

@@ -27,7 +27,7 @@ App::render('site/bento/banner', [
     'tone' => $tone,
     'icon' => $d['icon'] ?: 'fa-hospital',
     'image' => (string) ($d['banner'] ?? ''),
-    'imageAlt' => $name . ' at The Sun Hospital',
+    'imageAlt' => $name . ' at Sun Hospital',
     'chips' => bento_list((array) ($d['chips'] ?? [])),
     'actions' => [
         ['open' => 'dlg-book', 'pick' => $d['id'], 'label' => 'Book in ' . $short, 'icon' => 'fa-calendar-check', 'style' => 'btn--white'],

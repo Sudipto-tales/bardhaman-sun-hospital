@@ -15,7 +15,7 @@ class LegalController extends SiteController
             'head' => $this->seoHead('page', 'terms', [
                 'title' => 'Terms & Conditions',
                 'description' => 'The terms this website is offered under, and what it does and does not '
-                    . 'promise, at The Sun Hospital, Bardhaman.',
+                    . 'promise, at Sun Hospital, Bardhaman.',
                 'schema' => [$this->crumbs(['Terms & Conditions' => 'terms'])],
             ]),
             'bannerImage' => media_url('reception.jpg', $this->defaultImage()),
@@ -27,7 +27,7 @@ class LegalController extends SiteController
         $this->page('privacy', [
             'head' => $this->seoHead('page', 'privacy', [
                 'title' => 'Privacy Policy',
-                'description' => 'What The Sun Hospital collects through this website, why, '
+                'description' => 'What Sun Hospital collects through this website, why, '
                     . 'how long it is kept and how to have it corrected or erased.',
                 'schema' => [$this->crumbs(['Privacy Policy' => 'privacy'])],
             ]),

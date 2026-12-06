@@ -27,7 +27,7 @@ class BlogController extends SiteController
         $this->page('blog', [
             'head' => $this->seoHead('page', 'blog', [
                 'title' => 'Blog',
-                'description' => 'Health writing by the consultants of The Sun Hospital, Bardhaman — '
+                'description' => 'Health writing by the consultants of Sun Hospital, Bardhaman — '
                     . 'written or reviewed in the clinic, not syndicated.',
                 'schema' => [$this->crumbs(['Blog' => 'blog'])],
             ]),

@@ -196,7 +196,7 @@
             ${keys.map((k) => SECTIONS[k]()).join('')}
 
             <article class="card mt-6">
-                ${F.seo({ optional: true, titlePlaceholder: 'The Sun Hospital — Multispeciality Hospital in Bardhaman' })}
+                ${F.seo({ optional: true, titlePlaceholder: 'Sun Hospital — Multispeciality Hospital in Bardhaman' })}
                 ${F.bar({ singleSave: true, saveLabel: 'Save home page' })}
             </article>
         </form>`;

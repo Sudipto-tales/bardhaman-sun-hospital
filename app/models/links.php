@@ -231,7 +231,7 @@ function site_branches(): array
     }
 
     return $rows ?: [
-        ['name' => 'The Sun Hospital (Unit II)', 'address' => '43/1 Ramkrishna Road, Khoshbagan, Bardhaman 713101', 'map' => '', 'lat' => 23.2448677, 'lng' => 87.8616173],
-        ['name' => 'The Sun Hospital (Unit I)', 'address' => 'Badshai Road Crossing, 874 G.T. Road, Bardhaman 713104', 'map' => 'https://maps.app.goo.gl/9Kzx7G35LEHcKH2x5', 'lat' => 0.0, 'lng' => 0.0],
+        ['name' => 'Sun Hospital (Unit II)', 'address' => '43/1 Ramkrishna Road, Khoshbagan, Bardhaman 713101', 'map' => '', 'lat' => 23.2448677, 'lng' => 87.8616173],
+        ['name' => 'Sun Hospital (Unit I)', 'address' => 'Badshai Road Crossing, 874 G.T. Road, Bardhaman 713104', 'map' => 'https://maps.app.goo.gl/9Kzx7G35LEHcKH2x5', 'lat' => 0.0, 'lng' => 0.0],
     ];
 }

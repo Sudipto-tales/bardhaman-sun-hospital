@@ -71,3 +71,9 @@ function setting_value(mixed $raw): mixed
 
     return json_last_error() === JSON_ERROR_NONE ? $decoded : $raw;
 }
+
+/** The hospital's name as page text uses it: the stored name without its leading "The". */
+function site_label(): string
+{
+    return preg_replace('/^the\s+/i', '', (string) setting('general', 'name', 'The Sun Hospital'));
+}

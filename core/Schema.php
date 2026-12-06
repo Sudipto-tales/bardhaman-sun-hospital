@@ -68,7 +68,7 @@ final class Schema
      */
     public static function organisation(): array
     {
-        $name = (string) setting('general', 'name', 'The Sun Hospital');
+        $name = site_label();
         $phone = site_primary_phone();
         $email = site_primary_email();
         $logo = site_url((string) setting('general', 'logo', ''), base_url('assets/logo-tsh.png'));
@@ -139,7 +139,7 @@ final class Schema
             '@type' => 'WebSite',
             '@id' => self::id('website'),
             'url' => self::siteUrl(),
-            'name' => (string) setting('general', 'name', 'The Sun Hospital'),
+            'name' => site_label(),
             'inLanguage' => 'en-IN',
             'publisher' => ['@id' => self::id('organisation')],
             'creator' => [
