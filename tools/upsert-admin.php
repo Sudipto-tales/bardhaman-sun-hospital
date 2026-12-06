@@ -19,10 +19,24 @@ $db = $db === '' ? "$root/database/database.sqlite" : ($db[0] === '/' ? $db : "$
 if (!is_file($db)) { fwrite(STDERR, "No database at $db\n"); exit(1); }
 
 $pdo = new PDO("sqlite:$db", null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-$role = $pdo->query("SELECT id FROM roles WHERE public_id = 'role-super' AND deleted_at IS NULL")->fetchColumn();
-if (!$role) { fwrite(STDERR, "Super Admin role not found\n"); exit(1); }
-
 $now = date('Y-m-d H:i:s');
+
+foreach ($pdo->query('SELECT id, public_id, name, deleted_at FROM roles ORDER BY id') as $r) {
+    echo "role #{$r['id']} {$r['public_id']} \"{$r['name']}\"" . ($r['deleted_at'] ? ' (deleted)' : '') . "\n";
+}
+
+$role = $pdo->query("SELECT id FROM roles WHERE public_id = 'role-super'")->fetchColumn();
+if ($role) {
+    $pdo->prepare('UPDATE roles SET deleted_at = NULL WHERE id = ?')->execute([$role]);
+} else {
+    $all = json_encode(array_fill_keys(['content', 'pages', 'careers', 'growth', 'system'], ['view', 'create', 'edit', 'delete', 'publish']));
+    $pdo->prepare("INSERT INTO roles (public_id, name, description, permissions, sort_order, created_at, updated_at)
+        VALUES ('role-super', 'Super Admin', 'Everything, including users and settings.', ?, 0, ?, ?)")
+        ->execute([$all, $now, $now]);
+    $role = $pdo->lastInsertId();
+    echo "Created the Super Admin role\n";
+}
+
 $hash = password_hash($password, PASSWORD_BCRYPT);
 $id = $pdo->prepare('SELECT id FROM users WHERE lower(email) = ?');
 $id->execute([$email]);
