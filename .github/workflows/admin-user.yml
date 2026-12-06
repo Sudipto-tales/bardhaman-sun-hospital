@@ -1,0 +1,58 @@
+name: Create or reset admin
+
+on:
+  workflow_dispatch:
+    inputs:
+      email:
+        description: Admin email
+        required: true
+      name:
+        description: Display name
+        required: false
+        default: Administrator
+
+jobs:
+  admin:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_PORT: ${{ secrets.SSH_PORT || '65002' }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+      PHP_BIN: ${{ vars.PHP_BIN || 'php' }}
+      ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+      EMAIL: ${{ inputs.email }}
+      NAME: ${{ inputs.name }}
+
+    steps:
+      - name: Check secrets
+        run: |
+          [ -n "$ADMIN_PASSWORD" ] || { echo "::error::Repository secret ADMIN_PASSWORD is not set"; exit 1; }
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          cat > ~/.ssh/config <<EOF
+          Host deploy
+            HostName $SSH_HOST
+            Port $SSH_PORT
+            User $SSH_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+          EOF
+
+      - name: Back up the live database
+        run: |
+          ssh deploy "cd '$DEPLOY_PATH' && mkdir -p database/backups && cp database/database.sqlite database/backups/\$(date +%Y%m%d-%H%M%S)-admin.sqlite"
+
+      - name: Create or reset the admin
+        run: |
+          printf '%s' "$ADMIN_PASSWORD" | ssh deploy "cd '$DEPLOY_PATH' && $PHP_BIN tools/upsert-admin.php $(printf '%q' "$EMAIL") $(printf '%q' "$NAME")"
+
+      - name: Clean up
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
