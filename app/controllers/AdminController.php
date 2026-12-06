@@ -214,28 +214,14 @@ class AdminController extends SiteController
     }
 
     /**
-     * The sign-in screen's chrome: the site's head, and nothing between it and
-     * the form.
-     *
-     * The forty-one screens behind the login use `app/components/admin/`, which
-     * is the panel's own chrome — its stylesheets, its sidebar, its scripts.
-     * The login has none of those: there is no session to render a sidebar for
-     * and no page script to load, so it borrows the site's head instead and is
-     * the one screen the scaffolder does not know about.
-     *
-     * SiteController::page() is the wrong wrapper for it too — it renders the
-     * public header, the department mega menu, the pre-footer and both popups,
-     * none of which belong on a sign-in form. This takes the one part that
-     * does. `site/layout/scripts` is deliberately not rendered either: it loads
-     * GSAP, Lenis and website.js, all of which exist to animate markup that is
-     * not here.
+     * The sign-in screen's chrome: the panel's own head, without the sidebar
+     * and topbar a session would fill. Not the site's head — that one loads
+     * Google Translate and the public stylesheets, which translated the form
+     * and left it unstyled.
      */
     private function shell(string $body, array $data): void
     {
-        $head = array_merge($this->head(), $data['head'] ?? []);
-        $head['noindex'] = true;
-
-        App::render('site/layout/head', $head);
+        App::render('admin/head', ['title' => $data['head']['title'] ?? '', 'page' => 'login']);
 
         echo "\n    <main id=\"top\" class=\"adm-shell\">\n";
         render_view('/app/page/' . $body . '.php', $data + [

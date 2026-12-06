@@ -3619,3 +3619,113 @@ body.is-file-drag .dropzone {
     height: 15px;
     accent-color: var(--brand-red);
 }
+
+/* ---------------------------------------------------------
+   Sign-in
+   --------------------------------------------------------- */
+.adm-shell {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: var(--s8) var(--s5);
+    background: var(--bg);
+}
+
+.adm-auth {
+    width: 100%;
+    max-width: 420px;
+}
+
+.adm-auth__card {
+    display: grid;
+    gap: var(--s4);
+    padding: var(--s8) var(--s6);
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    box-shadow: var(--overlay-shadow);
+}
+
+.adm-auth__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s3);
+    font-family: var(--font-head);
+    font-weight: 700;
+    color: var(--text-dark);
+    text-decoration: none;
+}
+
+.adm-auth__brand img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.adm-auth__card h1 {
+    margin: var(--s2) 0 0;
+    font-family: var(--font-head);
+    font-size: var(--fs-display);
+    color: var(--text-dark);
+}
+
+.adm-auth__lead {
+    margin: 0;
+    color: var(--text-mid);
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+}
+
+.adm-field {
+    display: grid;
+    gap: 6px;
+}
+
+.adm-field span {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text-mid);
+}
+
+.adm-field input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-xs);
+    background: var(--surface);
+    color: var(--text-dark);
+    font: inherit;
+}
+
+.adm-field input:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+.adm-check {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    font-size: var(--fs-sm);
+    color: var(--text-mid);
+}
+
+.adm-auth__submit {
+    justify-content: center;
+}
+
+.adm-auth__note {
+    margin: 0;
+    color: var(--bad);
+    font-size: var(--fs-sm);
+}
+
+.adm-auth__back {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    text-decoration: none;
+}
+
+.adm-auth__back:hover {
+    color: var(--brand-red);
+}

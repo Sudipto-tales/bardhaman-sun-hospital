@@ -44,7 +44,7 @@
                     <input type="checkbox" name="remember" value="1"> Keep me signed in on this device
                 </label>
 
-                <button type="submit" class="btn-primary adm-auth__submit">
+                <button type="submit" class="btn btn--primary btn--block adm-auth__submit">
                     <i class="fa-solid fa-right-to-bracket"></i> Sign in
                 </button>
 
