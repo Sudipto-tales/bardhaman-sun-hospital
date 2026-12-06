@@ -3567,3 +3567,55 @@ body.is-file-drag .dropzone {
 }
 
 .fa-stomach::before { content: ""; display: inline-block; width: 1em; height: 1em; vertical-align: -.125em; background: currentColor; -webkit-mask: var(--fa-stomach) center / contain no-repeat; mask: var(--fa-stomach) center / contain no-repeat; --fa-stomach: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M168 0h64v76c34-30 90-44 150-36 78 12 120 86 112 184-10 140-110 248-246 256-60 4-104-20-130-56H48C22 424 0 404 0 380s22-44 48-44h112c40 0 92-26 116-70 22-40 8-94-34-104-22-6-38-4-52-12-14-8-22-24-22-42V0z'/%3E%3C/svg%3E"); }
+
+.access-pages {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--s4);
+}
+
+.access-group {
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: var(--s3) var(--s4);
+    margin: 0;
+}
+
+.access-group legend {
+    padding: 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--text-mid);
+}
+
+.access-group legend label,
+.access-page {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.access-page {
+    padding: 5px 0;
+    font-size: var(--fs-sm);
+    color: var(--text-dark);
+}
+
+.access-page i {
+    width: 16px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.access-page.is-off {
+    opacity: .5;
+}
+
+.access-pages input[type='checkbox'] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--brand-red);
+}

@@ -63,18 +63,23 @@
 
         can(module, verb = 'view') {
             if (module === 'account') return !!session.CURRENT_ID;
-            if (module === 'system') return session.isSuper(session.currentSync());
+            if (session.isSuper(session.currentSync())) return true;
             return (session.permissions()[module] || []).includes(verb);
         },
 
         canScreen(screen, verb = 'view') {
             const module = (identity().screenModules || {})[screen];
-            return !!module && session.can(module, verb);
+            if (!module) return false;
+            const allowed = identity().screens;
+            if (Array.isArray(allowed) && !allowed.includes(screen)) return false;
+            return session.can(module, verb);
         },
 
         canResource(resource, verb = 'view') {
             const module = (identity().resourceModules || {})[resource];
-            return !!module && session.can(module, verb);
+            if (!module || !session.can(module, verb)) return false;
+            if (session.isSuper(session.currentSync())) return true;
+            return !['users', 'roles'].includes(resource);
         },
 
         current() {

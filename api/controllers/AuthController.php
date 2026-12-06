@@ -151,6 +151,7 @@ class AuthController extends ApiController
             ],
             'permissions' => Permissions::effective($user),
             'screenModules' => Permissions::SCREENS,
+            'screens' => Permissions::screens(),
             'resourceModules' => Permissions::RESOURCES,
             'landingScreen' => Permissions::landing(),
             'careersEmail' => $careersEmail,

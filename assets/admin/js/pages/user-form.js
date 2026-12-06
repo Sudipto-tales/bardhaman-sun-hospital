@@ -17,14 +17,7 @@
         util: U, store, fields: F, form: formLib, layout, toast, media, session,
     } = window.TMH;
 
-    const MODULES = [
-        ['content', 'Content', 'Doctors, departments, blog, media'],
-        ['pages', 'Pages', 'Home, About, Contact, Careers'],
-        ['careers', 'Careers', 'Vacancies and applications'],
-        ['growth', 'Growth', 'Enquiries, appointments, SEO'],
-        ['system', 'System', 'Settings, users, roles, activity log'],
-    ];
-    const ACTIONS = ['view', 'create', 'edit', 'delete', 'publish'];
+    const A = window.TMH.access;
 
     const id = U.param('id');
     const isEdit = !!id;
@@ -139,27 +132,7 @@
                                Editing a cell keeps the role label but marks the account as custom.</p>
                         </div>
                         <div id="permBanner"></div>
-                        <div class="table-wrap">
-                            <table class="perm-matrix">
-                                <thead>
-                                    <tr>
-                                        <th style="text-align:left">Module</th>
-                                        ${ACTIONS.map((a) => `<th>${U.esc(a[0].toUpperCase() + a.slice(1))}</th>`).join('')}
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${MODULES.map(([key, label, note]) => `
-                                        <tr>
-                                            <th scope="row">${U.esc(label)}<small>${U.esc(note)}</small></th>
-                                            ${ACTIONS.map((a) => `
-                                                <td>
-                                                    <input type="checkbox" name="perm.${U.esc(key)}.${U.esc(a)}"
-                                                           aria-label="${U.esc(`${a} ${label}`)}">
-                                                </td>`).join('')}
-                                        </tr>`).join('')}
-                                </tbody>
-                            </table>
-                        </div>
+                        <div id="accessEditor">${A.html()}</div>
                         <div class="row gap-2 mt-4">
                             <button type="button" class="btn btn--ghost btn--sm" id="resetPermBtn">
                                 <i class="fa-solid fa-rotate-left"></i> Reset to the role’s defaults</button>
@@ -220,22 +193,8 @@
         return (role && role.permissions) || {};
     }
 
-    function permsToFlat(permissions) {
-        const flat = {};
-        MODULES.forEach(([key]) => {
-            const granted = (permissions && permissions[key]) || [];
-            ACTIONS.forEach((a) => { flat[`perm.${key}.${a}`] = granted.includes(a); });
-        });
-        return flat;
-    }
-
-    function flatToPerms(data) {
-        const out = {};
-        MODULES.forEach(([key]) => {
-            out[key] = ACTIONS.filter((a) => data[`perm.${key}.${a}`]);
-        });
-        return out;
-    }
+    const permsToFlat = A.toFlat;
+    const flatToPerms = A.fromFlat;
 
     function matrixMatchesRole(data, roleId) {
         const roleFlat = permsToFlat(effectivePermissions(null, roleId));
@@ -243,11 +202,7 @@
     }
 
     function applyPermissions(permissions) {
-        const flat = permsToFlat(permissions);
-        Object.entries(flat).forEach(([name, on]) => {
-            const box = document.querySelector(`[name="${CSS.escape(name)}"]`);
-            if (box) box.checked = on;
-        });
+        A.apply(document.getElementById('accessEditor'), permissions);
     }
 
     /* ---------------------------------------------------------
@@ -262,23 +217,7 @@
     }
 
     function wireMatrix() {
-        document.querySelectorAll('.perm-matrix input[type="checkbox"]').forEach((box) => {
-            /* Nothing is usable without view, and view alone is a valid grant,
-               so the two are kept consistent rather than left to produce an
-               account that may edit a screen it cannot open. */
-            box.addEventListener('change', () => {
-                const [, module, action] = box.name.split('.');
-                const view = document.querySelector(`[name="perm.${module}.view"]`);
-                if (action !== 'view' && box.checked && view) view.checked = true;
-                if (action === 'view' && !box.checked) {
-                    ACTIONS.filter((a) => a !== 'view').forEach((a) => {
-                        const other = document.querySelector(`[name="perm.${module}.${a}"]`);
-                        if (other) other.checked = false;
-                    });
-                }
-                paintSummary();
-            });
-        });
+        A.wire(document.getElementById('accessEditor'), paintSummary);
 
         document.getElementById('resetPermBtn').addEventListener('click', () => {
             const roleId = document.querySelector('[name="roleId"]').value;
@@ -319,7 +258,8 @@
         const isSuper = data.roleId === session.SUPER_ROLE;
         const custom = !matrixMatchesRole(data, data.roleId);
         const granted = flatToPerms(data);
-        const total = Object.values(granted).reduce((n, list) => n + list.length, 0);
+        const total = A.MODULES.reduce((n, [k]) => n + granted[k].length, 0);
+        const pageCount = A.summary(granted);
 
         document.getElementById('permBanner').innerHTML = isSuper ? `
             <div class="banner banner--warn mb-4">
@@ -333,7 +273,8 @@
             <div class="card__head"><h3>What they will see</h3></div>
             <dl class="kv">
                 <dt>Role</dt><dd>${U.esc(role ? role.name : '—')}</dd>
-                <dt>Permissions</dt><dd>${total} of ${MODULES.length * ACTIONS.length}${
+                <dt>Pages</dt><dd>${isSuper ? 'All' : pageCount}</dd>
+                <dt>Permissions</dt><dd>${total} of ${A.MODULES.length * A.ACTIONS.length}${
                     custom ? ' <span class="tag warn">Custom</span>' : ''}</dd>
                 <dt>Status</dt><dd>${session.statusTag(data.status)}</dd>
                 <dt>Two-factor</dt><dd>${data.twoFactor ? '<span class="tag ok">Required</span>' : '<span class="tag off">Off</span>'}</dd>

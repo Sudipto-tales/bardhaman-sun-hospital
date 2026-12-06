@@ -18,14 +18,9 @@
         util: U, store, table, layout, toast, session, form: formLib, fields: F,
     } = window.TMH;
 
-    const MODULES = [
-        ['content', 'Content'],
-        ['pages', 'Pages'],
-        ['careers', 'Careers'],
-        ['growth', 'Growth'],
-        ['system', 'System'],
-    ];
-    const ACTIONS = ['view', 'create', 'edit', 'delete', 'publish'];
+    const A = window.TMH.access;
+    const MODULES = A.MODULES;
+    const ACTIONS = A.ACTIONS;
 
     let list = null;
 
@@ -453,6 +448,10 @@
         const users = store.allSync('users');
 
         document.getElementById('rolesView').innerHTML = `
+            <div class="row gap-2" style="justify-content:flex-end;padding:var(--s4) var(--s5) 0">
+                <button type="button" class="btn btn--primary btn--sm" id="addRoleBtn">
+                    <i class="fa-solid fa-plus"></i> Add role</button>
+            </div>
             <div class="role-list">
                 ${roles.map((role) => {
                     const members = users.filter((u) => u.roleId === role.id);
@@ -466,6 +465,7 @@
                                 <h3 style="font-size:var(--fs-h3)">${U.esc(role.name)}</h3>
                                 <p class="text-sm mid">${U.esc(role.description)}</p>
                                 <span class="row gap-2 mt-2" style="flex-wrap:wrap">
+                                    <span class="pill"><i class="fa-solid fa-table-list"></i> ${isSuper ? 'All pages' : `${A.summary(role.permissions)} pages`}</span>
                                     ${MODULES.map(([key, label]) => {
                                         const granted = (role.permissions && role.permissions[key]) || [];
                                         return `<span class="pill" title="${U.esc(granted.join(', ') || 'No access')}">
@@ -478,7 +478,13 @@
                                 <span class="cell-sub">member${members.length === 1 ? '' : 's'}</span>
                                 ${isSuper ? `
                                     <button type="button" class="btn btn--soft btn--sm mt-2" data-add-super>
-                                        <i class="fa-solid fa-plus"></i> Add</button>` : ''}
+                                        <i class="fa-solid fa-plus"></i> Add</button>` : `
+                                    <span class="row gap-2 mt-2">
+                                        <button type="button" class="btn btn--soft btn--sm" data-edit-role="${U.esc(role.id)}">
+                                            <i class="fa-solid fa-pen"></i> Edit</button>
+                                        <button type="button" class="btn btn--ghost btn--sm" data-delete-role="${U.esc(role.id)}"
+                                            title="Delete role"><i class="fa-solid fa-trash-can"></i></button>
+                                    </span>`}
                             </span>
                         </div>
                         ${members.length ? `
@@ -494,9 +500,17 @@
             </div>
 
             <p class="text-sm muted" style="padding:0 var(--s5) var(--s5)">
-                Roles themselves are fixed in Phase 1. A single account can still be given a
-                permission its role does not carry — open the user and edit the matrix.
+                Create a role, pick what it may do and which admin pages it opens, then give it to people.
+                A single account can still get its own matrix — open the user and edit it.
             </p>`;
+
+        document.getElementById('addRoleBtn').addEventListener('click', () => editRole(null));
+        document.querySelectorAll('[data-edit-role]').forEach((btn) => {
+            btn.addEventListener('click', () => editRole(roles.find((r) => r.id === btn.dataset.editRole)));
+        });
+        document.querySelectorAll('[data-delete-role]').forEach((btn) => {
+            btn.addEventListener('click', () => deleteRole(roles.find((r) => r.id === btn.dataset.deleteRole)));
+        });
 
         const addSuper = document.querySelector('[data-add-super]');
         if (addSuper) {
@@ -506,5 +520,69 @@
         }
 
         U.stagger(document.getElementById('rolesView'));
+    }
+
+    function roleId(name) {
+        const slug = String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'custom';
+        return `role-${slug}-${Date.now().toString(36).slice(-5)}`;
+    }
+
+    async function editRole(role) {
+        const data = await formLib.editModal({
+            title: role ? `Edit ${role.name}` : 'Add role',
+            subtitle: 'Changes reach everyone holding this role the next time they open a screen.',
+            icon: role ? 'fa-user-pen' : 'fa-user-tag',
+            saveLabel: role ? 'Save role' : 'Create role',
+            record: Object.assign(
+                { name: role ? role.name : '', description: role ? role.description : '' },
+                A.toFlat(role ? role.permissions : {}),
+            ),
+            html: F.section({
+                fields: [
+                    F.text({ name: 'name', label: 'Role name', required: true }),
+                    F.text({ name: 'description', label: 'Description' }),
+                ],
+            }) + `<section class="form-section"><div id="roleAccess">${A.html()}</div></section>`,
+            onReady: (scope) => A.wire(scope.querySelector('#roleAccess')),
+        });
+        if (!data) return;
+
+        const payload = {
+            name: data.name.trim(),
+            description: (data.description || '').trim(),
+            permissions: A.fromFlat(data),
+        };
+        if (role) {
+            await store.update('roles', role.id, payload);
+            toast.success(`${payload.name} saved`);
+        } else {
+            await store.create('roles', Object.assign(payload, { id: roleId(payload.name) }));
+            toast.success(`${payload.name} created`, { body: 'Give it to someone from their user page.' });
+        }
+        await paintStats();
+        paintRoles();
+    }
+
+    async function deleteRole(role) {
+        if (!role) return;
+        const members = store.allSync('users').filter((u) => u.roleId === role.id);
+        if (members.length) {
+            await window.TMH.confirm({
+                title: `Cannot delete ${role.name}`,
+                body: `${members.length} account${members.length === 1 ? ' holds' : 's hold'} this role. Move them to another role first.`,
+                blocked: true, danger: true, icon: 'fa-user-tag',
+            });
+            return;
+        }
+        const ok = await window.TMH.confirm({
+            title: `Delete ${role.name}?`,
+            body: 'The role is removed. Nobody holds it, so no access changes.',
+            danger: true, confirmLabel: 'Delete', icon: 'fa-trash-can',
+        });
+        if (!ok) return;
+        await store.remove('roles', role.id);
+        toast.success(`${role.name} deleted`);
+        await paintStats();
+        paintRoles();
     }
 }());

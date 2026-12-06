@@ -31,6 +31,60 @@ final class Permissions
         'user-form' => 'system', 'activity-log' => 'system',
     ];
 
+    public const SUPER_ONLY = ['users', 'user-form', 'roles'];
+
+    public const FORM_PARENTS = [
+        'doctor-form' => 'doctors', 'leadership-form' => 'leadership', 'department-form' => 'departments',
+        'facility-form' => 'facilities', 'lab-test-form' => 'lab-tests', 'blog-form' => 'blog',
+        'job-form' => 'jobs', 'enquiry-view' => 'enquiries', 'user-form' => 'users',
+    ];
+
+    /** Screens that edit each resource; writes need one of them. Absent = any screen of its module. */
+    public const RESOURCE_SCREENS = [
+        'doctors' => ['doctors'], 'leadership' => ['leadership'], 'departments' => ['departments'],
+        'facilities' => ['facilities'], 'gallery' => ['gallery-items'], 'lab-tests' => ['lab-tests'],
+        'posts' => ['blog'], 'categories' => ['blog-categories', 'blog'], 'testimonials' => ['testimonials'],
+        'faqs' => ['faqs'], 'partners' => ['partners'], 'counters' => ['stats', 'page-home', 'page-about'],
+        'pages' => ['pages', 'page-home', 'page-about', 'page-contact', 'page-careers', 'seo'],
+        'jobs' => ['jobs'], 'applications' => ['applications'], 'enquiries' => ['enquiries'],
+        'appointments' => ['appointments'], 'nav-items' => ['navigation'], 'redirects' => ['redirects'],
+        'settings' => ['settings-general', 'settings-contact', 'settings-social', 'settings-integrations', 'settings-theme', 'settings-popups'],
+        'activity' => ['dashboard', 'activity-log', 'analytics'],
+    ];
+
+    public static function isSuper(?array $user = null): bool
+    {
+        $user ??= Auth::user();
+        return ($user['role_key'] ?? '') === 'role-super';
+    }
+
+    /** Pages this account may open, or null when its role predates page access (all of each granted module). */
+    public static function pageList(?array $user = null): ?array
+    {
+        $user ??= Auth::user();
+        if (!$user || self::isSuper($user)) return null;
+        $screens = self::effective($user)['screens'] ?? null;
+        return is_array($screens) ? array_values(array_filter($screens, 'is_string')) : null;
+    }
+
+    /** Every screen this account can open, for the panel's menu. */
+    public static function screens(): array
+    {
+        return array_values(array_filter(array_keys(self::SCREENS), static fn ($s) => self::screenAllowed($s)));
+    }
+
+    private static function screenAllowed(string $name): bool
+    {
+        if (!isset(self::SCREENS[$name])) return false;
+        $user = Auth::user();
+        if (self::isSuper($user)) return self::can(self::SCREENS[$name]);
+        if (in_array($name, self::SUPER_ONLY, true)) return false;
+        if (!self::can(self::SCREENS[$name])) return false;
+        if (self::SCREENS[$name] === 'account') return true;
+        $list = self::pageList($user);
+        return $list === null || in_array(self::FORM_PARENTS[$name] ?? $name, $list, true);
+    }
+
     public static function effective(?array $user = null): array
     {
         $user ??= Auth::user();
@@ -48,21 +102,26 @@ final class Permissions
     {
         $user = Auth::user();
         if (!$user || ($user['status'] ?? '') !== 'active' || !empty($user['deleted_at'])) return false;
-        if ($module === 'account') return true;
-        // Account administration and global reports remain Super Admin only.
-        if ($module === 'system') return ($user['role_key'] ?? '') === 'role-super';
+        if ($module === 'account' || self::isSuper($user)) return true;
         $perms = self::effective($user);
         return in_array($verb, $perms[$module] ?? [], true);
     }
 
     public static function resource(string $name, string $verb = 'view'): bool
     {
-        return isset(self::RESOURCES[$name]) && self::can(self::RESOURCES[$name], $verb);
+        if (!isset(self::RESOURCES[$name]) || !self::can(self::RESOURCES[$name], $verb)) return false;
+        if (self::isSuper()) return true;
+        if (in_array($name, self::SUPER_ONLY, true)) return false;
+        if ($verb === 'view' || self::pageList() === null || !isset(self::RESOURCE_SCREENS[$name])) return true;
+        foreach (self::RESOURCE_SCREENS[$name] as $screen) {
+            if (self::screenAllowed($screen)) return true;
+        }
+        return false;
     }
 
     public static function screen(string $name): bool
     {
-        if (!isset(self::SCREENS[$name]) || !self::can(self::SCREENS[$name])) return false;
+        if (!self::screenAllowed($name)) return false;
         if (str_ends_with($name, '-form')) {
             return self::can(self::SCREENS[$name], empty($_GET['id']) ? 'create' : 'edit');
         }
@@ -91,6 +150,9 @@ final class Permissions
         if ($name === 'users' && ($params['id'] ?? '') === $user['public_id'] && in_array($method, ['GET', 'PATCH'], true)) {
             $allowed = ['name', 'email', 'phone', 'avatar', 'password', 'landingPage', 'language', 'timezone', 'emailDigest', 'updatedAt'];
             if ($method === 'GET' || !array_diff(array_keys($body), $allowed)) return;
+        }
+        if ($name === 'roles' && ($params['id'] ?? '') === 'role-super' && $method !== 'GET') {
+            Api::forbidden('The Super Admin role cannot be changed');
         }
         $verb = match ($method) { 'GET' => 'view', 'DELETE' => 'delete', 'PATCH' => 'edit', default => 'create' };
         if (in_array($action, ['reorder', 'reorderSections', 'reply', 'note', 'testSmtp'], true)) $verb = 'edit';

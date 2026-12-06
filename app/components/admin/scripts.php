@@ -25,7 +25,7 @@ $bundles = [
     'media' => ['media'],
     'form' => ['repeater', 'media', 'multiselect', 'fields', 'form'],
     'editor' => ['repeater', 'media', 'multiselect', 'editor', 'fields', 'form'],
-    'listform' => ['table', 'repeater', 'media', 'multiselect', 'fields', 'form'],
+    'listform' => ['table', 'repeater', 'media', 'multiselect', 'fields', 'form', 'access'],
 
     /* FAQs edits its answers through the rich-text pad, so it needs the editor
        on top of the list bundle. scaffold.mjs called this one `listeditor` and
@@ -41,6 +41,7 @@ $bundles = [
 ];
 
 $type = $type ?? 'plain';
+if (($script ?? '') === 'user-form') $bundles['form'][] = 'access';
 
 $core = array_merge(
     ['util', 'nav', 'toast', 'modal', 'api', 'session'],
