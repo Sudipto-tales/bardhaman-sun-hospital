@@ -51,7 +51,7 @@ $formHidden = static function () use ($csrf): void { ?>
     <h1 class="hero__name" aria-label="<?= e($site['label']) ?>" translate="no">
       <span class="w sun" data-split>Sun</span><br><span class="w" data-split>Hospital</span>
     </h1>
-    <p class="hero__place"><?= e(strtr((string) $S('hero', 'lead'), ['{beds}' => $stat('beds', '204'), '{doctors}' => $doctorCount])) ?></p>
+    <p class="hero__place"><?= e(strtr((string) $S('hero', 'lead'), ['{beds}' => $stat('beds', '151'), '{doctors}' => $doctorCount])) ?></p>
     <div class="hero__actions">
       <button class="btn btn--grad" data-open="dlg-book"><i class="fa-solid fa-calendar-check"></i> <?= $T('hero', 'primaryLabel') ?></button>
       <a class="btn btn--ghost" href="<?= $url('doctors') ?>"><i class="fa-solid fa-user-doctor"></i> <?= $T('hero', 'ghostLabel') ?></a>
@@ -159,7 +159,7 @@ $formHidden = static function () use ($csrf): void { ?>
     <article class="tile t-story s5 r2">
       <h2><?= $T('about', 'title') ?></h2>
       <p><?= $T('about', 'body') ?></p>
-      <p><?= $site['since'] !== '' ? 'Since ' . e($site['since']) . ' we’ve' : 'We’ve' ?> grown to <?= e($stat('beds', '204')) ?> beds, four operating theatres and a cath lab that runs every hour of the year — while keeping the habits patients tell us they value: doctors who explain in Bangla, and a daily call to the family.</p>
+      <p><?= $site['since'] !== '' ? 'Since ' . e($site['since']) . ' we’ve' : 'We’ve' ?> grown to <?= e($stat('beds', '151')) ?> beds, <?= e($stat('theatres', '6')) ?> operating theatres and a cath lab that runs every hour of the year — while keeping the habits patients tell us they value: doctors who explain in Bangla, and a daily call to the family.</p>
       <a class="btn btn--line tile__foot" href="<?= $url('about') ?>" style="align-self:flex-start">Read our story</a>
     </article>
     <article class="tile tile--grad t-mission s5">
@@ -175,7 +175,7 @@ $formHidden = static function () use ($csrf): void { ?>
       <blockquote><?= $T('about', 'vision') ?></blockquote>
       <img src="<?= e($site['logo']) ?>" alt="" class="t-vision__logo">
     </figure>
-<?php foreach ([['beds', 204, 'Beds', 'c1'], ['doctors', 36, 'Doctors &amp; consultants', 'c4'], ['icu-beds', 34, 'ICU beds', 'c3'], ['staff', 240, 'Staff', 'c2']] as [$key, $fallback, $label, $tone]): ?>
+<?php foreach ([['beds', 151, 'Beds', 'c1'], ['doctors', 36, 'Doctors &amp; consultants', 'c4'], ['icu-beds', 34, 'ICU beds', 'c3'], ['staff', 240, 'Staff', 'c2']] as [$key, $fallback, $label, $tone]): ?>
     <div class="tile tile--<?= $tone ?> s3 m-half"><span class="tile__big" data-count="<?= $num($key, $fallback) ?>" data-suffix="<?= e($stats[$key]['suffix'] ?? '') ?>"><?= e($stat($key, (string) $fallback)) ?></span><span class="tile__label"><?= $label ?></span></div>
 <?php endforeach; ?>
   </div>
@@ -239,15 +239,15 @@ $formHidden = static function () use ($csrf): void { ?>
         <div class="scard__body">
           <div class="scard__head"><span class="scard__ico"><i class="fa-solid fa-hospital"></i></span><span class="scard__count">3 / 4</span></div>
           <h3>Operating theatres</h3>
-          <p>Four laminar-flow modular theatres, one kept free at all times for emergencies, plus a cath lab that runs every hour of the year.</p>
+          <p><?= e($stat('theatres', '6')) ?> laminar-flow modular theatres, one kept free at all times for emergencies, plus a cath lab that runs every hour of the year.</p>
           <ul class="scard__feats"><li><i class="fa-solid fa-heart-circle-bolt"></i><span><b>Heart &amp; vascular</b>Bypass, valve and aneurysm surgery on site.</span></li><li><i class="fa-solid fa-bone"></i><span><b>Joints &amp; spine</b>Knee and hip replacement, spine fixation.</span></li><li><i class="fa-solid fa-user-doctor"></i><span><b>Keyhole surgery</b>Gallbladder, hernia and appendix with small scars.</span></li><li><i class="fa-solid fa-hand-sparkles"></i><span><b>Reconstruction</b>Burns, hand and microvascular plastic surgery.</span></li></ul>
-          <div class="scard__stats"><div><b>4</b><span>modular theatres</span></div><div><b>1</b><span>always kept free</span></div><div><b>24×7</b><span>cath lab</span></div></div>
+          <div class="scard__stats"><div><b><?= e($stat('theatres', '6')) ?></b><span>modular theatres</span></div><div><b>1</b><span>always kept free</span></div><div><b>24×7</b><span>cath lab</span></div></div>
           <div class="scard__btns"><a class="btn btn--white" href="#specialities"><i class="fa-solid fa-stethoscope"></i> Surgical specialities</a><button class="btn btn--ghost" data-open="dlg-book"><i class="fa-solid fa-calendar-check"></i> Book a surgeon</button></div>
         </div>
         <div class="scard__img">
           <img src="<?= $asset('video/still-2.jpg') ?>" alt="Sterile supplies in the theatre store" loading="lazy">
           <img class="scard__thumb" src="<?= $asset('image/herobg3.jpg') ?>" alt="" loading="lazy">
-          <div class="scard__badge"><b>4</b>theatres</div>
+          <div class="scard__badge"><b><?= e($stat('theatres', '6')) ?></b>theatres</div>
         </div>
       </article>
       <article class="scard" style="--n:3">
